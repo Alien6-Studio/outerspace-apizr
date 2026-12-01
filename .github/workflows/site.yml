@@ -33,6 +33,10 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           if test "$BASE" != 0000000000000000000000000000000000000000; then
+            # Audit the preceding squash alongside its maintainer's corrective declaration.
+            if git log --no-merges --format='%(trailers:key=DCO-Sign-Off-For,valueonly)' "$BASE..$GITHUB_SHA" | grep -Fx "$BASE" >/dev/null; then
+              BASE=$(git rev-parse "$BASE^1")
+            fi
             uv run --locked python scripts/check_dco.py --base "$BASE" --head "$GITHUB_SHA"
           fi
       - run: uv run --locked python scripts/check_dependency_sources.py
