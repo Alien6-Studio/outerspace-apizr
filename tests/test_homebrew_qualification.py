@@ -33,7 +33,7 @@ def test_homebrew_boundary_is_explicit_deterministic_and_preserves_build_identit
         {"platform": "linux", "reason": "runtime-not-qualified-in-0.4.3"},
     ]
     assert policy["build_inputs_manifest_sha256"] == (
-        "7905ee788054fa109b84eef078ab30d56ba78394513866ea9bd2ed6a85c2e00d"
+        "ae98e9f910685ce299aa32ab882d70cdd65ecca09d9e44269fd1edeb1452ce39"
     )
     reordered = dict(reversed(list(policy.items())))
     assert tool["encoded"](result) == tool["encoded"](
