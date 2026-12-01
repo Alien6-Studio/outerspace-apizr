@@ -74,17 +74,17 @@ def probe(python: Path, platform: str, work: Path, control: Control) -> NativeTa
             if (
                 libc != "glibc"
                 or match is None
-                or int(match[1]) not in {17, 28, *range(31, 42)}
+                or int(match[1]) not in {17, 28, *range(31, 44)}
             ):
                 raise ValueError()
             resolver_platform = f"{target.machine}-manylinux_2_{match[1]}"
-            if int(match[1]) == 41:
+            if int(match[1]) >= 41:
                 # uv 0.12/0.13 enumerate explicit triples only through 2.40.
                 # Its measured native mode supports this host; do not pretend
-                # 2.41 is an accepted CLI triple or resolve for an older libc.
+                # 2.41+ is an accepted CLI triple or resolve for an older libc.
                 if sys.platform != "linux" or target.machine != host_platform.machine():
                     raise ValueError()
-                resolver_platform = f"native-{target.machine}-glibc-2.41"
+                resolver_platform = f"native-{target.machine}-glibc-2.{match[1]}"
                 native_resolution = True
         else:
             raise ValueError()

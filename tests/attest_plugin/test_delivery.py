@@ -56,14 +56,14 @@ def documents(tmp_path):
             "expected_signer": "3" * 64,
             "trust_store": str(tmp_path / "trust"),
             "tool": {
-                "executable": shutil.which("true"),
+                "executable": os.path.realpath(shutil.which("true")),
                 "version": "0.1.0",
                 "sha256": "4" * 64,
             },
             "build_result": str(tmp_path / "build.json"),
             "push_result": str(tmp_path / "push.json"),
             "docker": {
-                "executable": shutil.which("true"),
+                "executable": os.path.realpath(shutil.which("true")),
                 "socket": str(tmp_path / "socket"),
             },
             "authentication": {"config_file": str(tmp_path / "auth")},
