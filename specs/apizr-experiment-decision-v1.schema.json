@@ -1,0 +1,111 @@
+{
+  "additionalProperties": false,
+  "description": "The outcome of one transition. It starts nothing; execution is a later domain.",
+  "properties": {
+    "schema_version": {
+      "const": "apizr.experiment-decision/v1",
+      "default": "apizr.experiment-decision/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "validated",
+        "refused",
+        "approved",
+        "denied"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "submitted_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Submitted Sha256",
+      "type": "string"
+    },
+    "request_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Request Digest"
+    },
+    "authority_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Authority Digest",
+      "type": "string"
+    },
+    "plan_digest": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plan Digest"
+    },
+    "approver": {
+      "anyOf": [
+        {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Approver"
+    },
+    "refusals": {
+      "default": [],
+      "items": {
+        "enum": [
+          "request_too_large",
+          "request_malformed",
+          "request_unknown_field",
+          "request_schema_unsupported",
+          "plan_mismatch",
+          "code_not_authorized",
+          "code_not_in_plan",
+          "data_not_authorized",
+          "model_not_authorized",
+          "parameter_not_in_plan",
+          "parameter_not_authorized",
+          "parameter_value_denied",
+          "executor_not_authorized",
+          "timeout_exceeds_authority",
+          "network_denied",
+          "limit_unenforceable",
+          "limit_exceeds_authority",
+          "approval_binding_mismatch",
+          "approval_self_authorized",
+          "approval_before_validation",
+          "approval_denied"
+        ],
+        "type": "string"
+      },
+      "maxItems": 32,
+      "title": "Refusals",
+      "type": "array"
+    }
+  },
+  "required": [
+    "stage",
+    "submitted_sha256",
+    "authority_digest"
+  ],
+  "title": "ExperimentDecisionV1",
+  "type": "object"
+}

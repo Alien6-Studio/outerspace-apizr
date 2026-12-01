@@ -8,6 +8,12 @@ from apizr.editor_contracts.model import (
     EditorResponse,
     EngineCapabilities,
 )
+from apizr.experiment_requests import (
+    ExperimentApprovalV1,
+    ExperimentAuthorityV1,
+    ExperimentDecisionV1,
+    ExperimentRequestV1,
+)
 from apizr.experiments import ExperimentPlan, ExperimentRun
 from apizr.experiments.capture_model import ExperimentPlanV2, ExperimentRunV2
 from apizr.experiments.comparison import ExperimentDiff, ExperimentDiffV2
@@ -72,6 +78,16 @@ def main() -> None:
         ("exposure", ExperimentExposureBindingV2),
     ):
         (root / f"apizr-experiment-{name}-v2.schema.json").write_text(
+            json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+    for name, model in (
+        ("request", ExperimentRequestV1),
+        ("authority", ExperimentAuthorityV1),
+        ("approval", ExperimentApprovalV1),
+        ("decision", ExperimentDecisionV1),
+    ):
+        (root / f"apizr-experiment-{name}-v1.schema.json").write_text(
             json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
