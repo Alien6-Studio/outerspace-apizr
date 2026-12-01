@@ -921,21 +921,21 @@
           "scope": "Unmodified build-only Python code and classifier data in the reviewed source and wheel."
         }
       ],
-      "distribution_fingerprint": "1aef3783bb06e021c175517f7442f294c8f400731efe4c888e16a852aaed1fcb",
+      "distribution_fingerprint": "efeee2d6ca3cb5cb6c5377a6851c486eac580a5d3c193158071831ccb67971f0",
       "evidence_archive": {
-        "hash": "sha256:c4468f73144c054d2aab4ef0f0378c43b9878bf07f8ffd6b79690e970d375f07",
-        "url": "https://files.pythonhosted.org/packages/f6/97/b5312f01a8c6daf729a9d272dd442e0c546dbcc630495788786c4b567ed0/hatchling-1.32.4.tar.gz"
+        "hash": "sha256:4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef",
+        "url": "https://files.pythonhosted.org/packages/7a/f1/e47b937226ae3b093bbd0132eb0b7ee5bfad12c2b5324afd10ae49946b05/hatchling-1.33.0.tar.gz"
       },
       "license_files": [
         {
-          "path": "hatchling-1.32.4/LICENSE.txt",
+          "path": "hatchling-1.33.0/LICENSE.txt",
           "sha256": "7f143a8127ad4873862d70854b5bd2abd0085aa73e64fd2b08704a3b9f5c07fc"
         }
       ],
       "name": "hatchling",
       "notes": "Reviewed the exact source archive, MIT notice and dependency metadata for the build-only backend. The notice is byte-identical to the prior review. This version adds tomlkit to the isolated PEP 517 closure; both are build-only and must remain absent from the Homebrew runtime. The qualified wheelhouse preserves all notices and exact artifact hashes.",
       "status": "reviewed",
-      "version": "1.32.4"
+      "version": "1.33.0"
     },
     {
       "components": [
@@ -2897,21 +2897,25 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "d955e5c5709e06de3171e513ce33a64d27567883e1dfde0f12cf05a387d2fc11",
+      "distribution_fingerprint": "cb5bd71b84d5e6ab8d5688daebae604fb885f7033c7777e48dc61cd2a4b72f8d",
       "evidence_archive": {
-        "hash": "sha256:1088fbde8f2b49d95a549a195707afa7a76a3ce9bcadc26b6d71f0ffda5fe313",
-        "url": "https://files.pythonhosted.org/packages/e4/47/b9efed96c114afcfa3c9d3fe98a76a1d14c74a9e266d397cf6eb64be5e01/pytest-9.1.1.tar.gz"
+        "hash": "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b",
+        "url": "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz"
       },
       "license_files": [
         {
-          "path": "pytest-9.1.1/LICENSE",
+          "path": "pytest-9.2.0/LICENSE",
           "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b"
+        },
+        {
+          "path": "pytest-9.2.0/doc/en/license.rst",
+          "sha256": "45b6addd843b2ed89f9f8f363f61092db2e3c2461e3f178c3c3793648c3c4e07"
         }
       ],
       "name": "pytest",
       "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
       "status": "reviewed",
-      "version": "9.1.1"
+      "version": "9.2.0"
     },
     {
       "components": [
@@ -3565,25 +3569,25 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "2b0d14420ab88982b338711787b1989d157efcedb09d9c23e599a03c09b5f376",
+      "distribution_fingerprint": "670323b8e238f5b0125272fed7c15a54687cc7f0845aaa38418285a0954dba49",
       "evidence_archive": {
-        "hash": "sha256:7dcf6022eed0399eb9934a75e020148f7a2024c37b7dfcd3cf2c5505d69c364e",
-        "url": "https://files.pythonhosted.org/packages/5e/77/2dcfa996b01702ab8fd0763d84098f6a640d6162a328f1c04c2697579a1a/soupsieve-3.0.3.tar.gz"
+        "hash": "sha256:13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08",
+        "url": "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz"
       },
       "license_files": [
         {
-          "path": "soupsieve-3.0.3/LICENSE.md",
+          "path": "soupsieve-4.1.3/LICENSE.md",
           "sha256": "76a0acdb98c3a63681e20b6f096699ef8cad5fb35d56eef8387e0fa71d797a9a"
         },
         {
-          "path": "soupsieve-3.0.3/docs/src/markdown/about/license.md",
+          "path": "soupsieve-4.1.3/docs/src/markdown/about/license.md",
           "sha256": "1180657bb59f8f5ed1f89801de3269d334b279c4ae1583e9ab09b6019c39a682"
         }
       ],
       "name": "soupsieve",
       "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "3.0.3"
+      "version": "4.1.3"
     },
     {
       "components": [

@@ -2,12 +2,12 @@
   "build": {
     "distributions": [
       {
-        "filename": "hatchling-1.32.4-py3-none-any.whl",
+        "filename": "hatchling-1.33.0-py3-none-any.whl",
         "name": "hatchling",
-        "sha256": "08ecf7548fb48205e7f213d70c71e67b8271b7242093dc3f1da578b42c734a2c",
+        "sha256": "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d",
         "tag": "py3-none-any",
-        "url": "https://files.pythonhosted.org/packages/5f/80/91f51f439c05d4ec4623c22928ce16a938d6d793bf709477830823497859/hatchling-1.32.4-py3-none-any.whl",
-        "version": "1.32.4"
+        "url": "https://files.pythonhosted.org/packages/32/64/4afe5dd77b2939a93e8c9513f8082dbd049ecba9c1484a379a0f6ae29d6b/hatchling-1.33.0-py3-none-any.whl",
+        "version": "1.33.0"
       },
       {
         "filename": "packaging-26.3-py3-none-any.whl",
@@ -52,7 +52,7 @@
     ],
     "isolation": true,
     "roots": [
-      "hatchling==1.32.4"
+      "hatchling==1.33.0"
     ],
     "runtime_content": false
   },
@@ -67,5 +67,5 @@
     "venv_system_site_packages": false
   },
   "schema": "apizr.homebrew-build-inputs/v1",
-  "selection_rationale": "Development 0.4.6 refreshes the reviewed build-only pluggy wheel from 1.6.0 to 1.7.0. Hatchling remains pinned at 1.32.4 with the same packaging, pathspec, tomlkit and trove-classifiers bytes. The MIT notice is unchanged. Qualify the exact refreshed closure with offline PEP 517 isolation and the vulnerability audit; build tools remain absent from the installed runtime. Published 0.4.5 identities remain frozen separately. Python 3.15 qualification uses the official python@3.15 and pydantic Formula providers; the six build-only wheel identities remain unchanged. The 3.15 virtualenv imports only the declared provider through Homebrew homebrew_deps.pth; unrelated global site-packages are excluded."
+  "selection_rationale": "Development 0.5.0 refreshes the reviewed build-only hatchling wheel from 1.32.4 to 1.33.0 with the same packaging, pathspec, pluggy, tomlkit and trove-classifiers bytes. The MIT notice is unchanged (identical license-file SHA-256). Qualify the exact refreshed closure with offline PEP 517 isolation and the vulnerability audit; build tools remain absent from the installed runtime. Published 0.4.5 and 0.4.6 identities remain frozen separately. Python 3.15 qualification uses the official python@3.15 and pydantic Formula providers; the build-only wheel identities other than hatchling remain unchanged. The 3.15 virtualenv imports only the declared provider through Homebrew homebrew_deps.pth; unrelated global site-packages are excluded."
 }

@@ -245,10 +245,12 @@ def test_replaced_special_descriptor_rejected(tmp_path, monkeypatch):
     import stat
 
     (tmp_path / "data.csv").touch()
-    monkeypatch.setattr(
-        _files.os, "fstat", lambda fd: SimpleNamespace(st_mode=stat.S_IFIFO)
-    )
-    assert code(fingerprint_input(tmp_path, declaration())) == "input_not_regular"
+    with monkeypatch.context() as scoped:
+        scoped.setattr(
+            _files.os, "fstat", lambda fd: SimpleNamespace(st_mode=stat.S_IFIFO)
+        )
+        result = fingerprint_input(tmp_path, declaration())
+    assert code(result) == "input_not_regular"
 
 
 @pytest.mark.parametrize(

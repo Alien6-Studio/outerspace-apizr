@@ -140,8 +140,10 @@ def test_directory_fifo_socket_and_bad_parent_refused(tmp_path):
 
 def test_replaced_device_descriptor_refused(tmp_path, monkeypatch):
     (tmp_path / "model.joblib").touch()
-    monkeypatch.setattr(os, "fstat", lambda fd: SimpleNamespace(st_mode=stat.S_IFCHR))
-    failure(fingerprint_output(tmp_path, selection()), "output_not_regular")
+    with monkeypatch.context() as scoped:
+        scoped.setattr(os, "fstat", lambda fd: SimpleNamespace(st_mode=stat.S_IFCHR))
+        result = fingerprint_output(tmp_path, selection())
+    failure(result, "output_not_regular")
 
 
 def test_size_refusal_before_read_and_growth_limit(tmp_path, monkeypatch):
