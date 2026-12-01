@@ -1,0 +1,6 @@
+Developer Certificate of Origin 1.1
+https://developercertificate.org/
+
+I certify the website dependency update introduced by b1168e5b2f3dea85266f6ab788a4e962654302bb.
+
+Signed-off-by: Ludovic Fernandez <contact@alien6.com>
