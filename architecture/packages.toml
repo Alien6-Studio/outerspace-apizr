@@ -50,6 +50,11 @@ responsibility = "Agent-proposed experiment request, operator authority, approva
 allowed_internal_imports = ["apizr.experiment_requests", "apizr.experiments", "apizr.contracts.distribution", "apizr.contracts.json"]
 allowed_external_imports = ["pydantic"]
 
+[packages."experiment_jobs"]
+kind = "domain"
+responsibility = "Durable controller records for approved scientific workloads and their exact request, plan and operator authority."
+allowed_internal_imports = ["apizr.experiment_jobs", "apizr.experiment_requests", "apizr.experiments", "apizr.contracts.json", "apizr.workspace.files"]
+
 [packages."tracking"]
 kind = "domain"
 responsibility = "In-process experiment-tracking SDK sessions, bounded observation of existing kernel executions and explicit logging, publishing canonical experiment evidence through experiments; no execution isolation, CLI, plugin management or scientific-library dependency."

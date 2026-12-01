@@ -41,7 +41,12 @@ def test_completion_covers_actual_parsers_and_dispatch():
 @pytest.mark.parametrize(
     "words,expected",
     [
-        (["experiment", ""], ("diff", "expose", "inspect", "list", "run", "show")),
+        (
+            ["experiment", ""],
+            ("diff", "expose", "inspect", "job", "list", "run", "show"),
+        ),
+        (["experiment", "job", ""], ("plan", "show")),
+        (["experiment", "job", "plan", "--authority", ""], (FILES,)),
         (["experiment", "expose", "RUN", "--interface", ""], ("mcp", "rest")),
         (["experiment", "expose", "RUN", "--root", ""], (FILES,)),
         (["experiment", "expose", "RUN", "--output-dir", ""], (FILES,)),

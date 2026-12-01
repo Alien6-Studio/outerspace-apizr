@@ -1,6 +1,7 @@
 """Agent-safe experiment proposal, validation and approval contracts; no execution."""
 
 from apizr.experiment_requests.engine import (
+    MAX_REQUEST_BYTES,
     approve_request,
     authority_bytes,
     authority_digest,
@@ -21,6 +22,7 @@ from apizr.experiment_requests.model import (
 )
 
 __all__ = [
+    "MAX_REQUEST_BYTES",
     "ArtifactRef",
     "ExperimentApprovalV1",
     "ExperimentAuthorityV1",

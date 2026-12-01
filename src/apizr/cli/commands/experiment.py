@@ -146,6 +146,7 @@ def main(argv: Sequence[str]) -> int:
             help="History directory; default: .apizr/experiments/v1 under current directory",
         )
         history.add_argument("--format", choices=("text", "json"), default="text")
+    from apizr.cli.commands import experiment_jobs
     from apizr.cli.commands.experiment_exposure import add_arguments
 
     exposure = commands.add_parser(
@@ -153,7 +154,12 @@ def main(argv: Sequence[str]) -> int:
         help="Bridge a reviewed successful Run to an explicit REST/MCP capability",
     )
     add_arguments(exposure)
+    experiment_jobs.add_arguments(
+        commands.add_parser("job", help="Plan and inspect approved experiment jobs")
+    )
     args = parser.parse_args(argv)
+    if args.command == "job":
+        return experiment_jobs.dispatch(args)
     if args.command == "expose":
         from apizr.cli.commands.experiment_exposure import expose
 
