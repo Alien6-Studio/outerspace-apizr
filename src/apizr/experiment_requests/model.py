@@ -165,6 +165,7 @@ Refusal = Literal[
     "limit_exceeds_authority",
     "approval_binding_mismatch",
     "approval_self_authorized",
+    "approver_not_authorized",
     "approval_before_validation",
     "approval_denied",
 ]
@@ -210,4 +211,6 @@ class ExperimentDecisionV1(ExperimentValue):
             raise ValueError("decision_approver_stage")
         if self.stage != "refused" and self.request_digest is None:
             raise ValueError("decision_request_digest")
+        if self.stage in ("validated", "approved") and self.plan_digest is None:
+            raise ValueError("decision_plan_digest")
         return self

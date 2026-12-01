@@ -45,11 +45,14 @@ def authority_digest(authority: ExperimentAuthorityV1) -> str:
     return sha256(authority_bytes(authority)).hexdigest()
 
 
-def _parse(data: bytes) -> ExperimentRequestV1 | Refusal:
+def _parse(data: bytes) -> tuple[ExperimentRequestV1, str] | Refusal:
     if len(data) > MAX_REQUEST_BYTES:
         return "request_too_large"
     try:
-        return ExperimentRequestV1.model_validate_json(data)
+        request = ExperimentRequestV1.model_validate_json(data)
+        return request, request_digest(request)
+    except SizeExceeded:
+        return "request_too_large"
     except ValidationError as error:
         kinds = {item["type"] for item in error.errors()}
         if "extra_forbidden" in kinds:
@@ -63,7 +66,12 @@ def _parse(data: bytes) -> ExperimentRequestV1 | Refusal:
 
 def _allowed(rule: ParameterRule, item: RequestedParameter) -> bool:
     if rule.choices is not None:
-        return item.value in rule.choices
+        # Compare the same typed JSON representation used for request identities.
+        value_bytes = encode(item.model_dump(mode="json")["value"], MAX_REQUEST_BYTES)
+        choices = rule.model_dump(mode="json")["choices"]
+        return any(
+            encode(choice, MAX_REQUEST_BYTES) == value_bytes for choice in choices
+        )
     value = item.value
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return False
@@ -78,16 +86,14 @@ def _refusals(
     found: set[Refusal] = set()
     if request.plan_digest != plan_digest(plan):
         found.add("plan_mismatch")
-    if isinstance(plan, ExperimentPlanV2):
-        source = plan.subject.identity
-        code_matches = (
-            source is not None
-            and request.code.reference == source.reference
-            and request.code.digest == source.digest
-        )
-    else:
-        code_matches = request.code.digest == plan.subject.digest
-    if not code_matches:
+    source = (
+        plan.subject.identity if isinstance(plan, ExperimentPlanV2) else plan.subject
+    )
+    if (
+        source is None
+        or request.code.reference != source.reference
+        or request.code.digest != source.digest
+    ):
         found.add("code_not_in_plan")
     if request.code not in authority.code:
         found.add("code_not_authorized")
@@ -144,13 +150,14 @@ def validate_request(
             authority_digest=bound,
             refusals=(parsed,),
         )
-    found = _refusals(parsed, authority, plan)
+    request, digest = parsed
+    found = _refusals(request, authority, plan)
     return ExperimentDecisionV1(
         stage="refused" if found else "validated",
         submitted_sha256=submitted,
-        request_digest=request_digest(parsed),
+        request_digest=digest,
         authority_digest=bound,
-        plan_digest=parsed.plan_digest,
+        plan_digest=request.plan_digest,
         refusals=tuple(found),
     )
 
@@ -164,7 +171,11 @@ def approve_request(
     """Approval is a separate transition and can only follow a validated decision."""
     found: set[Refusal] = set()
     digest = request_digest(request)
-    if validated.stage != "validated" or validated.request_digest != digest:
+    if (
+        validated.stage != "validated"
+        or validated.request_digest != digest
+        or validated.plan_digest != request.plan_digest
+    ):
         found.add("approval_before_validation")
     if (
         approval.request_digest != digest
@@ -174,6 +185,8 @@ def approve_request(
         found.add("approval_binding_mismatch")
     if approval.approver == request.proposer:
         found.add("approval_self_authorized")
+    if approval.approver != authority.operator:
+        found.add("approver_not_authorized")
     if approval.decision == "denied":
         found.add("approval_denied")
     return ExperimentDecisionV1(

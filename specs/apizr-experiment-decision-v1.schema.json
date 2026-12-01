@@ -91,6 +91,7 @@
           "limit_exceeds_authority",
           "approval_binding_mismatch",
           "approval_self_authorized",
+          "approver_not_authorized",
           "approval_before_validation",
           "approval_denied"
         ],

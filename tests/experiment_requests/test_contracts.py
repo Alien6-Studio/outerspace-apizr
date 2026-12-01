@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = ExperimentPlan.model_validate_json(
     (ROOT / "tests/fixtures/experiments/v1/plan.json").read_bytes()
 )
-CODE = ArtifactRef(reference="train.py", digest=PLAN.subject.digest)
+CODE = ArtifactRef(reference=PLAN.subject.reference, digest=PLAN.subject.digest)
 DATA = ArtifactRef(reference="data/train.csv", digest=sha256(b"data").hexdigest())
 NAME = PLAN.parameters[0].name if PLAN.parameters else "seed"
 
@@ -103,6 +103,28 @@ def test_timeout_must_be_enforceable_even_when_within_the_maximum():
     assert decide(auth=authority(enforceable=("memory",))).refusals == (
         "limit_unenforceable",
     )
+
+
+def test_v1_binds_the_reference_as_well_as_its_digest():
+    renamed = ArtifactRef(reference="renamed.ipynb", digest=CODE.digest)
+    assert decide(request(code=renamed), authority(code=(renamed,))).refusals == (
+        "code_not_in_plan",
+    )
+
+
+@pytest.mark.parametrize(
+    "allowed,value,accepted",
+    [
+        (True, True, True),
+        (True, 1, False),
+        ([1], [True], False),
+        ({"a": 1, "b": 2}, {"b": 2, "a": 1}, True),
+    ],
+)
+def test_choice_rules_use_canonical_typed_values(allowed, value, accepted):
+    rule = ParameterRule(name=NAME, choices=(allowed,))
+    req = request(parameters=(RequestedParameter(name=NAME, value=value),))
+    assert (decide(req, authority(parameters=(rule,))).stage == "validated") == accepted
 
 
 @pytest.mark.parametrize("case", ["match", "reference", "digest", "unknown"])
@@ -215,6 +237,17 @@ def test_unparseable_input_is_refused(raw, code):
     assert decide(raw=raw).refusals == (code,)
 
 
+def test_canonical_size_limit_returns_a_structured_decision(monkeypatch):
+    req = request(parameters=(RequestedParameter(name=NAME, value="x" * 1024),))
+    compact = req.model_dump_json(exclude_defaults=True).encode()
+    assert len(compact) < len(request_bytes(req))
+    monkeypatch.setattr(
+        "apizr.experiment_requests.engine.MAX_REQUEST_BYTES", len(compact)
+    )
+    result = validate_request(compact, authority(), PLAN)
+    assert result.refusals == ("request_too_large",) and result.request_digest is None
+
+
 def test_unsupported_schema_version_is_refused():
     raw = json.loads(request_bytes(request()))
     raw["schema_version"] = "apizr.experiment-request/v2"
@@ -237,6 +270,20 @@ def test_agent_cannot_authorize_itself():
         decide(req, auth), approval(req, auth, approver="agent"), req, auth
     )
     assert result.stage == "denied" and "approval_self_authorized" in result.refusals
+
+
+def test_approval_is_restricted_to_the_operator_named_in_the_authority():
+    req, auth = request(), authority()
+    other = approval(req, auth, approver="other-operator")
+    result = approve_request(decide(req, auth), other, req, auth)
+    assert result.stage == "denied" and result.refusals == ("approver_not_authorized",)
+
+
+def test_approval_requires_the_plan_recorded_at_validation():
+    req, auth = request(), authority()
+    decision = decide(req, auth).model_copy(update={"plan_digest": "0" * 64})
+    result = approve_request(decision, approval(req, auth), req, auth)
+    assert result.stage == "denied" and "approval_before_validation" in result.refusals
 
 
 def test_approval_cannot_follow_a_refused_decision():
