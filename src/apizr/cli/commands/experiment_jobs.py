@@ -1,4 +1,4 @@
-"""Operator CLI for planning approved experiments and reading their receipts."""
+"""Operator CLI for approved experiment jobs and observed outcomes."""
 
 import argparse
 import json
@@ -24,16 +24,47 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     plan.add_argument(
         "--approval", type=Path, required=True, help="Approval supplied by the operator"
     )
-    show = commands.add_parser("show", help="Read and verify a previously planned job")
-    show.add_argument("job_id", metavar="JOB", help="Full job SHA-256")
-    for action in (plan, show):
+    admit = commands.add_parser(
+        "admit", help="Qualify a planned job for the local worker"
+    )
+    run = commands.add_parser(
+        "run", help="Run an admitted job once and publish its Experiment Run"
+    )
+    show = commands.add_parser("show", help="Read and verify a job and its outcome")
+    cancel = commands.add_parser("cancel", help="Request cancellation of a running job")
+    reconcile = commands.add_parser(
+        "reconcile", help="Recover a retained Run or mark an interrupted job unknown"
+    )
+    for action in (admit, run):
+        action.add_argument(
+            "--root", type=Path, required=True, help="Trusted project root"
+        )
+        action.add_argument(
+            "--authority",
+            type=Path,
+            required=True,
+            help="Current operator authority JSON",
+        )
+    for action in (admit, run, show, cancel, reconcile):
+        action.add_argument("job_id", metavar="JOB", help="Full job SHA-256")
+    for action in (plan, admit, run, show, cancel, reconcile):
         action.add_argument(
             "--store", type=Path, required=True, help="Private operator job directory"
         )
 
 
 def dispatch(args: argparse.Namespace) -> int:
-    from apizr.experiment_jobs import JobError, JobRefused, get_job, plan_job
+    from apizr.experiment_jobs import (
+        JobError,
+        JobRefused,
+        LocalExperimentWorker,
+        admit_job,
+        cancel_job,
+        get_job,
+        plan_job,
+        reconcile_job,
+        run_job,
+    )
     from apizr.experiment_requests import (
         MAX_REQUEST_BYTES,
         ExperimentApprovalV1,
@@ -43,9 +74,7 @@ def dispatch(args: argparse.Namespace) -> int:
     from apizr.workspace.files import read_regular
 
     try:
-        if args.job_command == "show":
-            job = get_job(args.store, args.job_id)
-        else:
+        if args.job_command == "plan":
             job = plan_job(
                 args.store,
                 read_regular(args.request, MAX_REQUEST_BYTES),
@@ -57,16 +86,34 @@ def dispatch(args: argparse.Namespace) -> int:
                     read_regular(args.approval, MAX_REQUEST_BYTES)
                 ),
             )
-        print(
-            json.dumps(
-                {
-                    "job_id": job.job_id,
-                    "state": job.state,
-                    "decision": job.decision.model_dump(mode="json"),
-                },
-                sort_keys=True,
+        elif args.job_command in ("admit", "run"):
+            authority = ExperimentAuthorityV1.model_validate_json(
+                read_regular(args.authority, MAX_REQUEST_BYTES)
             )
+            operation = admit_job if args.job_command == "admit" else run_job
+            job = operation(
+                args.store,
+                args.job_id,
+                authority=authority,
+                worker=LocalExperimentWorker(args.root),
+            )
+        else:
+            operation = {
+                "show": get_job,
+                "cancel": cancel_job,
+                "reconcile": reconcile_job,
+            }
+            job = operation[args.job_command](args.store, args.job_id)
+        receipt = job.progress.model_dump(
+            mode="json",
+            exclude_none=True,
+            exclude={"worker_binding", "run_digest"},
         )
+        receipt.update(job_id=job.job_id, decision=job.decision.model_dump(mode="json"))
+        if job.run is not None:
+            receipt["run_digest"] = job.progress.run_digest
+            receipt["run_diagnostics"] = [item.code for item in job.run.diagnostics]
+        print(json.dumps(receipt, sort_keys=True))
     except JobRefused as refusal:
         print(refusal.decision.model_dump_json(), file=sys.stderr)
         return 2
@@ -79,4 +126,6 @@ def dispatch(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 2
-    return 0
+    return int(
+        args.job_command == "run" and job.state in ("failed", "cancelled", "unknown")
+    )

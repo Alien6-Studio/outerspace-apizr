@@ -347,6 +347,10 @@ def publish(
 ) -> RunRecordV2: ...
 
 
+@overload
+def publish(path: Path, plan: Plan, run: Run) -> Record: ...
+
+
 def publish(path: Path, plan: Plan, run: Run) -> Record:
     """Validate binding before publication, durably publish Plan before Run, never replace."""
     try:

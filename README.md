@@ -68,6 +68,33 @@ selected prediction function. Start with the
 [Data Scientist quickstart](https://apizr.outerspace.sh/getting-started/data-science/),
 or follow the [Academy](https://apizr.outerspace.sh/academy/).
 
+### Governed jobs in 0.5.0 development
+
+The operator supplies a reviewed Experiment Plan, an authority file and an
+approval bound to the request. The job store is a private directory on the
+controller host. Admission and execution use the same operator-selected project
+root and current authority.
+
+```sh
+apizr experiment job plan --store jobs --request request.json --plan plan.json \
+  --authority authority.json --approval approval.json
+apizr experiment job admit JOB --store jobs --root project --authority authority.json
+apizr experiment job run JOB --store jobs --root project --authority authority.json
+apizr experiment job show JOB --store jobs
+```
+
+The local worker runs trusted code with host filesystem and network access. It
+requires explicit `egress` permission, a bounded wall timeout and a reviewed
+environment allowlist. It requires exact local input digests and declines
+requests for network isolation, CPU, GPU, memory or cost enforcement, parameter
+overrides and model bindings.
+
+Use `apizr experiment job cancel JOB --store jobs` from another process to
+request cancellation. After interruption, use
+`apizr experiment job reconcile JOB --store jobs` to recover a recorded Run or
+observe `unknown`. View the Run linked by a completed job with
+`apizr experiment show RUN --store jobs/history`.
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

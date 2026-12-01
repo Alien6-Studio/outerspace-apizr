@@ -1,6 +1,7 @@
 """Explicit trusted experiment execution. Host access, never a security sandbox."""
 
 import os
+import subprocess
 import sys
 import types
 from collections.abc import Callable
@@ -137,6 +138,7 @@ def main() -> None:
     descriptor = os.dup(1)
     os.dup2(2, 1)
     with os.fdopen(descriptor, "wb") as output:
+        watch = None
 
         def send(message: WorkerStarted | WorkerFinished) -> None:
             output.write(
@@ -149,6 +151,25 @@ def main() -> None:
             request = WorkloadRequest.model_validate_json(
                 encode(raw, MAX_REQUEST_BYTES)
             )
+            if len(sys.argv) == 3 and sys.argv[1] == "--parent-pipe":
+                with os.fdopen(int(sys.argv[2]), "rb") as parent_pipe:
+                    watch = subprocess.Popen(
+                        [
+                            sys.executable,
+                            "-I",
+                            "-B",
+                            "-m",
+                            "apizr.experiments.parent_watch",
+                        ],
+                        stdin=parent_pipe,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.DEVNULL,
+                        close_fds=True,
+                    )
+                assert watch.stdout is not None
+                with watch.stdout:
+                    if watch.stdout.read(1) != b"\x00":
+                        raise ValueError("parent_watch_unavailable")
             result = execute(request, send)
         except BaseException:
             result = WorkerFinished(status="failed", diagnostic="worker_failed")

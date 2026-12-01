@@ -6,7 +6,8 @@ import selectors
 import subprocess
 import sys
 import time
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
+from contextlib import ExitStack
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from hashlib import sha256
@@ -59,7 +60,12 @@ class _Outcome:
     observation: WorkerFinished | None = None
 
 
-def _exchange(request: WorkloadRequest, root: Path, options: RunOptions) -> _Outcome:
+def _exchange(
+    request: WorkloadRequest,
+    root: Path,
+    options: RunOptions,
+    cancel: Callable[[], bool] | None = None,
+) -> _Outcome:
     payload = frame(encode(request.model_dump(mode="json"), MAX_REQUEST_BYTES))
     deadline = time.monotonic() + options.timeout_ms / 1000
     environment = (
@@ -67,22 +73,44 @@ def _exchange(request: WorkloadRequest, root: Path, options: RunOptions) -> _Out
         if options.inherit_environment
         else {n: os.environ[n] for n in options.environment_names if n in os.environ}
     )
+    command = [sys.executable, "-I", "-B", "-m", "apizr.experiments.worker"]
+    if cancel is not None and cancel():
+        return _Outcome("cancelled", "execution_cancelled")
+    with ExitStack() as descriptors:
+        inherited: tuple[int, ...] = ()
+        if cancel is not None:
+            watch_reader, watch_writer = os.pipe()
+            descriptors.callback(os.close, watch_reader)
+            descriptors.callback(os.close, watch_writer)
+            command.extend(("--parent-pipe", str(watch_reader)))
+            inherited = (watch_reader,)
+        try:
+            process = subprocess.Popen(
+                command,
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+                cwd=root,
+                env=environment,
+                start_new_session=True,
+                close_fds=True,
+                pass_fds=inherited,
+                bufsize=0,
+            )
+        except OSError:
+            return _Outcome("failed", "worker_failed")
+        return _supervise(process, request, payload, deadline, cancel)
+
+
+def _supervise(
+    process: subprocess.Popen[bytes],
+    request: WorkloadRequest,
+    payload: bytes,
+    deadline: float,
+    cancel: Callable[[], bool] | None,
+) -> _Outcome:
     observed: EnvironmentEvidence | None = None
     finished: WorkerFinished | None = None
-    try:
-        process = subprocess.Popen(
-            [sys.executable, "-I", "-B", "-m", "apizr.experiments.worker"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            cwd=root,
-            env=environment,
-            start_new_session=True,
-            close_fds=True,
-            bufsize=0,
-        )
-    except OSError:
-        return _Outcome("failed", "worker_failed")
     sent = received = 0
     buffer = bytearray()
     try:
@@ -96,6 +124,8 @@ def _exchange(request: WorkloadRequest, root: Path, options: RunOptions) -> _Out
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     return _Outcome("failed", "execution_timeout", observed)
+                if cancel is not None and cancel():
+                    return _Outcome("cancelled", "execution_cancelled", observed)
                 for key, events in selector.select(min(remaining, 0.05)):
                     if events & selectors.EVENT_WRITE:
                         sent += os.write(key.fd, payload[sent : sent + 65536])
@@ -208,6 +238,7 @@ def execute_plan(
     *,
     root: Path,
     options: RunOptions | None = None,
+    cancel: Callable[[], bool] | None = None,
 ) -> ExperimentRun:
     """Execute once after exact preflight; no persistence and no automatic retry.
 
@@ -257,7 +288,7 @@ def execute_plan(
     started = datetime.now(UTC)
     monotonic_start = time.monotonic()
     try:
-        outcome = _exchange(request, root, options)
+        outcome = _exchange(request, root, options, cancel)
     except OSError:
         # A cleanup error must not erase the fact that execution was attempted.
         outcome = _Outcome("failed", "worker_cleanup_failed")

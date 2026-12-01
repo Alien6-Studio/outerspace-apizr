@@ -53,7 +53,8 @@ allowed_external_imports = ["pydantic"]
 [packages."experiment_jobs"]
 kind = "domain"
 responsibility = "Durable controller records for approved scientific workloads and their exact request, plan and operator authority."
-allowed_internal_imports = ["apizr.experiment_jobs", "apizr.experiment_requests", "apizr.experiments", "apizr.contracts.json", "apizr.workspace.files"]
+allowed_internal_imports = ["apizr.experiment_jobs", "apizr.experiment_requests", "apizr.experiments", "apizr.contracts.distribution", "apizr.contracts.json", "apizr.scientific_providers.contracts.selection", "apizr.workspace.files"]
+allowed_external_imports = ["pydantic"]
 
 [packages."tracking"]
 kind = "domain"

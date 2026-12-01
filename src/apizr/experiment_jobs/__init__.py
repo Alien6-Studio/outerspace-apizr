@@ -1,5 +1,18 @@
-"""Operator-side durable planning of approved experiments."""
+"""Operator-side lifecycle and evidence for approved experiments."""
 
+from apizr.experiment_jobs.backend import (
+    LocalExperimentWorker,
+    PreparedWorkload,
+    WorkerBackend,
+)
+from apizr.experiment_jobs.controller import (
+    RUN_HISTORY,
+    admit_job,
+    cancel_job,
+    reconcile_job,
+    run_job,
+)
+from apizr.experiment_jobs.progress import JobProgress, JobState
 from apizr.experiment_jobs.store import (
     JobError,
     JobRefused,
@@ -8,4 +21,20 @@ from apizr.experiment_jobs.store import (
     plan_job,
 )
 
-__all__ = ["JobError", "JobRefused", "PlannedJob", "get_job", "plan_job"]
+__all__ = [
+    "RUN_HISTORY",
+    "JobError",
+    "JobProgress",
+    "JobRefused",
+    "JobState",
+    "LocalExperimentWorker",
+    "PlannedJob",
+    "PreparedWorkload",
+    "WorkerBackend",
+    "admit_job",
+    "cancel_job",
+    "get_job",
+    "plan_job",
+    "reconcile_job",
+    "run_job",
+]

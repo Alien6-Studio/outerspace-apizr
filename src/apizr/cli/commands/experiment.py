@@ -155,7 +155,7 @@ def main(argv: Sequence[str]) -> int:
     )
     add_arguments(exposure)
     experiment_jobs.add_arguments(
-        commands.add_parser("job", help="Plan and inspect approved experiment jobs")
+        commands.add_parser("job", help="Manage approved experiment jobs")
     )
     args = parser.parse_args(argv)
     if args.command == "job":

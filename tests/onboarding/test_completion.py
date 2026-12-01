@@ -45,7 +45,10 @@ def test_completion_covers_actual_parsers_and_dispatch():
             ["experiment", ""],
             ("diff", "expose", "inspect", "job", "list", "run", "show"),
         ),
-        (["experiment", "job", ""], ("plan", "show")),
+        (
+            ["experiment", "job", ""],
+            ("admit", "cancel", "plan", "reconcile", "run", "show"),
+        ),
         (["experiment", "job", "plan", "--authority", ""], (FILES,)),
         (["experiment", "expose", "RUN", "--interface", ""], ("mcp", "rest")),
         (["experiment", "expose", "RUN", "--root", ""], (FILES,)),
