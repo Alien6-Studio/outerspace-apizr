@@ -3,7 +3,7 @@
 Turn existing Python functions into REST APIs or MCP tools. Inspect training
 scripts and notebooks, record experiments, and compare their results.
 
-Apizr **0.4.6** supports Python **3.11–3.15** on macOS and Linux.
+Apizr **0.4.6** supports Python **3.11.5–3.15** on macOS and Linux.
 
 [![PyPI](https://img.shields.io/pypi/v/outerspace-apizr.svg)](https://pypi.org/project/outerspace-apizr/)
 [![CI](https://github.com/Alien6-Studio/outerspace-apizr/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Alien6-Studio/outerspace-apizr/actions/workflows/ci.yml?query=branch%3Amaster)

@@ -138,3 +138,36 @@ def test_unsupported_resolver_cli_names_the_qualified_series(
     assert "uv 0.12.x or 0.13.x" in captured.err and "--uv" in captured.err
     assert '"resolver_version_unsupported"' in captured.out
     assert not (tmp_path / "unused").exists()
+
+
+def test_explicit_manylinux_resolution_passes_the_python_platform(
+    tmp_path, monkeypatch
+):
+    from apizr.plugins.preparation.resolver import Resolver, compile_evidence
+
+    native = NativeTarget(
+        Target(
+            implementation="cpython",
+            python="3.14.0",
+            platform="linux-x86_64",
+            machine="x86_64",
+            abi="cpython-314-x86_64-linux-gnu",
+        ),
+        "x86_64-manylinux_2_39",
+        {},
+    )
+    calls = []
+    monkeypatch.setattr(
+        "apizr.plugins.preparation.resolver.run",
+        lambda args, *a, **kw: (
+            calls.append(args) or Completed(0, b"retained-evidence", b"")
+        ),
+    )
+    tool = Resolver(
+        "/absolute/uv", "uv 0.13.1", Path(sys.executable), native, tmp_path, None
+    )
+    compile_evidence(tool, b"example==1.0\n", tmp_path, Control(time.monotonic() + 5))
+    arguments = list(calls[0])
+    assert (
+        arguments[arguments.index("--python-platform") + 1] == "x86_64-manylinux_2_39"
+    )

@@ -37,6 +37,8 @@ a future parent upgrade must review/remove the exception, not silently inherit i
 | csv-parse | 5.6.0 → 7.0.2 | CLI `^5.5.6` | Retains CommonJS `parse` callback API and used options; test invokes Bruno's actual `parseCSV` with BOM, quoted Unicode, trimming and empty lines |
 | uuid | 10.0.0 → 11.1.1 | JS `^10.0.0` | CommonJS remains supported in 11; Bruno uses `v4()` and exposes supported UUID functions; generation, parsing, v5 and buffer refusal checked |
 | @faker-js/faker | 9.9.0 → 10.5.0 | requests `^9.7.0` | v10 requires Node 20.19+/22.13+ for CommonJS/ESM interop; pinned Node 22.22.2 qualifies it; Bruno's number/boolean/word/alpha call shapes exercised |
+| qs | 6.16.0 → 6.17.1 | CLI and requests `^6` | Same major; only the transitive query-string helper changes, and every native collection execution still passes |
+| rimraf / glob / minimatch | 5.0.10 / 10.5.0 / 9.0.9 → 6.1.4 / 14.0.7 / 11.0.10 | requests and gaxios 7.1.3 (Google Cloud auth, unused offline) | Same call shapes in cleanup helpers; this code path is not exercised by qualification collections |
 
 The CSV/Faker/UUID major changes are limited to the actual APIs used by this
 qualification tooling. This is not a compatibility claim for every third-party
@@ -83,7 +85,7 @@ handling without Azure credentials; it does not qualify every Azure credential
 or interactive browser flow. The full npm audit reports zero vulnerabilities
 across all dependency categories. Dependabot now monitors this npm directory.
 
-The compatible tooling update selects Bruno **4.3.0** and Postman **1.76.0**.
+The compatible tooling update selects Bruno **4.3.0** and Postman **1.87.0**.
 Bruno's new CLI, JS, requests, converters and filestore packages still constrain
 the same vulnerable dependency versions. Their reviewed overrides now apply to
 parents **4.3.0**, **0.55.0**, **0.22.0**, **0.25.0** and **0.14.0**, respectively.

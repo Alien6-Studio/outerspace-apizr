@@ -1,5 +1,5 @@
 {
-  "build_inputs_manifest_sha256": "2c901500658a240d10f519d7508b95e70ed8fec13600139620cc51b61699f080",
+  "build_inputs_manifest_sha256": "ae98e9f910685ce299aa32ab882d70cdd65ecca09d9e44269fd1edeb1452ce39",
   "evidence": {
     "ci": {
       "host": "virtual-machine",

@@ -33,7 +33,7 @@ def test_homebrew_boundary_is_explicit_deterministic_and_preserves_build_identit
         {"platform": "linux", "reason": "runtime-not-qualified-in-0.4.3"},
     ]
     assert policy["build_inputs_manifest_sha256"] == (
-        "2c901500658a240d10f519d7508b95e70ed8fec13600139620cc51b61699f080"
+        "ae98e9f910685ce299aa32ab882d70cdd65ecca09d9e44269fd1edeb1452ce39"
     )
     reordered = dict(reversed(list(policy.items())))
     assert tool["encoded"](result) == tool["encoded"](
@@ -53,7 +53,7 @@ def test_development_build_refresh_preserves_frozen_publication_identity():
     )
     assert development["lock_sha256"] != published["lock_sha256"]
     assert development["policy_sha256"] != published["policy_sha256"]
-    refreshed = {"lock_sha256", "policy_sha256", "distributions"}
+    refreshed = {"lock_sha256", "policy_sha256", "distributions", "roots"}
     policy = json.loads((ROOT / "policy/homebrew-build-inputs.json").read_text())
     assert policy["python_formula"] == "python@3.15"
     assert {k: v for k, v in development.items() if k not in refreshed} == {
@@ -64,11 +64,17 @@ def test_development_build_refresh_preserves_frozen_publication_identity():
         item for item in development["distributions"] if item != previous[item["name"]]
     ]
     assert len(development["distributions"]) == len(previous)
-    assert len(changed) == 1 and changed[0]["name"] == "pluggy"
+    refreshed_builds = {item["name"]: item for item in changed}
+    assert set(refreshed_builds) == {"hatchling", "pluggy"}
     assert previous["pluggy"]["version"] == "1.6.0"
-    assert changed[0]["version"] == "1.7.0"
-    assert changed[0]["sha256"] == (
+    assert refreshed_builds["pluggy"]["version"] == "1.7.0"
+    assert refreshed_builds["pluggy"]["sha256"] == (
         "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    )
+    assert previous["hatchling"]["version"] == "1.32.4"
+    assert refreshed_builds["hatchling"]["version"] == "1.33.0"
+    assert refreshed_builds["hatchling"]["sha256"] == (
+        "415290b84f464d2884303fca8974d38e7b85579069fab02a15db0828fbb1446d"
     )
 
 

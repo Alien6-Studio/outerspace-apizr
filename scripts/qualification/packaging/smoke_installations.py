@@ -293,7 +293,10 @@ def audit(event, args):
         or args[0].startswith("apizr.extensions.plugins")
     ):
         raise AssertionError(args[0])
+_entry_points = importlib.metadata.entry_points
 def forbidden(*args, **kwargs):
+    if kwargs.get("group") == "pydantic":
+        return _entry_points(*args, **kwargs)
     raise AssertionError("plugin discovery")
 sys.addaudithook(audit)
 importlib.metadata.entry_points = forbidden

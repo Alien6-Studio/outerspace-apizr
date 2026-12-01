@@ -79,19 +79,24 @@ def test_measured_native_targets_are_explicit(
     )
 
 
+@pytest.mark.parametrize("minor", [41, 42, 43])
 @pytest.mark.parametrize("machine", ["x86_64", "aarch64"])
-def test_glibc_241_retains_the_measured_native_platform(tmp_path, monkeypatch, machine):
+def test_glibc_above_240_retains_the_measured_native_platform(
+    tmp_path, monkeypatch, machine, minor
+):
     monkeypatch.setattr(target.sys, "platform", "linux")
     monkeypatch.setattr(target.host_platform, "machine", lambda: machine)
     data = measured("linux", machine, "linux-" + machine)
-    data["libc"] = ["glibc", "2.41"]
+    data["libc"] = ["glibc", f"2.{minor}"]
     result = probe(data, tmp_path, monkeypatch)
-    assert result.resolver_platform == "native-" + machine + "-glibc-2.41"
+    assert result.resolver_platform == f"native-{machine}-glibc-2.{minor}"
     assert result.native_resolution is True
     assert result.identity.platform == "linux-" + machine
 
 
-def test_glibc_241_native_resolution_refuses_a_foreign_host(tmp_path, monkeypatch):
+def test_glibc_above_240_native_resolution_refuses_a_foreign_host(
+    tmp_path, monkeypatch
+):
     data = measured("linux", "x86_64", "linux-x86_64")
     data["libc"] = ["glibc", "2.41"]
     monkeypatch.setattr(target.sys, "platform", "linux")
@@ -125,7 +130,7 @@ def test_glibc_241_native_resolution_refuses_a_foreign_host(tmp_path, monkeypatc
         },
         {
             **measured(system="linux", platform="linux-x86_64"),
-            "libc": ["glibc", "2.42"],
+            "libc": ["glibc", "2.44"],
         },
         measured(python="3.16.0"),
     ],
