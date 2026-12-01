@@ -813,21 +813,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "31ffb0b8c0b2480821ac8bd9bc0ddd95e9f8911113ae28c9faf3aca11594d2d3",
+      "distribution_fingerprint": "6c1570fe2d8a0328c8168a6136b8270857a99ba44db1a69e802a7a080935bc2d",
       "evidence_archive": {
-        "hash": "sha256:4076b88434452e20289379068e976c4a04c65ffc8e6be31510106e150a422f0f",
-        "url": "https://files.pythonhosted.org/packages/ed/3d/2cc1a0dbc2dac6e157b4ef12bac063e1016cb7c6d7395f76665e439cf1aa/fastapi-0.161.1.tar.gz"
+        "hash": "sha256:dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab",
+        "url": "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz"
       },
       "license_files": [
         {
-          "path": "fastapi-0.161.1/LICENSE",
+          "path": "fastapi-0.165.0/LICENSE",
           "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
         }
       ],
       "name": "fastapi",
       "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
       "status": "reviewed",
-      "version": "0.161.1"
+      "version": "0.165.0"
     },
     {
       "components": [
@@ -1115,21 +1115,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "ba31dcb55ceee1c698edabbf29620d8f32524ca9152f1b16dc40588a1039f4b0",
+      "distribution_fingerprint": "5f474444bcd4c651912d24bb935dcd19bf1ad337d9709a241c6c855f3aaf8dfa",
       "evidence_archive": {
-        "hash": "sha256:dfc56ceac35d825fb6a85fa3ac36a598fee3101d264a39895a62f78c1cc95521",
-        "url": "https://files.pythonhosted.org/packages/d7/1f/d08bc6d4548cf5f6a022895d2f32c23e981fb417517358aebe612544a2ad/hypothesis-6.170.8.tar.gz"
+        "hash": "sha256:bec862247cab5e55f566f9c97f05c9403950609772cad0d13392d64413a3d858",
+        "url": "https://files.pythonhosted.org/packages/49/96/dd1cb5a3109e355bf1b5facda311aecf8c34606a9f11d01b78139c9e41a7/hypothesis-6.170.17.tar.gz"
       },
       "license_files": [
         {
-          "path": "hypothesis-6.170.8/LICENSE.txt",
+          "path": "hypothesis-6.170.17/LICENSE.txt",
           "sha256": "ac89037bac63550644dce8cf32c6765e5fab9dc1a1ce94b89f8a805f341a6750"
         }
       ],
       "name": "hypothesis",
       "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
       "status": "reviewed",
-      "version": "6.170.8"
+      "version": "6.170.17"
     },
     {
       "components": [
@@ -1245,21 +1245,25 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "def9a13c56c425973a2859e8a8c3cba50c6afae728945aab56aa4b2867f76d77",
+      "distribution_fingerprint": "f9156bd77d008190914bbd52e2aca599b5866b5ddd84e28858b16cccbd314b60",
       "evidence_archive": {
-        "hash": "sha256:8919be8c27f20a6f4423145028063f6637b42a03ce57665bb12015ee1f073529",
-        "url": "https://files.pythonhosted.org/packages/b9/32/99451b1283ec5d92ad77073f12e1c667dc10775384d8f15c2914207149dd/ipython-9.17.1.tar.gz"
+        "hash": "sha256:6319c0f5372c196397899479e6db1783dd7937abae06815d1317e8d5d51aaaaf",
+        "url": "https://files.pythonhosted.org/packages/38/04/0d945c72d5b77527273ecb4c66aa2436de7a3b3bbe3da345bf053232b886/ipython-9.18.1.tar.gz"
       },
       "license_files": [
         {
-          "path": "ipython-9.17.1/LICENSE",
+          "path": "ipython-9.18.1/COPYING.rst",
+          "sha256": "8387aac32433e5b121c355aa9e6ce2b9a399da7edd59ab94b19d4f5326b1ced0"
+        },
+        {
+          "path": "ipython-9.18.1/LICENSE",
           "sha256": "e0e390748ed440ab893ca1f135a88a920aaf5409dbb90a5b427c75c5e51268fb"
         }
       ],
       "name": "ipython",
       "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
       "status": "reviewed",
-      "version": "9.17.1"
+      "version": "9.18.1"
     },
     {
       "components": [
@@ -1599,21 +1603,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "8ef034b4d8c1e9e9b38a3a6ed684121da27cce1d94807637e00e61076ad2cc35",
+      "distribution_fingerprint": "08667a6a3e54d2ea6d1ebfb8600fe835efe7afe420c5163dfcc2380b2e047a7d",
       "evidence_archive": {
-        "hash": "sha256:87bf5d90f2d2882e2c02fcda182c2800456b985bff38913867c49706481514b0",
-        "url": "https://files.pythonhosted.org/packages/f4/32/0b4d0297064244f04af4331b65de16237cc3cce07474171ee14222a28981/markdown-3.11.2.tar.gz"
+        "hash": "sha256:81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e",
+        "url": "https://files.pythonhosted.org/packages/ca/eb/dc0fd6eff604bfb870b7fb68b90985a32caaf3c76f67736bbf7f438acd59/markdown-3.11.3.tar.gz"
       },
       "license_files": [
         {
-          "path": "markdown-3.11.2/LICENSE.md",
+          "path": "markdown-3.11.3/LICENSE.md",
           "sha256": "7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca"
         }
       ],
       "name": "markdown",
       "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
       "status": "reviewed",
-      "version": "3.11.2"
+      "version": "3.11.3"
     },
     {
       "components": [
@@ -2001,21 +2005,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "f1a6903d4b07e5a17e0c308d9635c7ae0266c7a9d7b1b333be2db9718c087cd4",
+      "distribution_fingerprint": "a778b8d6d4cc9a39ed43b85f0c1b40db2a4c47d43dbf7c02e43567c607ea09db",
       "evidence_archive": {
-        "hash": "sha256:aa38ed19bcc084ba42782a73255b3582283eced7ad6dddbd6695189e69adfb75",
-        "url": "https://files.pythonhosted.org/packages/2e/02/6e0ae9cc61bd3169d401077b507b3ebc344745171e1051ab430be012dcd9/opentelemetry_api-1.45.1.tar.gz"
+        "hash": "sha256:d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4",
+        "url": "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
       },
       "license_files": [
         {
-          "path": "opentelemetry_api-1.45.1/LICENSE",
+          "path": "opentelemetry_api-1.45.2/LICENSE",
           "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
         }
       ],
       "name": "opentelemetry-api",
       "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "1.45.1"
+      "version": "1.45.2"
     },
     {
       "components": [
@@ -2722,21 +2726,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "7695ae9a49a5201c2c5df8e492b98aa8a1716b941650d0cb1cdbc08273209c2c",
+      "distribution_fingerprint": "d153cfc704d9bde18ae0eebcd0afef3050cbbbb3ddc2479d448daa96e2e89396",
       "evidence_archive": {
-        "hash": "sha256:94f478203dd03404682a1ada216965651dd74b1d2d5ffd62e00e0837caab5c26",
-        "url": "https://files.pythonhosted.org/packages/7c/0b/8e10b2e693af8ec54346a14caf36221334775975a747c9ceaa3f8371d96d/pydantic-2.14.1.tar.gz"
+        "hash": "sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba",
+        "url": "https://files.pythonhosted.org/packages/8e/25/3ec212432a6031b65f043eaca9c820ddf87c0d0aa330023e64f79fcb5db6/pydantic-2.14.4.tar.gz"
       },
       "license_files": [
         {
-          "path": "pydantic-2.14.1/LICENSE",
+          "path": "pydantic-2.14.4/LICENSE",
           "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3"
         }
       ],
       "name": "pydantic",
       "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components. Requalified 2.14.1 from its exact hash-verified source archive on 2026-10-15; the previously reviewed legal notices remain byte-identical.",
       "status": "reviewed",
-      "version": "2.14.1"
+      "version": "2.14.4"
     },
     {
       "components": [
@@ -2748,21 +2752,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "2c686962b2cb34e017c9d4701e883d927ef0fc1a81063f215c66c70cef231c8f",
+      "distribution_fingerprint": "bb0a94e701be97fd29ac161d1726ee965a800b6f15d0cb8b708a7f27b5afefa2",
       "evidence_archive": {
-        "hash": "sha256:e50d7b94baac6c7d09927fa5ca5800a0c7ee5015c7fcff65beb3a1931b5a6e09",
-        "url": "https://files.pythonhosted.org/packages/a6/24/af4ec4be49fbc810f35b0bdcacc3d433b56bbfa469fd3bfd4ae116cd9bf1/pydantic_core-2.50.1.tar.gz"
+        "hash": "sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d",
+        "url": "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz"
       },
       "license_files": [
         {
-          "path": "pydantic_core-2.50.1/LICENSE",
+          "path": "pydantic_core-2.50.5/LICENSE",
           "sha256": "2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a"
         }
       ],
       "name": "pydantic-core",
       "notes": "MIT root code. Transitive Rust crates/native wheel contents are outside this Python lock inventory. Requalified 2.50.1 from its exact hash-verified source archive on 2026-10-15; the previously reviewed legal notices remain byte-identical.",
       "status": "reviewed",
-      "version": "2.50.1"
+      "version": "2.50.5"
     },
     {
       "components": [
@@ -3049,21 +3053,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "6ff5ee9714cdbdafb2b4fdb4a2aad46b8b3384c6da0d3d96f17db9ad4850dc04",
+      "distribution_fingerprint": "a711c0a65c3236a87121f65c2eddfdd2af3b143f690a8456ff272f48e1e4f7d2",
       "evidence_archive": {
-        "hash": "sha256:be54b7f3fa167bb83e4fcd936b887b708f4e57fe75911c02aebf53efaf8d938e",
-        "url": "https://files.pythonhosted.org/packages/5b/42/55c32bb9b12693c092ad250a0e82edb5b31ddeda6eb772de5f308b3804ad/python_multipart-0.0.32.tar.gz"
+        "hash": "sha256:b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a",
+        "url": "https://files.pythonhosted.org/packages/7e/c0/c753d487a83d873f6946cee6cbc26cea3fe59a476ad0de99a14938a2fbd8/python_multipart-0.0.34.tar.gz"
       },
       "license_files": [
         {
-          "path": "python_multipart-0.0.32/LICENSE.txt",
+          "path": "python_multipart-0.0.34/LICENSE.txt",
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         }
       ],
       "name": "python-multipart",
       "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
       "status": "reviewed",
-      "version": "0.0.32"
+      "version": "0.0.34"
     },
     {
       "components": [
@@ -3207,21 +3211,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "568ee4cf62b1fc1d301c877b87f323434e1a8053f94544ae931cad0eee3bda1c",
+      "distribution_fingerprint": "073595ec7e0f9bee3576b2b33464a8beca7c50fcd7720f12f6dfe06af0cbda34",
       "evidence_archive": {
-        "hash": "sha256:d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
-        "url": "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
+        "hash": "sha256:e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a",
+        "url": "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
       },
       "license_files": [
         {
-          "path": "pyyaml-6.0.3/LICENSE",
+          "path": "pyyaml-6.0.4/LICENSE",
           "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
         }
       ],
       "name": "pyyaml",
       "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
       "status": "reviewed",
-      "version": "6.0.3"
+      "version": "6.0.4"
     },
     {
       "components": [
@@ -3421,53 +3425,53 @@
           "scope": "Unicode name data bundled in ruff_unicode_names2; checked against https://spdx.org/licenses/Unicode-3.0.html, retain its complete notice."
         }
       ],
-      "distribution_fingerprint": "1b4aeb0fa36888ededa60a6e0bb3d9e5ae9cbdb1e0834d7588a0ec6b1519e824",
+      "distribution_fingerprint": "6790a25f4832b188c3dfb5c5a93f64604d47bd3c747b90b2d943f58882e32bd1",
       "evidence_archive": {
-        "hash": "sha256:84d632402d14c23b488f941db23712d6736a013225162062d34558c3f3c780eb",
-        "url": "https://files.pythonhosted.org/packages/ae/58/690cf56da80c8f2c8bf12042b6017beac2c34fe961f65420bcb3fb7fac38/ruff-0.17.2.tar.gz"
+        "hash": "sha256:2b04276561331300325040bdca21460770029ec574d4c479099e39e8ad1ed43c",
+        "url": "https://files.pythonhosted.org/packages/df/8e/6929d337aa5380aafc7355f3149f3ccfe55cba5fdd34a045697ebaceb5a0/ruff-0.17.6.tar.gz"
       },
       "license_files": [
         {
-          "path": "ruff-0.17.2/LICENSE",
+          "path": "ruff-0.17.6/LICENSE",
           "sha256": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_annotate_snippets/LICENSE-APACHE",
+          "path": "ruff-0.17.6/crates/ruff_annotate_snippets/LICENSE-APACHE",
           "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_annotate_snippets/LICENSE-MIT",
+          "path": "ruff-0.17.6/crates/ruff_annotate_snippets/LICENSE-MIT",
           "sha256": "6efb0476a1cc085077ed49357026d8c173bf33017278ef440f222fb9cbcb66e6"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_unicode_names2/LICENSE-APACHE",
+          "path": "ruff-0.17.6/crates/ruff_unicode_names2/LICENSE-APACHE",
           "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_unicode_names2/LICENSE-MIT",
+          "path": "ruff-0.17.6/crates/ruff_unicode_names2/LICENSE-MIT",
           "sha256": "6d3a9431e65e69c73a8923e6517b889d17549b23db406b9ec027710d16af701f"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_unicode_names2/data/LICENSE-UNICODE",
+          "path": "ruff-0.17.6/crates/ruff_unicode_names2/data/LICENSE-UNICODE",
           "sha256": "f858d5fab15f87699a92876e78d7699a92bdb116b57bf64bf6778c374b5cb0fe"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_unicode_names2_generator/LICENSE-APACHE",
+          "path": "ruff-0.17.6/crates/ruff_unicode_names2_generator/LICENSE-APACHE",
           "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
         },
         {
-          "path": "ruff-0.17.2/crates/ruff_unicode_names2_generator/LICENSE-MIT",
+          "path": "ruff-0.17.6/crates/ruff_unicode_names2_generator/LICENSE-MIT",
           "sha256": "6d3a9431e65e69c73a8923e6517b889d17549b23db406b9ec027710d16af701f"
         },
         {
-          "path": "ruff-0.17.2/crates/ty_vendored/vendor/typeshed/LICENSE",
+          "path": "ruff-0.17.6/crates/ty_vendored/vendor/typeshed/LICENSE",
           "sha256": "295f8538c94ae5c3043301cf7cff1c852dab6a786a8ddee471e061b40d5ecabe"
         }
       ],
       "name": "ruff",
       "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
       "status": "reviewed",
-      "version": "0.17.2"
+      "version": "0.17.6"
     },
     {
       "components": [
@@ -3643,21 +3647,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "3cde805fcf85142985e4c402eded5ac8e00683ad6fa4e42a134544cebfdddf40",
+      "distribution_fingerprint": "42cc95c82a2870ac437943cd80ee915976f9459df8327a869569ac998bc5bf54",
       "evidence_archive": {
-        "hash": "sha256:3d931de246ed870e35ce605974440816ef895e592f255d1396cfdf191d4c4318",
-        "url": "https://files.pythonhosted.org/packages/ad/eb/4e197bf26b023abafc5e9043ec8710d7de0fcb032d0969045236d72aa0b1/starlette-1.9.0.tar.gz"
+        "hash": "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b",
+        "url": "https://files.pythonhosted.org/packages/48/bb/3d8757f21e9a53d9035c9eb039a777047139a16bfdbedfc7a58241c3d914/starlette-1.10.0.tar.gz"
       },
       "license_files": [
         {
-          "path": "starlette-1.9.0/LICENSE.md",
+          "path": "starlette-1.10.0/LICENSE.md",
           "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
         }
       ],
       "name": "starlette",
       "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
       "status": "reviewed",
-      "version": "1.9.0"
+      "version": "1.10.0"
     },
     {
       "components": [
@@ -3795,21 +3799,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "ec7d6c4d06d2e4ca69cbfe00dc2e900bd7df7827b4ba8c8d3a5cc70d580cdfc5",
+      "distribution_fingerprint": "40a1ff9a4972206a2ce490b16a6f46d8e0afff08f39992ab76ecb0bc6acbbacd",
       "evidence_archive": {
-        "hash": "sha256:a6b1ccd08c04b4a06fb5aeb381be99de5ad1e5375c1785e31d78c880feb57687",
-        "url": "https://files.pythonhosted.org/packages/06/61/53d562a57b28c08eda40b258c0f975e360541943ad7c7bef897a40caafda/tornado-6.5.10.tar.gz"
+        "hash": "sha256:28e6311402af59c8b02e3fa0f5e7d8eb465b25081381803b127d97e6a4395d5a",
+        "url": "https://files.pythonhosted.org/packages/64/2b/8ff2b41620cbba0eeb0862fed21dcaa5a2ad36c6dd9bb465f9ff7a147be2/tornado-6.6.1.tar.gz"
       },
       "license_files": [
         {
-          "path": "tornado-6.5.10/LICENSE",
+          "path": "tornado-6.6.1/LICENSE",
           "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
         }
       ],
       "name": "tornado",
       "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
       "status": "reviewed",
-      "version": "6.5.10"
+      "version": "6.6.1"
     },
     {
       "components": [
@@ -4162,21 +4166,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "ba611614bae102f4da9a43423f3a119733075f45b87fa23ba262cd24cab68528",
+      "distribution_fingerprint": "590cca7cfd476b0ca4962b4436267f21da95bd6acf5c710229e5620fc90fa84d",
       "evidence_archive": {
-        "hash": "sha256:1c7dd93a1c9f89297471493674b1fc1d9467cafd45374f2172213046bdb3a329",
-        "url": "https://files.pythonhosted.org/packages/30/4b/4692be6d5bf739ed049b3813901c42091f8c054df89d5c089343823dea0d/websockets-17.3.tar.gz"
+        "hash": "sha256:09d3939b70df0c8ad2da145ebd50978bccaee1d565e838b0e7921a34d38571eb",
+        "url": "https://files.pythonhosted.org/packages/75/79/590c5f0cc7d1661195aeefccb0e342b79f4c77d368d526d028821a390332/websockets-17.4.tar.gz"
       },
       "license_files": [
         {
-          "path": "websockets-17.3/LICENSE",
+          "path": "websockets-17.4/LICENSE",
           "sha256": "3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8"
         }
       ],
       "name": "websockets",
       "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
       "status": "reviewed",
-      "version": "17.3"
+      "version": "17.4"
     }
   ],
   "review_date": "2026-10-19",
