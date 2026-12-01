@@ -31,19 +31,19 @@ def test_python_support_cannot_drift_between_metadata_runtime_and_ci():
     )
     for path in PROJECTS.values():
         project = tomllib.loads((path / "pyproject.toml").read_text())["project"]
-        assert project["requires-python"] == ">=3.11,<3.16"
+        assert project["requires-python"] == ">=3.11.5,<3.16"
     launcher = ROOT / "plugins/mcp/distribution"
     assert (
         tomllib.loads((launcher / "pyproject.toml").read_text())["project"][
             "requires-python"
         ]
-        == ">=3.11,<3.16"
+        == ">=3.11.5,<3.16"
     )
     assert (
         json.loads((launcher / "manifest.json").read_text())["compatibility"][
             "runtimes"
         ]["python"]
-        == ">=3.11,<3.16"
+        == ">=3.11.5,<3.16"
     )
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
     classifiers = {
