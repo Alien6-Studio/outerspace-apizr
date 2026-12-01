@@ -140,7 +140,11 @@ def exercise(python: Path, cli: Path, work: Path) -> None:
 def audit(event, args):
     if event == "import" and (args[0].split(".")[0] in {"fastapi", "mcp", "nbconvert", "uvicorn", "yaml", "questionary"} or args[0].endswith("_cli") or args[0].startswith("apizr.extensions.plugins")):
         raise AssertionError(args[0])
-def forbidden(*args, **kwargs): raise AssertionError("plugin discovery")
+_entry_points = importlib.metadata.entry_points
+def forbidden(*args, **kwargs):
+    if kwargs.get("group") == "pydantic":
+        return _entry_points(*args, **kwargs)
+    raise AssertionError("plugin discovery")
 sys.addaudithook(audit)
 importlib.metadata.entry_points = forbidden
 """

@@ -83,7 +83,7 @@ handling without Azure credentials; it does not qualify every Azure credential
 or interactive browser flow. The full npm audit reports zero vulnerabilities
 across all dependency categories. Dependabot now monitors this npm directory.
 
-The compatible tooling update selects Bruno **4.3.0** and Postman **1.76.0**.
+The compatible tooling update selects Bruno **4.3.0** and Postman **1.87.0**.
 Bruno's new CLI, JS, requests, converters and filestore packages still constrain
 the same vulnerable dependency versions. Their reviewed overrides now apply to
 parents **4.3.0**, **0.55.0**, **0.22.0**, **0.25.0** and **0.14.0**, respectively.
