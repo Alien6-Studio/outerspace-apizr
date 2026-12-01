@@ -78,7 +78,16 @@ def _refusals(
     found: set[Refusal] = set()
     if request.plan_digest != plan_digest(plan):
         found.add("plan_mismatch")
-    if isinstance(plan, ExperimentPlan) and request.code.digest != plan.subject.digest:
+    if isinstance(plan, ExperimentPlanV2):
+        source = plan.subject.identity
+        code_matches = (
+            source is not None
+            and request.code.reference == source.reference
+            and request.code.digest == source.digest
+        )
+    else:
+        code_matches = request.code.digest == plan.subject.digest
+    if not code_matches:
         found.add("code_not_in_plan")
     if request.code not in authority.code:
         found.add("code_not_authorized")
@@ -99,6 +108,8 @@ def _refusals(
     if request.executor not in authority.executors:
         found.add("executor_not_authorized")
     limits = request.limits
+    if "timeout" not in authority.enforceable:
+        found.add("limit_unenforceable")
     if limits.timeout_seconds > authority.max_timeout_seconds:
         found.add("timeout_exceeds_authority")
     if limits.network == "egress" and not authority.allow_network:

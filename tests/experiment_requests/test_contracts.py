@@ -25,7 +25,15 @@ from apizr.experiment_requests import (
     request_digest,
     validate_request,
 )
-from apizr.experiments import ExperimentPlan, plan_digest
+from apizr.experiments import (
+    CaptureIdentity,
+    CaptureMode,
+    EvidenceOrigin,
+    ExperimentPlan,
+    ExperimentPlanV2,
+    SourceEvidence,
+    plan_digest,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = ExperimentPlan.model_validate_json(
@@ -89,6 +97,39 @@ def test_valid_request_is_validated_and_bound_to_exact_identities():
     assert decision.request_digest == request_digest(request())
     assert decision.authority_digest == authority_digest(authority())
     assert decision.plan_digest == plan_digest(PLAN)
+
+
+def test_timeout_must_be_enforceable_even_when_within_the_maximum():
+    assert decide(auth=authority(enforceable=("memory",))).refusals == (
+        "limit_unenforceable",
+    )
+
+
+@pytest.mark.parametrize("case", ["match", "reference", "digest", "unknown"])
+def test_v2_code_is_bound_to_the_source_recorded_in_the_plan(case):
+    source = PLAN.subject
+    plan = ExperimentPlanV2(
+        subject=(
+            SourceEvidence()
+            if case == "unknown"
+            else SourceEvidence(identity=source, origin=EvidenceOrigin.RUNTIME)
+        ),
+        capture=CaptureIdentity(
+            mode=CaptureMode.SDK_SESSION, producer="sdk", producer_version="1"
+        ),
+        execution=PLAN.execution,
+        parameters=PLAN.parameters,
+    )
+    code = ArtifactRef(
+        reference="other.py" if case == "reference" else source.reference,
+        digest=sha256(b"other").hexdigest() if case == "digest" else source.digest,
+    )
+    proposed = request(plan_digest=plan_digest(plan), code=code)
+    decision = validate_request(request_bytes(proposed), authority(code=(code,)), plan)
+    if case == "match":
+        assert decision.stage == "validated"
+    else:
+        assert decision.refusals == ("code_not_in_plan",)
 
 
 def test_serialization_is_canonical_and_stable():
