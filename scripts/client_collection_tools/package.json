@@ -9,7 +9,8 @@
       "axios": "1.20.0",
       "csv-parse": "7.0.2",
       "form-data": "4.0.6",
-      "js-yaml": "4.3.2"
+      "js-yaml": "4.3.2",
+      "qs": "6.17.1"
     },
     "@usebruno/js@0.55.0": {
       "axios": "1.20.0",
@@ -18,7 +19,11 @@
     },
     "@usebruno/requests@0.22.0": {
       "axios": "1.20.0",
-      "@faker-js/faker": "10.5.0"
+      "@faker-js/faker": "10.5.0",
+      "qs": "6.17.1",
+      "rimraf": "6.1.4",
+      "glob": "14.0.7",
+      "minimatch": "11.0.10"
     },
     "@usebruno/converters@0.25.0": {
       "js-yaml": "4.3.2"
