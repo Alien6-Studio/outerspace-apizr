@@ -63,6 +63,8 @@ def run_uv(
                         control.remaining(), command_deadline - time.monotonic()
                     )
                     if remaining <= 0:
+                        # The sync deadline can expire between the two clock reads.
+                        control.check()
                         raise PluginError("uv_timeout")
                     try:
                         code = process.wait(timeout=min(0.05, remaining))
