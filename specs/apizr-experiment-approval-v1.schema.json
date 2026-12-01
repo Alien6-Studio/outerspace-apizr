@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "description": "An operator's decision about one validated request under one authority.",
+  "properties": {
+    "schema_version": {
+      "const": "apizr.experiment-approval/v1",
+      "default": "apizr.experiment-approval/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "approver": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Approver",
+      "type": "string"
+    },
+    "request_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Request Digest",
+      "type": "string"
+    },
+    "authority_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Authority Digest",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "granted",
+        "denied"
+      ],
+      "title": "Decision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approver",
+    "request_digest",
+    "authority_digest",
+    "decision"
+  ],
+  "title": "ExperimentApprovalV1",
+  "type": "object"
+}

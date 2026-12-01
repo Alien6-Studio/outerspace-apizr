@@ -44,6 +44,12 @@ responsibility = "Explicit governed execution of trusted code in fresh local pro
 kind = "domain"
 responsibility = "Content-addressed experiment contracts, bounded evidence producers, static inspection, explicit trusted local workload execution, immutable local history, deterministic evidence comparison and explicit Run binding to repository exposure; no remote tracking, registry or causal inference."
 
+[packages."experiment_requests"]
+kind = "domain"
+responsibility = "Agent-proposed experiment request, operator authority, approval and decision contracts with pure offline validation; no execution, process, network, file or credential access."
+allowed_internal_imports = ["apizr.experiment_requests", "apizr.experiments", "apizr.contracts.distribution", "apizr.contracts.json"]
+allowed_external_imports = ["pydantic"]
+
 [packages."tracking"]
 kind = "domain"
 responsibility = "In-process experiment-tracking SDK sessions, bounded observation of existing kernel executions and explicit logging, publishing canonical experiment evidence through experiments; no execution isolation, CLI, plugin management or scientific-library dependency."

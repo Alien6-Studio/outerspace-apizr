@@ -1,0 +1,307 @@
+{
+  "$defs": {
+    "ArtifactRef": {
+      "additionalProperties": false,
+      "description": "An exact project-relative artifact; a mutable name is never an identity.",
+      "properties": {
+        "reference": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference",
+        "digest"
+      ],
+      "title": "ArtifactRef",
+      "type": "object"
+    },
+    "FrozenJSON": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "maximum": 9223372036854775807,
+          "minimum": -9223372036854775808,
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "maxLength": 8192,
+          "type": "string"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/FrozenJSON"
+          },
+          "maxItems": 1024,
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "$ref": "#/$defs/FrozenJSON"
+          },
+          "maxProperties": 1024,
+          "propertyNames": {
+            "maxLength": 256
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ModelRef": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "revision": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Revision",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "revision",
+        "digest"
+      ],
+      "title": "ModelRef",
+      "type": "object"
+    },
+    "ParameterRule": {
+      "additionalProperties": false,
+      "description": "Exact allowed values, or an inclusive numeric range; never both.",
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "choices": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/FrozenJSON"
+              },
+              "maxItems": 64,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Choices"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "maximum": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Maximum"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "ParameterRule",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "What the operator permits. The agent never selects or supplies this.",
+  "properties": {
+    "schema_version": {
+      "const": "apizr.experiment-authority/v1",
+      "default": "apizr.experiment-authority/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "operator": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Operator",
+      "type": "string"
+    },
+    "executors": {
+      "items": {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "title": "Executors",
+      "type": "array"
+    },
+    "code": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "maxItems": 256,
+      "title": "Code",
+      "type": "array"
+    },
+    "data": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ArtifactRef"
+      },
+      "maxItems": 256,
+      "title": "Data",
+      "type": "array"
+    },
+    "models": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ModelRef"
+      },
+      "maxItems": 64,
+      "title": "Models",
+      "type": "array"
+    },
+    "parameters": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ParameterRule"
+      },
+      "maxItems": 256,
+      "title": "Parameters",
+      "type": "array"
+    },
+    "allow_network": {
+      "default": false,
+      "title": "Allow Network",
+      "type": "boolean"
+    },
+    "enforceable": {
+      "default": [
+        "timeout"
+      ],
+      "items": {
+        "enum": [
+          "timeout",
+          "cpu",
+          "memory",
+          "gpu",
+          "cost"
+        ],
+        "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Enforceable",
+      "type": "array"
+    },
+    "max_timeout_seconds": {
+      "maximum": 86400,
+      "minimum": 1,
+      "title": "Max Timeout Seconds",
+      "type": "integer"
+    },
+    "max_cpu_seconds": {
+      "anyOf": [
+        {
+          "maximum": 86400,
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Cpu Seconds"
+    },
+    "max_memory_bytes": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740992,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Memory Bytes"
+    },
+    "max_gpu_count": {
+      "anyOf": [
+        {
+          "maximum": 1024,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Gpu Count"
+    },
+    "max_cost_units": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740992,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Cost Units"
+    }
+  },
+  "required": [
+    "operator",
+    "executors",
+    "max_timeout_seconds"
+  ],
+  "title": "ExperimentAuthorityV1",
+  "type": "object"
+}
