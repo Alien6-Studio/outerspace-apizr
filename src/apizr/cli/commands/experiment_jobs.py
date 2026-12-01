@@ -24,6 +24,9 @@ def add_arguments(parser: argparse.ArgumentParser) -> None:
     plan.add_argument(
         "--approval", type=Path, required=True, help="Approval supplied by the operator"
     )
+    plan.add_argument(
+        "--idempotency-key", help="Replay key scoped to this operator and job store"
+    )
     admit = commands.add_parser(
         "admit", help="Qualify a planned job for the local worker"
     )
@@ -85,6 +88,7 @@ def dispatch(args: argparse.Namespace) -> int:
                 approval=ExperimentApprovalV1.model_validate_json(
                     read_regular(args.approval, MAX_REQUEST_BYTES)
                 ),
+                idempotency_key=args.idempotency_key,
             )
         elif args.job_command in ("admit", "run"):
             authority = ExperimentAuthorityV1.model_validate_json(
@@ -109,7 +113,12 @@ def dispatch(args: argparse.Namespace) -> int:
             exclude_none=True,
             exclude={"worker_binding", "run_digest"},
         )
-        receipt.update(job_id=job.job_id, decision=job.decision.model_dump(mode="json"))
+        receipt.update(
+            job_id=job.job_id,
+            decision=job.decision.model_dump(mode="json"),
+            approved_timeout_ms=1000 * job.request.limits.timeout_seconds,
+            usage=job.usage.model_dump(mode="json", exclude_none=True),
+        )
         if job.run is not None:
             receipt["run_digest"] = job.progress.run_digest
             receipt["run_diagnostics"] = [item.code for item in job.run.diagnostics]

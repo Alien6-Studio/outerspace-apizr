@@ -98,8 +98,11 @@ def test_reopen_in_fresh_process_and_cli_retry_preserves_original_submission(
             timeout=30,
         )
 
-    planned = cli("plan", *flags)
+    key = "training-client-replay-9c43d2"
+    planned = cli("plan", *flags, "--idempotency-key", key)
     assert planned.returncode == 0, planned.stderr
+    assert key.encode() not in planned.stdout
+    assert key.encode() not in (store / "jobs-v1.sqlite3").read_bytes()
     receipt = json.loads(planned.stdout)
     assert receipt["state"] == "planned"
     assert receipt["decision"]["stage"] == "approved"
@@ -107,6 +110,11 @@ def test_reopen_in_fresh_process_and_cli_retry_preserves_original_submission(
     shown = cli("show", receipt["job_id"])
     assert shown.returncode == 0 and shown.stdout == planned.stdout
     (tmp_path / "request.json").write_bytes(raw)
+    assert cli("plan", *flags, "--idempotency-key", key).stdout == planned.stdout
+    assert (
+        cli("plan", *flags, "--idempotency-key", "another-client").stdout
+        == planned.stdout
+    )
     assert cli("plan", *flags).stdout == planned.stdout
     job = get_job(store, receipt["job_id"])
     assert job.submitted == reformatted
@@ -172,7 +180,12 @@ def test_concurrent_first_submissions_keep_one_approval_and_wire_hash(
     submissions = [b" " * length + raw for length in range(8)]
     with ThreadPoolExecutor(max_workers=8) as pool:
         result = list(
-            pool.map(lambda data: plan_job(store, data, **inputs), submissions)
+            pool.map(
+                lambda data: plan_job(
+                    store, data, **inputs, idempotency_key="same-key"
+                ),
+                submissions,
+            )
         )
     assert all(job == result[0] for job in result)
     assert result[0].decision.submitted_sha256 in {
@@ -182,8 +195,82 @@ def test_concurrent_first_submissions_keep_one_approval_and_wire_hash(
     updated = inputs["approval"].model_copy(
         update={"authority_digest": authority_digest(changed)}
     )
-    new = plan_job(store, raw, **(inputs | {"authority": changed, "approval": updated}))
+    new_inputs = inputs | {"authority": changed, "approval": updated}
+    with pytest.raises(JobError, match="job_idempotency_conflict"):
+        plan_job(store, raw, **new_inputs, idempotency_key="same-key")
+    new = plan_job(store, raw, **new_inputs)
     assert new.job_id != result[0].job_id and get_job(store, new.job_id) == new
+
+
+def test_competing_agents_cannot_rebind_an_operator_key(tmp_path, workload):
+    raw, inputs = workload
+    store = tmp_path / "jobs"
+    other_request = ExperimentRequestV1.model_validate_json(raw).model_copy(
+        update={"proposer": "another-agent"}
+    )
+    updated = inputs["approval"].model_copy(
+        update={"request_digest": request_digest(other_request)}
+    )
+    candidates = (
+        (raw, inputs),
+        (request_bytes(other_request), inputs | {"approval": updated}),
+    )
+
+    def submit(candidate):
+        body, approved = candidate
+        try:
+            return plan_job(
+                store, body, **approved, idempotency_key="workflow-42"
+            ).job_id
+        except JobError as error:
+            return str(error)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(submit, candidates))
+    assert results.count("job_idempotency_conflict") == 1
+    winner = results.index(next(result for result in results if len(result) == 64))
+    assert submit(candidates[winner]) == results[winner]
+    with closing(sqlite3.connect(store / "jobs-v1.sqlite3")) as db:
+        assert db.execute("SELECT COUNT(*) FROM job_plans").fetchone()[0] == 1
+        assert db.execute("SELECT COUNT(*) FROM job_keys").fetchone()[0] == 1
+    with pytest.raises(JobRefused, match="approval_binding_mismatch"):
+        plan_job(
+            store, request_bytes(other_request), **inputs, idempotency_key="unapproved"
+        )
+
+
+def test_idempotency_key_is_scoped_to_operator(tmp_path, workload):
+    raw, inputs = workload
+    store = tmp_path / "jobs"
+    first = plan_job(store, raw, **inputs, idempotency_key="workflow-42")
+    other_authority = inputs["authority"].model_copy(
+        update={"operator": "second-operator"}
+    )
+    other_approval = inputs["approval"].model_copy(
+        update={
+            "approver": other_authority.operator,
+            "authority_digest": authority_digest(other_authority),
+        }
+    )
+    second = plan_job(
+        store,
+        raw,
+        plan=inputs["plan"],
+        authority=other_authority,
+        approval=other_approval,
+        idempotency_key="workflow-42",
+    )
+    assert second.job_id != first.job_id
+    assert second.request == first.request and second.authority != first.authority
+
+
+def test_invalid_key_leaves_no_store_and_leaks_no_input(tmp_path, workload):
+    raw, inputs = workload
+    store = tmp_path / "jobs"
+    key = "private token with spaces"
+    with pytest.raises(JobError, match=r"^job_idempotency_key_invalid$"):
+        plan_job(store, raw, **inputs, idempotency_key=key)
+    assert not store.exists()
 
 
 @pytest.mark.parametrize(

@@ -12,7 +12,7 @@ from apizr.experiment_jobs.controller import (
     reconcile_job,
     run_job,
 )
-from apizr.experiment_jobs.progress import JobProgress, JobState
+from apizr.experiment_jobs.progress import JobProgress, JobState, JobUsage
 from apizr.experiment_jobs.store import (
     JobError,
     JobRefused,
@@ -27,6 +27,7 @@ __all__ = [
     "JobProgress",
     "JobRefused",
     "JobState",
+    "JobUsage",
     "LocalExperimentWorker",
     "PlannedJob",
     "PreparedWorkload",

@@ -65,9 +65,15 @@ def _exchange(
     root: Path,
     options: RunOptions,
     cancel: Callable[[], bool] | None = None,
+    deadline: float | None = None,
 ) -> _Outcome:
     payload = frame(encode(request.model_dump(mode="json"), MAX_REQUEST_BYTES))
-    deadline = time.monotonic() + options.timeout_ms / 1000
+    now = time.monotonic()
+    limit = now + options.timeout_ms / 1000
+    if deadline is not None:
+        limit = min(limit, deadline)
+        if limit <= now:
+            return _Outcome("failed", "execution_timeout")
     environment = (
         dict(os.environ)
         if options.inherit_environment
@@ -99,7 +105,7 @@ def _exchange(
             )
         except OSError:
             return _Outcome("failed", "worker_failed")
-        return _supervise(process, request, payload, deadline, cancel)
+        return _supervise(process, request, payload, limit, cancel)
 
 
 def _supervise(
@@ -239,11 +245,13 @@ def execute_plan(
     root: Path,
     options: RunOptions | None = None,
     cancel: Callable[[], bool] | None = None,
+    deadline: float | None = None,
 ) -> ExperimentRun:
     """Execute once after exact preflight; no persistence and no automatic retry.
 
     The caller persists every returned status. Admission/source/input failures
     raise before worker launch. Environment facts come only from a started worker.
+    A controller's monotonic deadline can shorten the reviewed Plan's timeout.
     """
     inspection = ExperimentInspection.model_validate(inspection)
     plan = ExperimentPlan.model_validate(plan)
@@ -288,7 +296,7 @@ def execute_plan(
     started = datetime.now(UTC)
     monotonic_start = time.monotonic()
     try:
-        outcome = _exchange(request, root, options, cancel)
+        outcome = _exchange(request, root, options, cancel, deadline)
     except OSError:
         # A cleanup error must not erase the fact that execution was attempted.
         outcome = _Outcome("failed", "worker_cleanup_failed")

@@ -83,6 +83,14 @@ apizr experiment job run JOB --store jobs --root project --authority authority.j
 apizr experiment job show JOB --store jobs
 ```
 
+For retries from a client or a workflow checkpoint, pass the same
+`--idempotency-key` to `job plan`. Keys contain 1 to 128 ASCII letters,
+digits, periods, underscores or hyphens. A key belongs to one operator in one
+job store. It binds to the exact approved request, including its plan and input
+digests. Reusing the key for a different request is refused. Replaying a request
+with a different key still returns the same job. A separate execution requires
+a distinct request and approval.
+
 The local worker runs trusted code with host filesystem and network access. It
 requires explicit `egress` permission, a bounded wall timeout and a reviewed
 environment allowlist. It requires exact local input digests and declines
@@ -93,7 +101,11 @@ Use `apizr experiment job cancel JOB --store jobs` from another process to
 request cancellation. After interruption, use
 `apizr experiment job reconcile JOB --store jobs` to recover a recorded Run or
 observe `unknown`. View the Run linked by a completed job with
-`apizr experiment show RUN --store jobs/history`.
+`apizr experiment show RUN --store jobs/history`. The job receipt shows the
+approved time ceiling, the qualified worker's timeout and the deadline reserved
+at launch. Its wall-time usage comes from the retained Run. An interrupted job
+without a Run reports unknown usage. CPU, GPU, memory and cost measurements are
+unsupported by the controller.
 
 ## Go further
 

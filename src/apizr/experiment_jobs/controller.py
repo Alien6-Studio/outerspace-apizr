@@ -1,6 +1,7 @@
 """Admission, execution, cancellation and reconciliation of governed jobs."""
 
-from datetime import UTC, datetime
+import time
+from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from apizr.experiment_jobs.store import (
     _load,
     _progress,
     _read_result,
+    _reserve_attempt,
     _write_progress,
     get_job,
 )
@@ -29,10 +31,27 @@ def _verify_authority(job: PlannedJob, authority: ExperimentAuthorityV1) -> None
         raise JobError("job_authority_changed")
 
 
-def _prepare(job: PlannedJob, worker: WorkerBackend) -> PreparedWorkload:
+def _prepare(job: PlannedJob, worker: WorkerBackend) -> tuple[PreparedWorkload, int]:
     if worker.executor != job.request.executor:
         raise JobError("job_worker_mismatch")
-    return worker.prepare(job)
+    prepared = worker.prepare(job)
+    limits = job.request.limits
+    if any(
+        value is not None
+        for value in (
+            limits.cpu_seconds,
+            limits.memory_bytes,
+            limits.gpu_count,
+            limits.cost_units,
+        )
+    ):
+        raise JobError("job_worker_resource_unsupported")
+    timeout = prepared.timeout_ms
+    if type(timeout) is not int or timeout < 1:
+        raise JobError("job_budget_unenforceable")
+    if timeout > 1000 * limits.timeout_seconds:
+        raise JobError("job_worker_timeout_exceeds_request")
+    return prepared, timeout
 
 
 def admit_job(
@@ -45,7 +64,7 @@ def admit_job(
         return job
     if job.state not in ("planned", "admitted"):
         raise JobError("job_admission_state_invalid")
-    prepared = _prepare(job, worker)
+    prepared, timeout = _prepare(job, worker)
     with _ledger(store, write=True) as db:
         progress, _ = _progress(db, job_id)
         if progress.state == "planned":
@@ -58,10 +77,18 @@ def admit_job(
                     worker_binding=prepared.binding,
                     admitted_at=now,
                     updated_at=now,
+                    timeout_ms=timeout,
                 ),
             )
-        elif progress.worker_binding != prepared.binding:
+        elif progress.worker_binding != prepared.binding or progress.timeout_ms not in (
+            None,
+            timeout,
+        ):
             raise JobError("job_worker_binding_changed")
+        elif progress.state == "admitted" and progress.timeout_ms is None:
+            _write_progress(
+                db, job_id, progress.model_copy(update={"timeout_ms": timeout})
+            )
     return get_job(store, job_id)
 
 
@@ -151,25 +178,39 @@ def run_job(
             raise JobError("job_reconciliation_required")
         if job.state != "admitted":
             raise JobError("job_not_admitted")
-        prepared = _prepare(job, worker)
-        if job.progress.worker_binding != prepared.binding:
+        prepared, timeout = _prepare(job, worker)
+        if (
+            job.progress.worker_binding != prepared.binding
+            or job.progress.timeout_ms not in (None, timeout)
+        ):
             raise JobError("job_worker_binding_changed")
         try:
             prepare_store(store / RUN_HISTORY)
         except StoreError:
             raise JobError("job_history_unavailable") from None
-        now = datetime.now(UTC)
-        running = job.progress.model_copy(
-            update={
-                "state": "running",
-                "started_at": now,
-                "updated_at": now,
-            }
-        )
         with _ledger(store, write=True) as db:
+            progress, _ = _progress(db, job_id)
+            if (
+                progress.state != "admitted"
+                or progress.worker_binding != prepared.binding
+                or progress.timeout_ms not in (None, timeout)
+            ):
+                raise JobError("job_admission_state_changed")
+            now = datetime.now(UTC)
+            deadline = time.monotonic() + timeout / 1000
+            running = progress.model_copy(
+                update={
+                    "state": "running",
+                    "started_at": now,
+                    "updated_at": now,
+                    "timeout_ms": timeout,
+                    "deadline_at": now + timedelta(milliseconds=timeout),
+                }
+            )
+            _reserve_attempt(db, job_id, running)
             _write_progress(db, job_id, running)
         try:
-            run = prepared.execute(lambda: _cancel_requested(store, job_id))
+            run = prepared.execute(lambda: _cancel_requested(store, job_id), deadline)
             payload = run_bytes(run)
             _read_result(job, payload)
         except (OSError, ValueError, RecursionError, KeyboardInterrupt):

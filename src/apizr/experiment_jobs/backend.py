@@ -25,10 +25,11 @@ from apizr.workspace.files import absolute_path, directory_fd, read_regular
 
 @dataclass(frozen=True)
 class PreparedWorkload:
-    """A qualified operator binding and the execution that implements that binding."""
+    """Worker binding, enforceable wall limit and execution under a monotonic deadline."""
 
     binding: str
-    execute: Callable[[Callable[[], bool]], Run]
+    execute: Callable[[Callable[[], bool], float], Run]
+    timeout_ms: int | None = None
 
 
 class WorkerBackend(Protocol):
@@ -158,9 +159,14 @@ class LocalExperimentWorker:
             )
         ).hexdigest()
 
-        def execute(cancel: Callable[[], bool]) -> Run:
+        def execute(cancel: Callable[[], bool], deadline: float | None = None) -> Run:
             return execute_plan(
-                inspection, plan, root=root, options=options, cancel=cancel
+                inspection,
+                plan,
+                root=root,
+                options=options,
+                cancel=cancel,
+                deadline=deadline,
             )
 
-        return PreparedWorkload(binding, execute)
+        return PreparedWorkload(binding, execute, timeout_ms=options.timeout_ms)
