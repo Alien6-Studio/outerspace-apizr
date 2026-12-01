@@ -269,8 +269,13 @@ def test_worker_rechecks_known_input(tmp_path, monkeypatch):
     assert worker.execute(req, lambda event: None).diagnostic == "input_changed"
 
 
-@pytest.mark.parametrize("invalid", [False, True])
-def test_worker_main_private_descriptor_and_bounded_frames(monkeypatch, invalid):
+@pytest.mark.parametrize(
+    "invalid,watch_reply",
+    [(False, None), (True, None), (False, b"\x00"), (False, b"")],
+)
+def test_worker_main_private_descriptor_and_bounded_frames(
+    monkeypatch, invalid, watch_reply
+):
     from apizr.execution.protocol import frame, size
 
     req = request()
@@ -282,10 +287,22 @@ def test_worker_main_private_descriptor_and_bounded_frames(monkeypatch, invalid)
             return False
 
     output = Output()
+    parent_pipe = io.BytesIO()
     calls = []
     monkeypatch.setattr(worker.os, "dup", lambda fd: calls.append(("dup", fd)) or 12)
     monkeypatch.setattr(worker.os, "dup2", lambda a, b: calls.append(("dup2", a, b)))
-    monkeypatch.setattr(worker.os, "fdopen", lambda fd, mode: output)
+    monkeypatch.setattr(
+        worker.os, "fdopen", lambda fd, mode: output if fd == 12 else parent_pipe
+    )
+    if watch_reply is not None:
+        monkeypatch.setattr(sys, "argv", ["worker", "--parent-pipe", "42"])
+
+        def watch(command, *, stdin, **kwargs):
+            assert command[-1] == "apizr.experiments.parent_watch"
+            assert stdin is parent_pipe
+            return SimpleNamespace(stdout=io.BytesIO(watch_reply))
+
+        monkeypatch.setattr(worker.subprocess, "Popen", watch)
 
     def execute(req, send):
         send(WorkerStarted(environment=EnvironmentEvidence()))
@@ -296,7 +313,7 @@ def test_worker_main_private_descriptor_and_bounded_frames(monkeypatch, invalid)
     assert calls == [("dup", 1), ("dup2", 2, 1)]
     data = output.getvalue()
     length = size(data[:8], 2 * 1024**2)
-    if invalid:
+    if invalid or watch_reply == b"":
         assert (
             WorkerFinished.model_validate_json(data[8 : 8 + length]).diagnostic
             == "worker_failed"

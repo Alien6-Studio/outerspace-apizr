@@ -44,6 +44,28 @@ def wire(message):
     return frame(message.model_dump_json().encode())
 
 
+@pytest.mark.parametrize("before_launch", [True, False])
+def test_managed_cancellation_cleans_started_worker(
+    tmp_path, monkeypatch, before_launch
+):
+    real = subprocess.Popen
+    processes = []
+
+    def spawn(*args, **kwargs):
+        process = real(*args, **kwargs)
+        processes.append(process)
+        return process
+
+    signals = iter((before_launch, True))
+    monkeypatch.setattr(runner.subprocess, "Popen", spawn)
+    outcome = runner._exchange(
+        request(), tmp_path, RunOptions(), cancel=lambda: next(signals)
+    )
+    assert outcome.status == "cancelled" and outcome.diagnostic == "execution_cancelled"
+    assert len(processes) == int(not before_launch)
+    assert all(process.poll() is not None for process in processes)
+
+
 @pytest.mark.parametrize(
     "kind",
     [
