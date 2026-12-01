@@ -445,7 +445,7 @@ MUTATIONS = (
         "src/apizr/plugins/preparation/target.py",
         'if sys.platform != "linux" or target.machine != host_platform.machine():',
         "if False:",
-        "tests/local_plugins/test_preparation_target.py::test_glibc_241_native_resolution_refuses_a_foreign_host",
+        "tests/local_plugins/test_preparation_target.py::test_glibc_above_240_native_resolution_refuses_a_foreign_host",
     ),
     Mutation(
         "preparation-glibc-native-resolution",

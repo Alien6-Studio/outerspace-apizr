@@ -1,7 +1,7 @@
 /* Exercise the vendor call sites affected by the reviewed security overrides. */
 const assert = require('node:assert/strict');
 const { createRequire } = require('node:module');
-const { readFileSync, existsSync } = require('node:fs');
+const { readFileSync, existsSync, readdirSync } = require('node:fs');
 const { join, dirname } = require('node:path');
 
 function installedVersion(vendorRequire, dependency) {
@@ -17,6 +17,19 @@ function installedVersion(vendorRequire, dependency) {
   throw new Error(`No installed metadata for ${dependency}`);
 }
 
+function locate(modules, name, version) {
+  const direct = join(modules, name, 'package.json');
+  if (existsSync(direct) && JSON.parse(readFileSync(direct)).version === version) return direct;
+  for (const entry of existsSync(modules) ? readdirSync(modules) : []) {
+    const packages = entry.startsWith('@') ? readdirSync(join(modules, entry)).map((n) => join(entry, n)) : [entry];
+    for (const pkg of packages) {
+      const found = locate(join(modules, pkg, 'node_modules'), name, version);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 async function main() {
   const manifest = require('./package.json');
   const checked = {};
@@ -24,8 +37,8 @@ async function main() {
     const split = parent.lastIndexOf('@');
     const name = parent.slice(0, split);
     const expected = parent.slice(split + 1);
-    const parentFile = join(__dirname, 'node_modules', name, 'package.json');
-    assert.equal(JSON.parse(readFileSync(parentFile)).version, expected);
+    const parentFile = locate(join(__dirname, 'node_modules'), name, expected);
+    assert.ok(parentFile, `${name}@${expected} is not installed`);
     const vendorRequire = createRequire(parentFile);
     for (const [dependency, version] of Object.entries(dependencies)) {
       assert.equal(installedVersion(vendorRequire, dependency), version);
