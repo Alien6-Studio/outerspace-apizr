@@ -40,7 +40,7 @@ def _environment(workspace):
 
 
 @contextmanager
-def _rest(root, workspace, log_path, *, startup_timeout=15):
+def _rest(root, workspace, log_path, *, startup_timeout=15, environment=None):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -61,7 +61,7 @@ def _rest(root, workspace, log_path, *, startup_timeout=15):
                 "--log-level",
                 "warning",
             ],
-            env=_environment(workspace),
+            env=_environment(workspace) if environment is None else environment,
             cwd=root,
             stdout=log,
             stderr=subprocess.STDOUT,
