@@ -92,7 +92,7 @@ def capture() -> dict:
 if __name__ == "__main__":
     target = Path(__file__).resolve().parents[3] / "src/apizr/cli/completion_spec.py"
     target.write_text(
-        '"""Static modern CLI grammar. Regenerate with scripts/completion_model.py."""\n\nimport json\n\nCOMMANDS = json.loads(\n    r\'\'\''
+        '"""Static modern CLI grammar. Regenerate with scripts/completion_model.py."""\n\nimport json\n\nCOMMANDS = json.loads(\n    r"""'
         + json.dumps(capture(), sort_keys=True, separators=(",", ":"))
-        + "'''\n)\n"
+        + '"""\n)\n'
     )

@@ -285,7 +285,7 @@ that entry to another commit requires analysis grants for both revisions.
 Each descriptor preserves static declaration evidence and the existing Graph
 evidence for dependencies. The inferred readiness state describes the
 analysis policy. An optional `--license` records a license declaration made
-by the operator. [Qualification on pinned Requests and HTTPX](tests/fixtures/capability-catalog/qualification.json)
+by the operator. [Qualification on pinned Requests and HTTPX](https://github.com/Alien6-Studio/outerspace-apizr/blob/71a175e478c9069239cdac7eed6fa7cabb46ee2a/tests/fixtures/capability-catalog/qualification.json)
 
 ## Go further
 
