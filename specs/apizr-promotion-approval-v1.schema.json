@@ -1,0 +1,37 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.promotion-approval/v1",
+      "default": "apizr.promotion-approval/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "approver": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Approver",
+      "type": "string"
+    },
+    "review_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Review Digest",
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "granted",
+        "denied"
+      ],
+      "title": "Decision",
+      "type": "string"
+    }
+  },
+  "required": [
+    "approver",
+    "review_digest",
+    "decision"
+  ],
+  "title": "PromotionApproval",
+  "type": "object"
+}

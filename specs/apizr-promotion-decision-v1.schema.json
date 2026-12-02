@@ -1,0 +1,759 @@
+{
+  "$defs": {
+    "EvaluationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "title": "EvaluationInput",
+      "type": "object"
+    },
+    "EvaluationReport": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.evaluation-report/v1",
+          "default": "apizr.evaluation-report/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "spec_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Spec Digest",
+          "type": "string"
+        },
+        "run_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Digest",
+          "type": "string"
+        },
+        "plan_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Plan Digest",
+          "type": "string"
+        },
+        "candidate_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Candidate Digest",
+          "type": "string"
+        },
+        "partition": {
+          "enum": [
+            "validation",
+            "final_test"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "split_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Split Digest",
+          "type": "string"
+        },
+        "query_count": {
+          "maximum": 1024,
+          "minimum": 1,
+          "title": "Query Count",
+          "type": "integer"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "diagnostics": {
+          "default": [],
+          "items": {
+            "const": "evaluation_relevance_unknown",
+            "type": "string"
+          },
+          "maxItems": 1,
+          "title": "Diagnostics",
+          "type": "array"
+        }
+      },
+      "required": [
+        "spec_digest",
+        "run_digest",
+        "plan_digest",
+        "candidate_digest",
+        "partition",
+        "split_digest",
+        "query_count",
+        "metrics"
+      ],
+      "title": "EvaluationReport",
+      "type": "object"
+    },
+    "ExternalArtifactReference": {
+      "additionalProperties": false,
+      "description": "Digest and byte count observed for one external file.",
+      "properties": {
+        "path": {
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "source_path": {
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*$",
+          "title": "Source Path",
+          "type": "string"
+        },
+        "observed_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Observed Sha256",
+          "type": "string"
+        },
+        "observed_size": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Observed Size",
+          "type": "integer"
+        },
+        "asserted_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asserted Sha256"
+        }
+      },
+      "required": [
+        "path",
+        "source_path",
+        "observed_sha256",
+        "observed_size"
+      ],
+      "title": "ExternalArtifactReference",
+      "type": "object"
+    },
+    "ExternalModelVersionReference": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.external-reference/v1",
+          "default": "apizr.external-reference/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/ExternalSource"
+        },
+        "kind": {
+          "const": "model-version",
+          "default": "model-version",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalRunIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalArtifactReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source",
+        "model_name",
+        "version"
+      ],
+      "title": "ExternalModelVersionReference",
+      "type": "object"
+    },
+    "ExternalRunIdentity": {
+      "additionalProperties": false,
+      "description": "An opaque tracker identity scoped to the enclosing external source.",
+      "properties": {
+        "run_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "experiment_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Experiment Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "experiment_id"
+      ],
+      "title": "ExternalRunIdentity",
+      "type": "object"
+    },
+    "ExternalSource": {
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "System",
+          "type": "string"
+        },
+        "origin": {
+          "description": "HTTPS origin or literal loopback HTTP origin.",
+          "maxLength": 270,
+          "pattern": "^(?:https://(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*|\\[::1\\])|http://(?:127\\.0\\.0\\.1|\\[::1\\]))(?::[1-9][0-9]{0,4})?/?$",
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system",
+        "origin"
+      ],
+      "title": "ExternalSource",
+      "type": "object"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "recall",
+            "mrr",
+            "ndcg"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "k": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "state": {
+          "enum": [
+            "measured",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "criterion_met": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion Met"
+        }
+      },
+      "required": [
+        "name",
+        "k",
+        "state"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "ModelCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.model-candidate/v1",
+          "default": "apizr.model-candidate/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Digest",
+          "type": "string"
+        },
+        "output": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Output",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "external": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalModelVersionReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "run_digest",
+        "output",
+        "sha256"
+      ],
+      "title": "ModelCandidate",
+      "type": "object"
+    },
+    "PromotionApproval": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.promotion-approval/v1",
+          "default": "apizr.promotion-approval/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "approver": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Approver",
+          "type": "string"
+        },
+        "review_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Review Digest",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "granted",
+            "denied"
+          ],
+          "title": "Decision",
+          "type": "string"
+        }
+      },
+      "required": [
+        "approver",
+        "review_digest",
+        "decision"
+      ],
+      "title": "PromotionApproval",
+      "type": "object"
+    },
+    "PromotionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.promotion-policy/v1",
+          "default": "apizr.promotion-policy/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "operator": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Operator",
+          "type": "string"
+        },
+        "training_plan_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Training Plan Digest",
+          "type": "string"
+        },
+        "evaluation_source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evaluation Source Sha256",
+          "type": "string"
+        },
+        "splits_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Splits Digest",
+          "type": "string"
+        },
+        "partition": {
+          "default": "final_test",
+          "enum": [
+            "validation",
+            "final_test"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "model_input": {
+          "default": "model",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Model Input",
+          "type": "string"
+        },
+        "evaluation_inputs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvaluationInput"
+          },
+          "maxItems": 255,
+          "title": "Evaluation Inputs",
+          "type": "array"
+        },
+        "holdout_inputs": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Holdout Inputs",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/RankingMetric"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "resources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ResourceLimit"
+          },
+          "maxItems": 4,
+          "title": "Resources",
+          "type": "array"
+        },
+        "require_approval": {
+          "default": true,
+          "title": "Require Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target",
+        "operator",
+        "training_plan_digest",
+        "evaluation_source_sha256",
+        "splits_digest",
+        "metrics"
+      ],
+      "title": "PromotionPolicy",
+      "type": "object"
+    },
+    "PromotionProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.promotion-proposal/v1",
+          "default": "apizr.promotion-proposal/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "proposer": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Proposer",
+          "type": "string"
+        },
+        "candidate": {
+          "$ref": "#/$defs/ModelCandidate"
+        },
+        "evaluation_spec_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evaluation Spec Digest",
+          "type": "string"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        }
+      },
+      "required": [
+        "target",
+        "proposer",
+        "candidate",
+        "evaluation_spec_digest"
+      ],
+      "title": "PromotionProposal",
+      "type": "object"
+    },
+    "PromotionReview": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.promotion-review/v1",
+          "default": "apizr.promotion-review/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "proposal": {
+          "$ref": "#/$defs/PromotionProposal"
+        },
+        "policy": {
+          "$ref": "#/$defs/PromotionPolicy"
+        },
+        "model_size": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Model Size",
+          "type": "integer"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/EvaluationReport"
+        },
+        "resources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ResourceMeasurement"
+          },
+          "maxItems": 4,
+          "title": "Resources",
+          "type": "array"
+        },
+        "meets_policy": {
+          "title": "Meets Policy",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "proposal",
+        "policy",
+        "model_size",
+        "evaluation",
+        "meets_policy"
+      ],
+      "title": "PromotionReview",
+      "type": "object"
+    },
+    "RankingMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "recall",
+            "mrr",
+            "ndcg"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "k": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        }
+      },
+      "required": [
+        "name",
+        "k"
+      ],
+      "title": "RankingMetric",
+      "type": "object"
+    },
+    "ResourceLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "latency_p95_ms",
+            "peak_memory_bytes",
+            "cpu_seconds",
+            "gpu_count"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "maximum": {
+          "maximum": 9007199254740992,
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "maximum"
+      ],
+      "title": "ResourceLimit",
+      "type": "object"
+    },
+    "ResourceMeasurement": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "latency_p95_ms",
+            "peak_memory_bytes",
+            "cpu_seconds",
+            "gpu_count"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "maximum": 9007199254740992,
+          "minimum": 0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "ResourceMeasurement",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.promotion-decision/v1",
+      "default": "apizr.promotion-decision/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "review": {
+      "$ref": "#/$defs/PromotionReview"
+    },
+    "approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PromotionApproval"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "outcome": {
+      "enum": [
+        "selected",
+        "rejected"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    }
+  },
+  "required": [
+    "review",
+    "outcome"
+  ],
+  "title": "PromotionDecision",
+  "type": "object"
+}

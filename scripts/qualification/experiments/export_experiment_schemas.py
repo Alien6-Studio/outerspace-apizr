@@ -36,6 +36,14 @@ from apizr.experiments.history import (
 from apizr.experiments.inspection_model import ExperimentInspection
 from apizr.experiments.store import RunRecord, RunRecordV2
 from apizr.external_models import EXTERNAL_REFERENCE
+from apizr.promotion import (
+    ModelCandidate,
+    PromotionApproval,
+    PromotionDecision,
+    PromotionPolicy,
+    PromotionProposal,
+    PromotionReview,
+)
 from apizr.scientific_providers.contracts.selection import (
     ProviderReport,
     ProviderSelection,
@@ -50,6 +58,12 @@ def main() -> None:
         encoding="utf-8",
     )
     for name, model in (
+        ("model-candidate", ModelCandidate),
+        ("promotion-proposal", PromotionProposal),
+        ("promotion-policy", PromotionPolicy),
+        ("promotion-approval", PromotionApproval),
+        ("promotion-review", PromotionReview),
+        ("promotion-decision", PromotionDecision),
         ("evaluation-spec", EvaluationSpec),
         ("evaluation-report", EvaluationReport),
         ("ranked-predictions", RankedPredictions),

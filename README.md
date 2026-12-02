@@ -137,6 +137,47 @@ versions, runs and experiments from a selected tracker. It can verify a file's
 SHA-256 through the MLflow artifact proxy. See `plugins/mlflow/README.md` for
 installation and usage.
 
+### Select a model with a promotion policy
+
+The 0.5.0 development CLI reviews a model output from a successful training
+Run and the rankings from a separate evaluation Run that observed the same
+model digest as an input. An optional external model version must identify
+the same file bytes. The review rehashes the model and recomputes ranking
+scores from retained predictions and pinned judgments.
+
+The operator supplies the promotion policy, history grant and any approval.
+The promotion policy pins the training Plan, evaluator source SHA-256, split
+membership commitment and auxiliary evaluation inputs. Use
+`apizr.promotion.splits_digest(spec.splits)` for the split commitment. The
+policy sets minimum scores and can cap `latency_p95_ms`, `peak_memory_bytes`,
+`cpu_seconds` and `gpu_count` recorded by the evaluator. Both Runs need
+fingerprinted inputs. The review checks both input manifests for holdout
+labels and checks training inputs against any additional files pinned in
+`holdout_inputs`. Keep final-test labels outside the project and supply them
+with `--sealed-labels` for a final-test review.
+
+```sh
+apizr experiment promotion dry-run --project project/apizr.toml \
+  --operator-policy operator.json --policy promotion-policy.json \
+  --proposal proposal.json --spec evaluation.json \
+  --sealed-labels holdout/labels.json > review.json
+apizr experiment promotion decide --project project/apizr.toml \
+  --operator-policy operator.json --policy promotion-policy.json \
+  --proposal proposal.json --spec evaluation.json \
+  --sealed-labels holdout/labels.json \
+  --approval approval.json --decisions decisions > decision.json
+apizr experiment promotion show DECISION_SHA256 --decisions decisions
+```
+
+For approval, the policy's operator records `approver`, the SHA-256 of
+`review.json` as `review_digest`, and `decision` as `granted` or `denied` in an
+`apizr.promotion-approval/v1` document. The operator must be distinct from
+the proposer. The CLI rechecks the Runs and files when recording a decision.
+A later proposal for the same target names the current decision's SHA-256
+in `supersedes`. Every decision remains available by its original digest.
+The Python history API provides `review_history` and
+`record_history_promotion` in `apizr.workspace.promotion_session`.
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

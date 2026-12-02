@@ -43,7 +43,17 @@ def test_completion_covers_actual_parsers_and_dispatch():
     [
         (
             ["experiment", ""],
-            ("diff", "evaluate", "expose", "inspect", "job", "list", "run", "show"),
+            (
+                "diff",
+                "evaluate",
+                "expose",
+                "inspect",
+                "job",
+                "list",
+                "promotion",
+                "run",
+                "show",
+            ),
         ),
         (
             ["experiment", "job", ""],
@@ -51,6 +61,8 @@ def test_completion_covers_actual_parsers_and_dispatch():
         ),
         (["experiment", "job", "plan", "--authority", ""], (FILES,)),
         (["experiment", "evaluate", "--spec", ""], (FILES,)),
+        (["experiment", "promotion", ""], ("decide", "dry-run", "show")),
+        (["experiment", "promotion", "dry-run", "--sealed-labels", ""], (FILES,)),
         (["experiment", "expose", "RUN", "--interface", ""], ("mcp", "rest")),
         (["experiment", "expose", "RUN", "--root", ""], (FILES,)),
         (["experiment", "expose", "RUN", "--output-dir", ""], (FILES,)),

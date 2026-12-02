@@ -1,0 +1,257 @@
+{
+  "$defs": {
+    "ExternalArtifactReference": {
+      "additionalProperties": false,
+      "description": "Digest and byte count observed for one external file.",
+      "properties": {
+        "path": {
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*$",
+          "title": "Path",
+          "type": "string"
+        },
+        "source_path": {
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~-]+)*$",
+          "title": "Source Path",
+          "type": "string"
+        },
+        "observed_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Observed Sha256",
+          "type": "string"
+        },
+        "observed_size": {
+          "maximum": 9223372036854775807,
+          "minimum": 0,
+          "title": "Observed Size",
+          "type": "integer"
+        },
+        "asserted_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asserted Sha256"
+        }
+      },
+      "required": [
+        "path",
+        "source_path",
+        "observed_sha256",
+        "observed_size"
+      ],
+      "title": "ExternalArtifactReference",
+      "type": "object"
+    },
+    "ExternalModelVersionReference": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.external-reference/v1",
+          "default": "apizr.external-reference/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/ExternalSource"
+        },
+        "kind": {
+          "const": "model-version",
+          "default": "model-version",
+          "title": "Kind",
+          "type": "string"
+        },
+        "model_name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Model Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalRunIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "artifact": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalArtifactReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source",
+        "model_name",
+        "version"
+      ],
+      "title": "ExternalModelVersionReference",
+      "type": "object"
+    },
+    "ExternalRunIdentity": {
+      "additionalProperties": false,
+      "description": "An opaque tracker identity scoped to the enclosing external source.",
+      "properties": {
+        "run_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "experiment_id": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Experiment Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "experiment_id"
+      ],
+      "title": "ExternalRunIdentity",
+      "type": "object"
+    },
+    "ExternalSource": {
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "pattern": "^[a-z][a-z0-9-]{0,63}$",
+          "title": "System",
+          "type": "string"
+        },
+        "origin": {
+          "description": "HTTPS origin or literal loopback HTTP origin.",
+          "maxLength": 270,
+          "pattern": "^(?:https://(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*|\\[::1\\])|http://(?:127\\.0\\.0\\.1|\\[::1\\]))(?::[1-9][0-9]{0,4})?/?$",
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "system",
+        "origin"
+      ],
+      "title": "ExternalSource",
+      "type": "object"
+    },
+    "ModelCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.model-candidate/v1",
+          "default": "apizr.model-candidate/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Digest",
+          "type": "string"
+        },
+        "output": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Output",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "external": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExternalModelVersionReference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "run_digest",
+        "output",
+        "sha256"
+      ],
+      "title": "ModelCandidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.promotion-proposal/v1",
+      "default": "apizr.promotion-proposal/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+    },
+    "proposer": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Proposer",
+      "type": "string"
+    },
+    "candidate": {
+      "$ref": "#/$defs/ModelCandidate"
+    },
+    "evaluation_spec_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evaluation Spec Digest",
+      "type": "string"
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Supersedes"
+    }
+  },
+  "required": [
+    "target",
+    "proposer",
+    "candidate",
+    "evaluation_spec_digest"
+  ],
+  "title": "PromotionProposal",
+  "type": "object"
+}

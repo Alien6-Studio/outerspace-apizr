@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "EvaluationInput": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "title": "EvaluationInput",
+      "type": "object"
+    },
+    "RankingMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "recall",
+            "mrr",
+            "ndcg"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "k": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        }
+      },
+      "required": [
+        "name",
+        "k"
+      ],
+      "title": "RankingMetric",
+      "type": "object"
+    },
+    "ResourceLimit": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "latency_p95_ms",
+            "peak_memory_bytes",
+            "cpu_seconds",
+            "gpu_count"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "maximum": {
+          "maximum": 9007199254740992,
+          "minimum": 0,
+          "title": "Maximum",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "maximum"
+      ],
+      "title": "ResourceLimit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.promotion-policy/v1",
+      "default": "apizr.promotion-policy/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "target": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Target",
+      "type": "string"
+    },
+    "operator": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Operator",
+      "type": "string"
+    },
+    "training_plan_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Training Plan Digest",
+      "type": "string"
+    },
+    "evaluation_source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Evaluation Source Sha256",
+      "type": "string"
+    },
+    "splits_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Splits Digest",
+      "type": "string"
+    },
+    "partition": {
+      "default": "final_test",
+      "enum": [
+        "validation",
+        "final_test"
+      ],
+      "title": "Partition",
+      "type": "string"
+    },
+    "model_input": {
+      "default": "model",
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Model Input",
+      "type": "string"
+    },
+    "evaluation_inputs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EvaluationInput"
+      },
+      "maxItems": 255,
+      "title": "Evaluation Inputs",
+      "type": "array"
+    },
+    "holdout_inputs": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Holdout Inputs",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/RankingMetric"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "resources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ResourceLimit"
+      },
+      "maxItems": 4,
+      "title": "Resources",
+      "type": "array"
+    },
+    "require_approval": {
+      "default": true,
+      "title": "Require Approval",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "target",
+    "operator",
+    "training_plan_digest",
+    "evaluation_source_sha256",
+    "splits_digest",
+    "metrics"
+  ],
+  "title": "PromotionPolicy",
+  "type": "object"
+}
