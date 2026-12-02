@@ -930,6 +930,8 @@ def test_current_tracked_tree_keeps_oss_product_scope():
     excluded = bytes.fromhex("7472756e78")
     documented_boundary = {
         "releases/0.4.4.md",
+        # The capstone names the external artifact store in its role comparison.
+        "examples/academy-code-retriever/README.md",
         "examples/governance/README.md",
         "tests/fixtures/qualified-guides/index.md",
         # Reader handoff chapters describe the existing external boundary only.
