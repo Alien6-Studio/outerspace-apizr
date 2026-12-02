@@ -1,0 +1,52 @@
+{
+  "corpus_revision": "1924a00dc9854b02dd17f6fc04cd64a4f015108c",
+  "files": [
+    "src/apizr/evaluation/model.py",
+    "src/apizr/evaluation/scoring.py",
+    "src/apizr/experiment_jobs/controller.py",
+    "src/apizr/experiment_jobs/progress.py",
+    "src/apizr/experiment_jobs/store.py",
+    "src/apizr/experiment_requests/engine.py",
+    "src/apizr/promotion/engine.py",
+    "src/apizr/promotion/model.py",
+    "src/apizr/promotion/store.py",
+    "src/apizr/serving/bundle.py",
+    "src/apizr/serving/startup.py",
+    "src/apizr/workspace/evaluation_session.py",
+    "src/apizr/workspace/files.py",
+    "src/apizr/workspace/operator_policy.py"
+  ],
+  "splits": {
+    "training": [
+      ["serialize an operator's experiment authority for content addressing", "experiment_requests/engine.py:authority_bytes"],
+      ["derive a lifecycle state from the exit status of an experiment", "experiment_jobs/progress.py:result_state"],
+      ["define the permissions of a grant to read experiment history", "workspace/operator_policy.py:HistoryGrant"]
+    ],
+    "validation": [
+      ["work out whether an operator is permitted to read a local experiment history store", "workspace/operator_policy.py:decide_history"],
+      ["read a bounded regular file while refusing symbolic links", "workspace/files.py:read_regular"],
+      ["compute graded retrieval metrics from an observed ranking and fixed judgments", "evaluation/scoring.py:evaluate_rankings"],
+      ["admit a job with the currently configured backend and authority", "experiment_jobs/controller.py:admit_job"],
+      ["record the operator's reviewed candidate and chosen outcome as an immutable event", "promotion/store.py:_record_promotion"],
+      ["validate an agent proposal under the exact authority and experiment plan", "experiment_requests/engine.py:validate_request"],
+      ["extract the exact successful run output matched by the evaluation specification", "evaluation/scoring.py:candidate_artifact"],
+      ["read a promotion decision by its SHA-256 identity", "promotion/store.py:show_promotion"],
+      ["grant or refuse an explicit human experiment approval", "experiment_requests/engine.py:approve_request"],
+      ["reuse a previously registered idempotency key when preparing a run", "experiment_jobs/store.py:plan_job"]
+    ],
+    "final_test": [
+      ["return a safe retrieval score from retained predictions and withheld labels", "workspace/evaluation_session.py:evaluate_history"],
+      ["recover run evidence after the process that controlled an experiment stopped", "experiment_jobs/controller.py:reconcile_job"],
+      ["observe the model file at service startup and initialize the inference process", "serving/startup.py:_apizr_initialize"],
+      ["generate REST and MCP artifacts for one verified resident model", "serving/bundle.py:build_serving"],
+      ["ensure final-test labels are supplied separately and never used implicitly", "workspace/evaluation_session.py:check_label_selection"],
+      ["send a cancellation request to the controller without executing the experiment", "experiment_jobs/controller.py:cancel_job"],
+      ["apply an operator approval to the reviewed model candidate", "promotion/engine.py:decide_promotion"],
+      ["open a directory one component at a time without following symbolic links", "workspace/files.py:directory_fd"],
+      ["withhold admission when the pinned holdout evidence or evaluation specification differs", "promotion/engine.py:check_proposal"],
+      ["reconstruct the stored workload and confirm the exact job plan identity", "experiment_jobs/store.py:_load"],
+      ["compute the reciprocal rank of the first relevant result", "evaluation/scoring.py:_score"],
+      ["confirm a selected inference output has a concrete JSON type", "serving/bundle.py:_concrete_return"]
+    ]
+  }
+}

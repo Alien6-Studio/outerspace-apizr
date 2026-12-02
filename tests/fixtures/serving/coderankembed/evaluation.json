@@ -1,0 +1,298 @@
+{
+  "corpus_files": {
+    "src/apizr/evaluation/model.py": "bb1523fe4a4a0a76eb95006b78e18a746cb8c3854fb312c66431a1a7ad1086eb",
+    "src/apizr/evaluation/scoring.py": "d89488e74bd9590a401a5ab081e457ffb07701e0aff2a27ae737a428796acf0f",
+    "src/apizr/experiment_jobs/controller.py": "e9524068ef5a27720f9439f9233741f3ef04f24dd4d11e9526290841d4c2ce08",
+    "src/apizr/experiment_jobs/progress.py": "d103ab2b19fd22e3234f41d4df6c82d23e6cf4e89a1931e686605f1e002ebe53",
+    "src/apizr/experiment_jobs/store.py": "2d73dd76525ba3e3c9bf2c0bab2d17dc95eecdfe67fa6d2b648c47af19bd5467",
+    "src/apizr/experiment_requests/engine.py": "36ab76f3cae3fe7df4d2c1c6a002acf5114ab094b50dee05272942b401f2a2a9",
+    "src/apizr/promotion/engine.py": "47ad43c549f40bf0634f0362c2abeb54f35199474100585515ce684b93e59d05",
+    "src/apizr/promotion/model.py": "835cc535d1795a0a7459058c7dce00c4f6c986145d13d4ceb7059e083b644e80",
+    "src/apizr/promotion/store.py": "acb450f1e553f5da881ba6c78d470b4021747837b1c6c20bd0f49ca31cc6fd58",
+    "src/apizr/serving/bundle.py": "d9ce91a65101df1a78503ace0458139b569e33cdd887ee670da588d6c2f42743",
+    "src/apizr/serving/startup.py": "070b2f94e86a89944127d14062081120b2cc124984d95ffeba836686c32643b5",
+    "src/apizr/workspace/evaluation_session.py": "fd0fe8545ba096cc33b4adfaf06bc07e9ea882bd049582fb94ec2b724e796755",
+    "src/apizr/workspace/files.py": "623ce29a90e9fac079f2ccde6ea5181404d2483ddd697729cceffd9f3db00bb9",
+    "src/apizr/workspace/operator_policy.py": "22de92d2b198e598c3e21ff51341818f2a666e608165d76369cc95e44aaf261b"
+  },
+  "corpus_revision": "1924a00dc9854b02dd17f6fc04cd64a4f015108c",
+  "corpus_sha256": "cf26b403bcb3ed73c46bc24d964524f31dfa744d50553d620daf3ba0ca96b537",
+  "documents": 114,
+  "environment": {
+    "architecture": "arm64",
+    "packages": {
+      "einops": "0.8.2",
+      "safetensors": "0.8.0",
+      "torch": "2.15.0",
+      "transformers": "4.57.6"
+    },
+    "python": "3.11.14",
+    "system": "Darwin"
+  },
+  "evaluation": {
+    "bm25": {
+      "final_test": {
+        "candidate_digest": "35981178e8904d51b8ae61ccc2c1aebe2b1a08fc0cefd2e45f745fad641adca7",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.7638888888888888
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.8015055578542447
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.6666666666666666
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.8333333333333334
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.9166666666666666
+          }
+        ],
+        "partition": "final_test",
+        "plan_digest": "c2be31b6a221a47c4416f650fce3b0747d5ce2dbd5700ea57f39d5541da3717d",
+        "query_count": 12,
+        "run_digest": "b6d42da7d9752621a3cc913e0ea76ee6d45a1dd292c7dafc5c02edf1fff5022b",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "d778c7ab8a2af83fc0914663aa3af897f7cdc38005369113e5a19c7a8f746c69",
+        "split_digest": "8b21468d18823e81cc074c0135caea895df1cfead09de2a43f57020f4733d5bd"
+      },
+      "validation": {
+        "candidate_digest": "79e9b0207c15e675a2a04015e0a22030b01f79e8d8984611c19129534e7f150c",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.585
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.6612530645105654
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.4
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.8
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.9
+          }
+        ],
+        "partition": "validation",
+        "plan_digest": "c2be31b6a221a47c4416f650fce3b0747d5ce2dbd5700ea57f39d5541da3717d",
+        "query_count": 10,
+        "run_digest": "b6d42da7d9752621a3cc913e0ea76ee6d45a1dd292c7dafc5c02edf1fff5022b",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "9517188926f2e5c11dad3099453c80b11367cdbd30004465097cc76091045445",
+        "split_digest": "2a43dbbe1dc00b060674c790e90bfd102e564806b3633d335be477fc36643d8e"
+      }
+    },
+    "coderankembed": {
+      "final_test": {
+        "candidate_digest": "5f897d78fde7981df4264c1ebb72086fa68e70094d84ce995810a198a108091a",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.7166666666666667
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.7839276267140688
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.5833333333333334
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.8333333333333334
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 1.0
+          }
+        ],
+        "partition": "final_test",
+        "plan_digest": "d2711c771c6e269d5bc1363ec1d456f9164e2fbbd2e48b263bc34fc414849c4d",
+        "query_count": 12,
+        "run_digest": "4da92f7835760bca00292906eecc11ff412c300318d9bbd1a0d2507d294335cd",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "681be75d96a006fe8c67932e356461f1c072177f2e7a854789d81508e939dbab",
+        "split_digest": "8b21468d18823e81cc074c0135caea895df1cfead09de2a43f57020f4733d5bd"
+      },
+      "validation": {
+        "candidate_digest": "c9aa47d2ed8e304c335dc5c15b7cc5a5b0b2f211fb4b1f2ec9b2027e9162e1b4",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.8166666666666667
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.8630929753571458
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.7
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 1.0
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 1.0
+          }
+        ],
+        "partition": "validation",
+        "plan_digest": "d2711c771c6e269d5bc1363ec1d456f9164e2fbbd2e48b263bc34fc414849c4d",
+        "query_count": 10,
+        "run_digest": "4da92f7835760bca00292906eecc11ff412c300318d9bbd1a0d2507d294335cd",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "e25d2edf48d24cdc8b7a5d7d7355fac1e5c1eb2c8d85a95727e0dafde24c903c",
+        "split_digest": "2a43dbbe1dc00b060674c790e90bfd102e564806b3633d335be477fc36643d8e"
+      }
+    }
+  },
+  "model": {
+    "files": {
+      "1_Pooling/config.json": {
+        "sha256": "d02ebf56344d20f773449b15d0c10ee9a86a9178f3b3c9bfecb8b87d4350ce38"
+      },
+      "config.json": {
+        "sha256": "5ff856a41d0f53ef2d74520627d464bd75c2efd8f26f381bd528654895c29b6c"
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "06bc4c2dc7098e98669beb67cf21dc1373e44a77c7eecdf70aad6585d87190cf"
+      },
+      "configuration_hf_nomic_bert.py": {
+        "sha256": "8632792e922e62ab1a6feaab15baf406e223c0547a21de23ab4f520b2b36d674"
+      },
+      "model.safetensors": {
+        "sha256": "827529bcd58aef0d9082e66eeff7e7d53a02f62bd005f841a26b3d3e2fb17ebe"
+      },
+      "modeling_hf_nomic_bert.py": {
+        "sha256": "502ccfb9c2d5dac976109ac2f04dc3125d8540329e5d4af92bc587d6dc65edcd"
+      },
+      "modules.json": {
+        "sha256": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460"
+      },
+      "sentence_bert_config.json": {
+        "sha256": "d8ecbf1eb946d17aec64c83e6614e5ec1b19b62498cf72a4ed4ec882c86af07e"
+      },
+      "special_tokens_map.json": {
+        "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+      },
+      "tokenizer.json": {
+        "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+      },
+      "tokenizer_config.json": {
+        "sha256": "7809f768ee3614618b3f1b91dcbfab4f6a9d4b79fb1ad5d17feb65a7c1bb5b7a"
+      },
+      "vocab.txt": {
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "repository": "nomic-ai/CodeRankEmbed",
+    "revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1"
+  },
+  "protocol_sha256": "0a3117fdf0fb22df976521199d30b93f291b988f26ca20b4e6514f7966628287",
+  "rankings_sha256": "1134323651714efed1d2f41668e1b51ec3a54293d4b9f60432f7dc4ae1bfd7b9",
+  "source_sha256": {
+    "bm25": "af60d0a5d228cb8bb8e13f9243a8dd3b67f952d9690e21e420c1fd465d41c0ec",
+    "coderankembed": "15d4e2388bc8af6e248b4cc9795b7d06843fdc791224ce1d4e99c3081ae4ad02"
+  }
+}

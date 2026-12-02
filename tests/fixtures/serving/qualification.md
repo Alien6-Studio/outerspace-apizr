@@ -25,8 +25,9 @@ sample ran in a Linux arm64 worker from a macOS arm64 host.
 
 These are local measurements for a small CPU fixture. The sample counts,
 nearest-rank p95, batch throughput, process RSS and model digest are in
-`benchmark.json`. Qualification of the external Code Retriever weights and
-their dependency and accelerator requirements remains an acceptance item for
+`benchmark.json`. The [CodeRankEmbed trial](coderankembed/README.md) records
+the evaluation and direct transport measurements for a public neural
+candidate. Model selection and verified external promotion remain open in
 #377.
 
 From the repository root, build a core wheel and a local OCI test image,

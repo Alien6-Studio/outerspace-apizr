@@ -1,0 +1,690 @@
+{
+  "bm25": {
+    "final_test": {
+      "rankings": [
+        {
+          "documents": [
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "workspace/evaluation_session.py:evaluate_history",
+            "evaluation/scoring.py:evaluate_rankings",
+            "experiment_jobs/store.py:get_job",
+            "workspace/evaluation_session.py:check_label_selection",
+            "promotion/engine.py:review_promotion",
+            "evaluation/model.py:RankedPredictions",
+            "experiment_jobs/store.py:_progress",
+            "evaluation/model.py:MetricResult",
+            "experiment_jobs/progress.py:JobUsage"
+          ],
+          "query_id": "b7fcca24f7551ec6b188ea344a8cb75c90bc0ec549156168efac73ff61cabc83"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:reconcile_job",
+            "experiment_jobs/store.py:PlannedJob",
+            "evaluation/model.py:CandidateArtifact",
+            "promotion/store.py:show_promotion",
+            "experiment_jobs/controller.py:run_job",
+            "experiment_jobs/progress.py:JobUsage",
+            "workspace/evaluation_session.py:evaluate_history",
+            "evaluation/model.py:EvaluationReport",
+            "workspace/files.py:absolute_path",
+            "evaluation/scoring.py:EvaluationRefused"
+          ],
+          "query_id": "c7e05500d7db4c97f03cc27c2d01e4295efefd4bfdae9353a51e07ff2d9a359c"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:run_job",
+            "workspace/operator_policy.py:decide",
+            "serving/bundle.py:build_serving",
+            "experiment_jobs/progress.py:JobProgress",
+            "experiment_jobs/controller.py:cancel_job",
+            "experiment_jobs/controller.py:admit_job",
+            "experiment_jobs/store.py:_execution_lease",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_jobs/store.py:_attempt_digest",
+            "workspace/evaluation_session.py:read_evaluation_inputs"
+          ],
+          "query_id": "f00bd57a792d129509ee380959d6d45fcea19158adae6ae179abace1beefb51f"
+        },
+        {
+          "documents": [
+            "serving/bundle.py:build_serving",
+            "promotion/engine.py:_verified_inputs",
+            "promotion/engine.py:review_promotion",
+            "evaluation/model.py:DatasetSplit",
+            "workspace/operator_policy.py:decide_history",
+            "experiment_jobs/store.py:_review",
+            "serving/bundle.py:_validate_source",
+            "serving/bundle.py:_concrete_return",
+            "promotion/model.py:splits_digest",
+            "experiment_requests/engine.py:_allowed"
+          ],
+          "query_id": "1f963c1539917a44f2f5f55710ed5d28b16cc9e451e6e021c65db08cbd8feacc"
+        },
+        {
+          "documents": [
+            "workspace/evaluation_session.py:check_label_selection",
+            "workspace/evaluation_session.py:evaluate_history",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:get_job",
+            "experiment_requests/engine.py:_allowed",
+            "workspace/operator_policy.py:_validated_policy",
+            "promotion/engine.py:decide_promotion",
+            "promotion/model.py:PromotionPolicy",
+            "experiment_jobs/controller.py:_finish"
+          ],
+          "query_id": "f8204fc32aa0b2a0cbb1fb56376619a8c71f376ec5f33259fc08496885aa8a36"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:cancel_job",
+            "experiment_requests/engine.py:validate_request",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:JobError",
+            "experiment_jobs/store.py:_review",
+            "promotion/engine.py:decide_promotion",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_jobs/store.py:PlannedJob",
+            "promotion/model.py:PromotionRefused",
+            "evaluation/scoring.py:EvaluationRefused"
+          ],
+          "query_id": "6a662ecba6c935ef3c56e874f318ff03e8e29b16e5eeba0370b168c476177267"
+        },
+        {
+          "documents": [
+            "promotion/engine.py:decide_promotion",
+            "experiment_jobs/store.py:plan_job",
+            "workspace/operator_policy.py:decide",
+            "evaluation/model.py:CandidateArtifact",
+            "workspace/evaluation_session.py:evaluate_history",
+            "serving/bundle.py:build_serving",
+            "promotion/model.py:decision_outcome",
+            "experiment_jobs/store.py:_review",
+            "workspace/operator_policy.py:decide_git",
+            "evaluation/scoring.py:candidate_artifact"
+          ],
+          "query_id": "815d3b8fe27718fadf0a1072ca731d41cc68c944be3be2d03b5c8f597d85dc6e"
+        },
+        {
+          "documents": [
+            "workspace/files.py:directory_fd",
+            "experiment_jobs/progress.py:JobUsage",
+            "experiment_jobs/controller.py:run_job",
+            "experiment_jobs/progress.py:JobProgress",
+            "promotion/model.py:PromotionRefused",
+            "evaluation/scoring.py:EvaluationRefused",
+            "promotion/store.py:show_promotion",
+            "workspace/files.py:read_regular",
+            "promotion/store.py:_record_promotion",
+            "experiment_jobs/store.py:_execution_lease"
+          ],
+          "query_id": "3496ca797f31c938a8d0aa91f07b8107f6baabd7758ccd11119c65899aef5920"
+        },
+        {
+          "documents": [
+            "promotion/engine.py:check_proposal",
+            "promotion/model.py:PromotionPolicy",
+            "promotion/engine.py:_verified_inputs",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "evaluation/model.py:DatasetSplit",
+            "promotion/engine.py:review_promotion",
+            "promotion/model.py:thresholds_met",
+            "promotion/engine.py:_resources",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_jobs/controller.py:admit_job"
+          ],
+          "query_id": "4db8a0bdf47e01b6eccfe7fa71122b299933dadaa7d551eab80f5d0f28dc8492"
+        },
+        {
+          "documents": [
+            "experiment_jobs/store.py:_review",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:PlannedJob",
+            "experiment_jobs/controller.py:admit_job",
+            "experiment_jobs/store.py:_read_result",
+            "experiment_jobs/store.py:_load",
+            "experiment_jobs/controller.py:_finish",
+            "experiment_jobs/controller.py:cancel_job",
+            "experiment_jobs/controller.py:_prepare",
+            "experiment_requests/engine.py:_refusals"
+          ],
+          "query_id": "5977a186be58d1be93585116eed81b5b6a83a0d685c66edfafd847b96777761d"
+        },
+        {
+          "documents": [
+            "evaluation/scoring.py:_score",
+            "evaluation/scoring.py:evaluate_rankings",
+            "experiment_jobs/store.py:_read_result",
+            "experiment_jobs/store.py:PlannedJob",
+            "evaluation/model.py:QueryJudgments",
+            "evaluation/scoring.py:_dcg",
+            "experiment_jobs/controller.py:cancel_job",
+            "experiment_jobs/store.py:_review",
+            "experiment_jobs/controller.py:_finish",
+            "evaluation/model.py:RankingMetric"
+          ],
+          "query_id": "262703cab8dc991e474edd5f9b104c4b54f93fa36d96397818365a3c8cba4646"
+        },
+        {
+          "documents": [
+            "serving/bundle.py:build_serving",
+            "serving/bundle.py:_concrete_return",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "workspace/operator_policy.py:HistoryGrant",
+            "promotion/engine.py:model_output",
+            "evaluation/scoring.py:candidate_artifact",
+            "promotion/model.py:promotion_bytes",
+            "evaluation/scoring.py:evaluation_bytes",
+            "evaluation/scoring.py:evaluate_rankings",
+            "evaluation/scoring.py:_read"
+          ],
+          "query_id": "33c5ee72d2483b88715bc6c426f4e909533a291360949af395fddd733a709f4b"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "8b21468d18823e81cc074c0135caea895df1cfead09de2a43f57020f4733d5bd"
+    },
+    "validation": {
+      "rankings": [
+        {
+          "documents": [
+            "workspace/operator_policy.py:decide_history",
+            "workspace/operator_policy.py:HistoryGrant",
+            "experiment_jobs/store.py:plan_job",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_jobs/controller.py:_finish",
+            "experiment_jobs/controller.py:reconcile_job",
+            "promotion/engine.py:decide_promotion",
+            "experiment_jobs/controller.py:run_job",
+            "workspace/operator_policy.py:decide_analysis",
+            "workspace/operator_policy.py:decide_git"
+          ],
+          "query_id": "3d8e7a57dcea1199dd25e4afacf41bc1f8ee9d35da3f16e07e0df10dc5285432"
+        },
+        {
+          "documents": [
+            "workspace/files.py:read_regular",
+            "workspace/operator_policy.py:load_operator_policy",
+            "workspace/evaluation_session.py:_read_artifact",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "serving/bundle.py:build_serving",
+            "workspace/evaluation_session.py:evaluate_history",
+            "evaluation/scoring.py:evaluate_rankings",
+            "workspace/operator_policy.py:SigningGrant",
+            "experiment_jobs/store.py:_ledger",
+            "evaluation/scoring.py:read_evaluation_spec"
+          ],
+          "query_id": "cf56424bb27572da61f5a6324f1e21f8ce499e9318bb944ac146ce56169ee619"
+        },
+        {
+          "documents": [
+            "evaluation/scoring.py:evaluate_rankings",
+            "evaluation/model.py:RankingJudgments",
+            "evaluation/model.py:EvaluationSpec",
+            "promotion/engine.py:review_promotion",
+            "evaluation/model.py:MetricResult",
+            "promotion/model.py:PromotionPolicy",
+            "workspace/operator_policy.py:AuthorizationDenied",
+            "experiment_jobs/store.py:_load",
+            "workspace/evaluation_session.py:evaluate_history",
+            "evaluation/model.py:EvaluationReport"
+          ],
+          "query_id": "db31bf8b057216ca6d60dff175239b8e56d065ea0a8ca64bbce3eafd30cd723f"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:admit_job",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/controller.py:run_job",
+            "experiment_jobs/store.py:_review",
+            "experiment_jobs/store.py:PlannedJob",
+            "experiment_jobs/controller.py:cancel_job",
+            "experiment_jobs/store.py:get_job",
+            "experiment_jobs/controller.py:reconcile_job",
+            "experiment_jobs/controller.py:_finish",
+            "experiment_jobs/store.py:_load"
+          ],
+          "query_id": "c740b57dbd25ac1934a3711555cac6aa1aa665d78a38799e860713983ae07bb3"
+        },
+        {
+          "documents": [
+            "workspace/operator_policy.py:decide",
+            "promotion/engine.py:decide_promotion",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_jobs/store.py:plan_job",
+            "evaluation/scoring.py:candidate_artifact",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "workspace/operator_policy.py:load_operator_policy",
+            "promotion/engine.py:model_output",
+            "experiment_jobs/controller.py:cancel_job",
+            "evaluation/model.py:CandidateArtifact"
+          ],
+          "query_id": "b4dd400c8e183ddb52850e69c4db1be2d4ebccef338b9526a676b443e3133eed"
+        },
+        {
+          "documents": [
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:PlannedJob",
+            "experiment_jobs/store.py:_review",
+            "experiment_requests/engine.py:validate_request",
+            "experiment_jobs/store.py:_load",
+            "promotion/engine.py:review_promotion",
+            "experiment_requests/engine.py:approve_request",
+            "experiment_requests/engine.py:_refusals",
+            "evaluation/model.py:CandidateArtifact",
+            "experiment_jobs/controller.py:admit_job"
+          ],
+          "query_id": "2c693c3f053c21e6617739d1a83f9eca2fe5d755437053130aae433f844845aa"
+        },
+        {
+          "documents": [
+            "evaluation/model.py:CandidateArtifact",
+            "evaluation/scoring.py:candidate_artifact",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "promotion/engine.py:model_output",
+            "evaluation/scoring.py:evaluate_rankings",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_jobs/store.py:PlannedJob",
+            "promotion/engine.py:review_promotion",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:_read_result"
+          ],
+          "query_id": "3f8751046dcedf1c020d528465422f9e95153989bcb9553d31a27d1268d63df2"
+        },
+        {
+          "documents": [
+            "promotion/store.py:_record_promotion",
+            "promotion/store.py:_load",
+            "promotion/engine.py:decide_promotion",
+            "experiment_jobs/store.py:_review",
+            "workspace/operator_policy.py:decide",
+            "serving/bundle.py:build_serving",
+            "promotion/model.py:PromotionDecision",
+            "evaluation/scoring.py:EvaluationRefused",
+            "experiment_jobs/store.py:get_job",
+            "promotion/store.py:show_promotion"
+          ],
+          "query_id": "b909af2a17076aea6c3a771e380cf8c947d74cddcfe020b6692396f7e23c6b07"
+        },
+        {
+          "documents": [
+            "workspace/operator_policy.py:repository_name",
+            "experiment_requests/engine.py:approve_request",
+            "experiment_jobs/store.py:plan_job",
+            "promotion/model.py:decision_outcome",
+            "experiment_jobs/store.py:_load",
+            "workspace/operator_policy.py:tsa_identity",
+            "evaluation/model.py:CandidateArtifact",
+            "experiment_jobs/store.py:JobRefused",
+            "experiment_jobs/store.py:_review",
+            "promotion/model.py:PromotionApproval"
+          ],
+          "query_id": "0b1e736b69dd2f8b5d82ece88c711cf3cf52a26206dc1b4532e07aeb1f021cee"
+        },
+        {
+          "documents": [
+            "experiment_jobs/store.py:_key_digest",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:_progress",
+            "workspace/operator_policy.py:SigningGrant",
+            "workspace/evaluation_session.py:evaluate_history",
+            "workspace/operator_policy.py:PluginIdentity",
+            "experiment_jobs/controller.py:_finish",
+            "experiment_jobs/controller.py:reconcile_job",
+            "experiment_jobs/store.py:get_job",
+            "promotion/model.py:splits_digest"
+          ],
+          "query_id": "eac9560cbcc1fded26767244ea0ae558f3693c28d9f0175b39bdf3e9a73cdc45"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "2a43dbbe1dc00b060674c790e90bfd102e564806b3633d335be477fc36643d8e"
+    }
+  },
+  "coderankembed": {
+    "final_test": {
+      "rankings": [
+        {
+          "documents": [
+            "evaluation/scoring.py:_score",
+            "workspace/evaluation_session.py:check_label_selection",
+            "promotion/engine.py:_verified_inputs",
+            "evaluation/scoring.py:evaluate_rankings",
+            "promotion/model.py:decision_outcome",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "experiment_jobs/store.py:get_job",
+            "experiment_jobs/progress.py:JobUsage",
+            "experiment_jobs/store.py:_read_result",
+            "workspace/evaluation_session.py:evaluate_history"
+          ],
+          "query_id": "b7fcca24f7551ec6b188ea344a8cb75c90bc0ec549156168efac73ff61cabc83"
+        },
+        {
+          "documents": [
+            "experiment_jobs/progress.py:JobUsage",
+            "promotion/engine.py:_verified_inputs",
+            "evaluation/model.py:CandidateArtifact",
+            "experiment_jobs/store.py:JobRefused",
+            "evaluation/model.py:DatasetSplit",
+            "experiment_jobs/controller.py:reconcile_job",
+            "promotion/engine.py:model_output",
+            "evaluation/scoring.py:EvaluationRefused",
+            "evaluation/model.py:RankedPredictions",
+            "evaluation/model.py:RankingJudgments"
+          ],
+          "query_id": "c7e05500d7db4c97f03cc27c2d01e4295efefd4bfdae9353a51e07ff2d9a359c"
+        },
+        {
+          "documents": [
+            "serving/startup.py:_apizr_initialize",
+            "promotion/model.py:ModelCandidate",
+            "serving/bundle.py:build_serving",
+            "workspace/operator_policy.py:AnalysisGrant",
+            "workspace/operator_policy.py:Decision",
+            "serving/bundle.py:_validate_source",
+            "workspace/operator_policy.py:SigningGrant",
+            "evaluation/scoring.py:_read",
+            "workspace/operator_policy.py:PluginIdentity",
+            "workspace/operator_policy.py:GitGrant"
+          ],
+          "query_id": "f00bd57a792d129509ee380959d6d45fcea19158adae6ae179abace1beefb51f"
+        },
+        {
+          "documents": [
+            "serving/bundle.py:build_serving",
+            "promotion/model.py:ModelCandidate",
+            "serving/startup.py:_apizr_initialize",
+            "workspace/operator_policy.py:Grant",
+            "promotion/engine.py:model_output",
+            "evaluation/model.py:QueryJudgments",
+            "workspace/operator_policy.py:SigningGrant",
+            "workspace/operator_policy.py:BuildGrant",
+            "evaluation/model.py:CandidateArtifact",
+            "workspace/operator_policy.py:AnalysisGrant"
+          ],
+          "query_id": "1f963c1539917a44f2f5f55710ed5d28b16cc9e451e6e021c65db08cbd8feacc"
+        },
+        {
+          "documents": [
+            "workspace/evaluation_session.py:check_label_selection",
+            "promotion/engine.py:_verified_inputs",
+            "experiment_jobs/store.py:JobRefused",
+            "evaluation/model.py:DatasetSplit",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "experiment_jobs/progress.py:JobUsage",
+            "promotion/model.py:PromotionRefused",
+            "evaluation/scoring.py:EvaluationRefused",
+            "workspace/operator_policy.py:AuthorizationDenied",
+            "experiment_jobs/progress.py:JobProgress"
+          ],
+          "query_id": "f8204fc32aa0b2a0cbb1fb56376619a8c71f376ec5f33259fc08496885aa8a36"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:_cancel_requested",
+            "experiment_jobs/controller.py:cancel_job",
+            "experiment_requests/engine.py:request_bytes",
+            "experiment_requests/engine.py:approve_request",
+            "experiment_requests/engine.py:request_digest",
+            "experiment_jobs/store.py:_review",
+            "promotion/model.py:PromotionProposal",
+            "experiment_jobs/store.py:_attempt_digest",
+            "experiment_requests/engine.py:validate_request",
+            "experiment_requests/engine.py:_parse"
+          ],
+          "query_id": "6a662ecba6c935ef3c56e874f318ff03e8e29b16e5eeba0370b168c476177267"
+        },
+        {
+          "documents": [
+            "promotion/engine.py:decide_promotion",
+            "promotion/model.py:PromotionApproval",
+            "experiment_requests/engine.py:approve_request",
+            "promotion/model.py:decision_outcome",
+            "promotion/engine.py:review_promotion",
+            "experiment_jobs/store.py:_review",
+            "workspace/operator_policy.py:decide",
+            "experiment_jobs/store.py:plan_job",
+            "workspace/operator_policy.py:Decision",
+            "evaluation/scoring.py:candidate_artifact"
+          ],
+          "query_id": "815d3b8fe27718fadf0a1072ca731d41cc68c944be3be2d03b5c8f597d85dc6e"
+        },
+        {
+          "documents": [
+            "workspace/files.py:directory_fd",
+            "promotion/store.py:_private",
+            "experiment_jobs/store.py:_ledger",
+            "workspace/files.py:absolute_path",
+            "experiment_jobs/store.py:_execution_lease",
+            "promotion/store.py:_load",
+            "workspace/files.py:read_regular",
+            "promotion/store.py:show_promotion",
+            "workspace/operator_policy.py:HistoryGrant",
+            "workspace/operator_policy.py:repository_name"
+          ],
+          "query_id": "3496ca797f31c938a8d0aa91f07b8107f6baabd7758ccd11119c65899aef5920"
+        },
+        {
+          "documents": [
+            "promotion/engine.py:_verified_inputs",
+            "evaluation/model.py:DatasetSplit",
+            "promotion/engine.py:check_proposal",
+            "promotion/model.py:PromotionRefused",
+            "workspace/evaluation_session.py:check_label_selection",
+            "evaluation/scoring.py:EvaluationRefused",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "experiment_jobs/store.py:JobRefused",
+            "workspace/operator_policy.py:Grant",
+            "evaluation/model.py:EvaluationSpec"
+          ],
+          "query_id": "4db8a0bdf47e01b6eccfe7fa71122b299933dadaa7d551eab80f5d0f28dc8492"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:reconcile_job",
+            "experiment_jobs/store.py:_load",
+            "experiment_jobs/store.py:_review",
+            "experiment_jobs/store.py:_read_result",
+            "experiment_jobs/store.py:_upgrade",
+            "experiment_jobs/store.py:get_job",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/controller.py:admit_job",
+            "experiment_jobs/progress.py:JobProgress",
+            "experiment_jobs/controller.py:_finish"
+          ],
+          "query_id": "5977a186be58d1be93585116eed81b5b6a83a0d685c66edfafd847b96777761d"
+        },
+        {
+          "documents": [
+            "evaluation/scoring.py:_score",
+            "evaluation/model.py:QueryRanking",
+            "evaluation/scoring.py:evaluate_rankings",
+            "evaluation/model.py:RankingMetric",
+            "evaluation/model.py:RankedPredictions",
+            "evaluation/model.py:Relevance",
+            "evaluation/scoring.py:_dcg",
+            "evaluation/model.py:RankingJudgments",
+            "evaluation/model.py:QueryJudgments",
+            "evaluation/model.py:MetricResult"
+          ],
+          "query_id": "262703cab8dc991e474edd5f9b104c4b54f93fa36d96397818365a3c8cba4646"
+        },
+        {
+          "documents": [
+            "serving/bundle.py:_concrete_return",
+            "promotion/engine.py:model_output",
+            "promotion/engine.py:_verified_inputs",
+            "evaluation/scoring.py:candidate_artifact",
+            "evaluation/scoring.py:_read",
+            "workspace/evaluation_session.py:check_label_selection",
+            "serving/bundle.py:_validate_source",
+            "promotion/model.py:ModelCandidate",
+            "serving/bundle.py:build_serving",
+            "evaluation/model.py:Relevance"
+          ],
+          "query_id": "33c5ee72d2483b88715bc6c426f4e909533a291360949af395fddd733a709f4b"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "8b21468d18823e81cc074c0135caea895df1cfead09de2a43f57020f4733d5bd"
+    },
+    "validation": {
+      "rankings": [
+        {
+          "documents": [
+            "workspace/operator_policy.py:decide_history",
+            "workspace/operator_policy.py:HistoryGrant",
+            "workspace/evaluation_session.py:evaluate_history",
+            "workspace/operator_policy.py:load_operator_policy",
+            "workspace/operator_policy.py:decide_analysis",
+            "experiment_jobs/store.py:_execution_lease",
+            "workspace/operator_policy.py:decide_git",
+            "promotion/store.py:_load",
+            "workspace/operator_policy.py:decide",
+            "experiment_jobs/store.py:_ledger"
+          ],
+          "query_id": "3d8e7a57dcea1199dd25e4afacf41bc1f8ee9d35da3f16e07e0df10dc5285432"
+        },
+        {
+          "documents": [
+            "workspace/files.py:read_regular",
+            "workspace/evaluation_session.py:_read_artifact",
+            "workspace/operator_policy.py:load_operator_policy",
+            "promotion/model.py:PromotionRefused",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "workspace/files.py:absolute_path",
+            "promotion/store.py:_load",
+            "experiment_jobs/controller.py:run_job",
+            "workspace/operator_policy.py:AuthorizationDenied",
+            "workspace/operator_policy.py:HistoryGrant"
+          ],
+          "query_id": "cf56424bb27572da61f5a6324f1e21f8ce499e9318bb944ac146ce56169ee619"
+        },
+        {
+          "documents": [
+            "evaluation/scoring.py:evaluate_rankings",
+            "evaluation/scoring.py:_score",
+            "evaluation/model.py:RankingJudgments",
+            "evaluation/model.py:MetricResult",
+            "evaluation/model.py:RankingMetric",
+            "evaluation/model.py:QueryRanking",
+            "evaluation/model.py:RankedPredictions",
+            "evaluation/model.py:Relevance",
+            "evaluation/model.py:QueryJudgments",
+            "workspace/evaluation_session.py:read_evaluation_inputs"
+          ],
+          "query_id": "db31bf8b057216ca6d60dff175239b8e56d065ea0a8ca64bbce3eafd30cd723f"
+        },
+        {
+          "documents": [
+            "experiment_jobs/controller.py:admit_job",
+            "experiment_jobs/controller.py:run_job",
+            "experiment_jobs/controller.py:_verify_authority",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:_review",
+            "experiment_jobs/controller.py:_finish",
+            "experiment_jobs/controller.py:reconcile_job",
+            "workspace/operator_policy.py:Grant",
+            "experiment_requests/engine.py:authority_digest",
+            "experiment_jobs/store.py:_execution_lease"
+          ],
+          "query_id": "c740b57dbd25ac1934a3711555cac6aa1aa665d78a38799e860713983ae07bb3"
+        },
+        {
+          "documents": [
+            "promotion/model.py:decision_outcome",
+            "promotion/engine.py:review_promotion",
+            "promotion/store.py:_record_promotion",
+            "promotion/engine.py:decide_promotion",
+            "promotion/model.py:PromotionDecision",
+            "workspace/operator_policy.py:decide",
+            "evaluation/scoring.py:candidate_artifact",
+            "workspace/operator_policy.py:Decision",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/store.py:JobRefused"
+          ],
+          "query_id": "b4dd400c8e183ddb52850e69c4db1be2d4ebccef338b9526a676b443e3133eed"
+        },
+        {
+          "documents": [
+            "experiment_requests/engine.py:validate_request",
+            "promotion/engine.py:check_proposal",
+            "experiment_requests/engine.py:approve_request",
+            "experiment_jobs/controller.py:_verify_authority",
+            "experiment_requests/engine.py:authority_bytes",
+            "experiment_jobs/store.py:_review",
+            "workspace/operator_policy.py:_validated_policy",
+            "promotion/model.py:PromotionReview",
+            "promotion/model.py:PromotionProposal",
+            "promotion/engine.py:review_promotion"
+          ],
+          "query_id": "2c693c3f053c21e6617739d1a83f9eca2fe5d755437053130aae433f844845aa"
+        },
+        {
+          "documents": [
+            "evaluation/scoring.py:candidate_artifact",
+            "promotion/engine.py:model_output",
+            "experiment_jobs/progress.py:result_state",
+            "evaluation/model.py:CandidateArtifact",
+            "workspace/evaluation_session.py:evaluate_history",
+            "workspace/evaluation_session.py:read_evaluation_inputs",
+            "evaluation/scoring.py:read_evaluation_spec",
+            "evaluation/scoring.py:evaluate_rankings",
+            "promotion/model.py:decision_outcome",
+            "experiment_jobs/store.py:_read_result"
+          ],
+          "query_id": "3f8751046dcedf1c020d528465422f9e95153989bcb9553d31a27d1268d63df2"
+        },
+        {
+          "documents": [
+            "promotion/store.py:show_promotion",
+            "promotion/store.py:_load",
+            "promotion/store.py:_record_promotion",
+            "promotion/model.py:PromotionDecision",
+            "promotion/model.py:read_promotion_document",
+            "promotion/model.py:promotion_digest",
+            "promotion/model.py:decision_outcome",
+            "promotion/engine.py:decide_promotion",
+            "promotion/engine.py:review_promotion",
+            "promotion/model.py:PromotionApproval"
+          ],
+          "query_id": "b909af2a17076aea6c3a771e380cf8c947d74cddcfe020b6692396f7e23c6b07"
+        },
+        {
+          "documents": [
+            "promotion/model.py:PromotionApproval",
+            "experiment_requests/engine.py:approve_request",
+            "workspace/operator_policy.py:HistoryGrant",
+            "experiment_jobs/store.py:_review",
+            "experiment_requests/engine.py:validate_request",
+            "workspace/operator_policy.py:decide_history",
+            "promotion/engine.py:decide_promotion",
+            "workspace/evaluation_session.py:evaluate_history",
+            "experiment_requests/engine.py:_parse",
+            "workspace/operator_policy.py:decide_analysis"
+          ],
+          "query_id": "0b1e736b69dd2f8b5d82ece88c711cf3cf52a26206dc1b4532e07aeb1f021cee"
+        },
+        {
+          "documents": [
+            "experiment_jobs/store.py:_key_digest",
+            "experiment_jobs/store.py:_reserve_attempt",
+            "experiment_jobs/store.py:plan_job",
+            "experiment_jobs/controller.py:reconcile_job",
+            "evaluation/model.py:CandidateArtifact",
+            "experiment_jobs/store.py:get_job",
+            "experiment_jobs/store.py:_execution_lease",
+            "experiment_jobs/store.py:PlannedJob",
+            "experiment_jobs/controller.py:run_job",
+            "experiment_jobs/progress.py:JobUsage"
+          ],
+          "query_id": "eac9560cbcc1fded26767244ea0ae558f3693c28d9f0175b39bdf3e9a73cdc45"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "2a43dbbe1dc00b060674c790e90bfd102e564806b3633d335be477fc36643d8e"
+    }
+  }
+}
