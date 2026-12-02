@@ -1,0 +1,90 @@
+{
+  "repositories": {
+    "click": {
+      "repository": "https://github.com/pallets/click.git",
+      "tag": "8.4.2",
+      "revision": "b2e30a175449cfda909ee4fbf4a29a6a071cad53",
+      "files": [
+        "src/click/core.py",
+        "src/click/decorators.py",
+        "src/click/exceptions.py",
+        "src/click/formatting.py",
+        "src/click/globals.py",
+        "src/click/parser.py",
+        "src/click/shell_completion.py",
+        "src/click/termui.py",
+        "src/click/testing.py",
+        "src/click/types.py",
+        "src/click/utils.py"
+      ]
+    },
+    "packaging": {
+      "repository": "https://github.com/pypa/packaging.git",
+      "tag": "26.4",
+      "revision": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+      "files": [
+        "src/packaging/dependency_groups.py",
+        "src/packaging/direct_url.py",
+        "src/packaging/licenses/__init__.py",
+        "src/packaging/markers.py",
+        "src/packaging/metadata.py",
+        "src/packaging/pylock.py",
+        "src/packaging/requirements.py",
+        "src/packaging/specifiers.py",
+        "src/packaging/tags.py",
+        "src/packaging/utils.py",
+        "src/packaging/version.py"
+      ]
+    }
+  },
+  "splits": {
+    "training": [
+      ["split an argv string with unfinished shell quotes", "click:src/click/shell_completion.py:split_arg_string"],
+      ["decode the keyword list from distribution metadata", "packaging:src/packaging/metadata.py:_parse_keywords"]
+    ],
+    "validation": [
+      ["ask for a yes or no answer before continuing the command", "click:src/click/termui.py:confirm"],
+      ["recognize a version of Python's packaging compatibility contract tag", "packaging:src/packaging/tags.py:Tag"],
+      ["store an active command context in a thread-local stack", "click:src/click/globals.py:push_context"],
+      ["turn a list of install requirements with an include into an expanded dependency group", "packaging:src/packaging/dependency_groups.py:resolve_dependency_groups"],
+      ["remove ANSI escape sequences from terminal output", "click:src/click/termui.py:unstyle"],
+      ["format an installed distribution's version into a normalized representation", "packaging:src/packaging/utils.py:canonicalize_version"],
+      ["parse a type conversion backed by a developer supplied function", "click:src/click/types.py:FuncParamType"],
+      ["store information about an archive download and hashes in a direct URL", "packaging:src/packaging/direct_url.py:ArchiveInfo"]
+    ],
+    "final_test": [
+      ["exercise a command in isolation and capture stdout and its exit status in a test", "click:src/click/testing.py:CliRunner"],
+      ["present command help with wrapped paragraphs, indentation and definition lists", "click:src/click/formatting.py:HelpFormatter"],
+      ["render bold or colored console strings using ANSI escapes", "click:src/click/termui.py:style"],
+      ["prompt for a value and suppress what the operator types for a secret", "click:src/click/decorators.py:password_option"],
+      ["make a decorator that injects the active invocation context as a callback argument", "click:src/click/decorators.py:pass_context"],
+      ["route command output through a pager for long text", "click:src/click/termui.py:echo_via_pager"],
+      ["create a file abstraction that opens the path only at first use", "click:src/click/utils.py:LazyFile"],
+      ["convert a token into one of a fixed set of strings with optional case insensitive matching", "click:src/click/types.py:Choice"],
+      ["validate a command-line input as a path that may require existence and read permission", "click:src/click/types.py:Path"],
+      ["accept an integer but enforce limits or clamp the value to the allowed interval", "click:src/click/types.py:IntRange"],
+      ["generate completions for the fish shell", "click:src/click/shell_completion.py:FishComplete"],
+      ["combine commands exposed by several groups under a single entry point", "click:src/click/core.py:CommandCollection"],
+      ["report that an option name is unknown and supply possible equivalent names", "click:src/click/exceptions.py:NoSuchOption"],
+      ["find the platform-specific folder for storing per-user application data", "click:src/click/utils.py:get_app_dir"],
+      ["declare a command switch and attach its parameter definition to a callback", "click:src/click/decorators.py:option"],
+      ["measure the width of each column of a help table", "click:src/click/formatting.py:measure_table"],
+      ["parse a dependency line with extras, a version condition and an environment marker", "packaging:src/packaging/requirements.py:Requirement"],
+      ["extract the distribution name, version and supported interpreter tags from a .whl filename", "packaging:src/packaging/utils.py:parse_wheel_filename"],
+      ["canonicalize a distribution name by folding case and runs of punctuation", "packaging:src/packaging/utils.py:canonicalize_name"],
+      ["decode a source archive filename into the project name and release version", "packaging:src/packaging/utils.py:parse_sdist_filename"],
+      ["represent a PEP 440 version with epoch, pre-release, development and local components", "packaging:src/packaging/version.py:Version"],
+      ["match a version against the intersection of several comparator clauses", "packaging:src/packaging/specifiers.py:SpecifierSet"],
+      ["get the operating system and Python properties substituted when evaluating a dependency condition", "packaging:src/packaging/markers.py:default_environment"],
+      ["evaluate a conditional dependency expression against a supplied interpreter environment", "packaging:src/packaging/markers.py:Marker"],
+      ["generate the binary compatibility tags for the running CPython interpreter", "packaging:src/packaging/tags.py:cpython_tags"],
+      ["expand a compressed set of wheel compatibility triples into separate tags", "packaging:src/packaging/tags.py:parse_tag"],
+      ["list macOS deployment platform tags from a version and architecture", "packaging:src/packaging/tags.py:mac_platforms"],
+      ["interpret an RFC822 distribution metadata document and separate unknown headers", "packaging:src/packaging/metadata.py:parse_email"],
+      ["normalize SPDX license names and validate an AND or OR license expression", "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression"],
+      ["model a source origin record with a URL plus version control, archive or directory details", "packaging:src/packaging/direct_url.py:DirectUrl"],
+      ["tell whether a filesystem path fits the permitted pylock.toml filename pattern", "packaging:src/packaging/pylock.py:is_valid_pylock_path"],
+      ["read and represent packages and environments from a PEP 751 lock file", "packaging:src/packaging/pylock.py:Pylock"]
+    ]
+  }
+}

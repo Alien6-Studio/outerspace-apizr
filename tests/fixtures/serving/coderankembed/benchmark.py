@@ -185,14 +185,14 @@ def _experiment(root, source, model_files=()):
     return record
 
 
-def evaluate(snapshot, work):
-    protocol_bytes = (HERE / "protocol.json").read_bytes()
+def evaluate(snapshot, work, *, protocol_path=HERE / "protocol.json", collect=_corpus):
+    protocol_bytes = protocol_path.read_bytes()
     protocol = json.loads(protocol_bytes)
     model = json.loads((HERE / "model-manifest.json").read_bytes())
     model_files = {
         name: artifact["sha256"] for name, artifact in model["files"].items()
     }
-    documents, corpus_files = _corpus(protocol)
+    documents, corpus_files = collect(protocol)
     splits, judgments, tasks = _splits(protocol, documents)
     corpus_bytes = _json(documents)
     source = (
@@ -248,7 +248,11 @@ def evaluate(snapshot, work):
     (work / "rankings.json").write_bytes(_json(ranks))
     result = {
         "protocol_sha256": _sha(protocol_bytes),
-        "corpus_revision": protocol["corpus_revision"],
+        **{
+            key: protocol[key]
+            for key in ("corpus_revision", "repositories")
+            if key in protocol
+        },
         "corpus_sha256": _sha(corpus_bytes),
         "corpus_files": corpus_files,
         "documents": len(documents),
