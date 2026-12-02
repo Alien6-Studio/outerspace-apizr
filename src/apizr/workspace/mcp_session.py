@@ -12,6 +12,7 @@ from apizr.delivery_batch import BatchRequest
 from apizr.extension_runtime.protocol import unique_object
 from apizr.workspace.analysis_session import MAX_SESSION_BYTES, Scope, check_scope
 from apizr.workspace.files import read_regular
+from apizr.workspace.mcp_experiments import ExperimentSession
 from apizr.workspace.operator_policy import AnalysisGrant, HistoryGrant, OperatorPolicy
 
 MAX_DELIVERY_REQUEST_BYTES = 524288
@@ -62,11 +63,17 @@ class DeliverySession(Model):
 class McpSession(Model):
     analysis: Scope
     delivery: DeliverySession | None = None
+    experiments: ExperimentSession | None = None
 
     @model_validator(mode="after")
     def delivery_requires_authority(self):
         if self.delivery is not None and self.analysis.operator_policy is None:
             raise ValueError("delivery_policy_required")
+        if self.experiments is not None and (
+            self.experiments.selection.project_root != self.analysis.root
+            or self.analysis.operator_policy is None
+        ):
+            raise ValueError("experiment_project_mismatch")
         return self
 
 

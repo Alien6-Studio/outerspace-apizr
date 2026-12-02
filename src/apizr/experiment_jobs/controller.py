@@ -1,6 +1,7 @@
 """Admission, execution, cancellation and reconciliation of governed jobs."""
 
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -166,7 +167,12 @@ def _mark_unknown(store: Path, job_id: str) -> PlannedJob:
 
 
 def run_job(
-    store: Path, job_id: str, *, authority: ExperimentAuthorityV1, worker: WorkerBackend
+    store: Path,
+    job_id: str,
+    *,
+    authority: ExperimentAuthorityV1,
+    worker: WorkerBackend,
+    cancel: Callable[[], bool] | None = None,
 ) -> PlannedJob:
     """Run one admitted job under a process lease and retain the actual Run."""
     _verify_authority(get_job(store, job_id), authority)
@@ -184,6 +190,8 @@ def run_job(
             or job.progress.timeout_ms not in (None, timeout)
         ):
             raise JobError("job_worker_binding_changed")
+        if cancel is not None and cancel():
+            raise JobError("job_operation_cancelled")
         try:
             prepare_store(store / RUN_HISTORY)
         except StoreError:
@@ -210,7 +218,13 @@ def run_job(
             _reserve_attempt(db, job_id, running)
             _write_progress(db, job_id, running)
         try:
-            run = prepared.execute(lambda: _cancel_requested(store, job_id), deadline)
+            run = prepared.execute(
+                lambda: (
+                    (cancel is not None and cancel())
+                    or _cancel_requested(store, job_id)
+                ),
+                deadline,
+            )
             payload = run_bytes(run)
             _read_result(job, payload)
         except (OSError, ValueError, RecursionError, KeyboardInterrupt):

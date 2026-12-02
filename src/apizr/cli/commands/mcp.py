@@ -15,6 +15,7 @@ from apizr.plugins.local.activation import admitted_extension
 from apizr.plugins.local.models import Installation
 from apizr.plugins.local.store import storage_directory
 from apizr.workspace.analysis_session import MAX_SESSION_BYTES, load_scope
+from apizr.workspace.mcp_experiments import load_experiment_session
 from apizr.workspace.mcp_session import (
     DeliverySession,
     McpSession,
@@ -56,6 +57,7 @@ def main(argv: Sequence[str]) -> int:
     serve.add_argument("--project", type=Path, required=True)
     serve.add_argument("--operator-policy", type=Path)
     serve.add_argument("--delivery-request", type=Path)
+    serve.add_argument("--experiment-selection", type=Path)
     serve.add_argument("--plugins-dir", type=Path)
     serve.add_argument("--user-config", type=Path)
     serve.add_argument("--timeout-ms", type=int, default=10000)
@@ -68,23 +70,33 @@ def main(argv: Sequence[str]) -> int:
         if args.delivery_request is not None and args.operator_policy is None:
             print("apizr mcp: delivery_policy_required", file=sys.stderr)
             return 2
+        if args.experiment_selection is not None and args.operator_policy is None:
+            print("apizr mcp: experiment_policy_required", file=sys.stderr)
+            return 2
         authority = (
             load_operator_policy(args.operator_policy) if args.operator_policy else None
         )
         scope = load_scope(args.project, authority)
         raw = scope.model_dump_json().encode()
         directory = plugins_directory(args.plugins_dir, args.user_config)
+        delivery = experiments = None
         if args.delivery_request is not None:
             request = load_delivery_request(args.delivery_request)
             directory = storage_directory(directory)
+            delivery = DeliverySession(request=request, plugins_dir=str(directory))
+        if args.experiment_selection is not None:
+            experiments = load_experiment_session(args.experiment_selection, scope.root)
+        if delivery is not None or experiments is not None:
             raw = (
                 McpSession(
                     analysis=scope,
-                    delivery=DeliverySession(
-                        request=request, plugins_dir=str(directory)
-                    ),
+                    delivery=delivery,
+                    experiments=experiments,
                 )
-                .model_dump_json(by_alias=True)
+                .model_dump_json(
+                    by_alias=True,
+                    exclude={"experiments"} if experiments is None else None,
+                )
                 .encode()
             )
         if len(raw) > MAX_SESSION_BYTES:
@@ -130,7 +142,9 @@ def main(argv: Sequence[str]) -> int:
         print(
             "apizr mcp: "
             + (
-                "invalid_delivery_configuration"
+                "invalid_experiment_configuration"
+                if args.experiment_selection is not None
+                else "invalid_delivery_configuration"
                 if args.delivery_request is not None
                 else "invalid_analysis_configuration"
             ),
