@@ -1,0 +1,84 @@
+{
+  "composition": {
+    "adapter_sha256": "dc3a979f9664d12f7b13a8bcb4459aad8bceb75935e669e856bb602492d5fec2",
+    "origins": [
+      {
+        "descriptor": {
+          "algorithm": "sha256",
+          "value": "0c281bc32c1c657a168cf1eeffab7730ad66e20668d896a5ae0b0f832191d20c"
+        },
+        "revision": {
+          "commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+          "repository": "https://github.com/psf/requests.git",
+          "subdir": "src/requests"
+        },
+        "source": "utils.py",
+        "source_sha256": "657fd02343b2586bbd138a4ec0f03ceeb7610c2712f96ac54f28a708bf7d079c",
+        "wheel": "requests-2.34.2-py3-none-any.whl",
+        "wheel_sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+      },
+      {
+        "descriptor": {
+          "algorithm": "sha256",
+          "value": "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819"
+        },
+        "revision": {
+          "commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+          "repository": "https://github.com/pypa/packaging.git",
+          "subdir": "src/packaging"
+        },
+        "source": "utils.py",
+        "source_sha256": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c",
+        "wheel": "packaging-26.4-py3-none-any.whl",
+        "wheel_sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      }
+    ],
+    "plan_sha256": "ad5cecadf24e71c8ec2cc47d591d2f1491de3dc5878485b0178b0b94ddc400ba",
+    "schema_version": "apizr.composition-evidence/v1"
+  },
+  "qualification": {
+    "alternate_plan_changed_generated_call_order": true,
+    "application_imports_blocked_during_compile": true,
+    "byte_identical_rebuild": true,
+    "core_wheel_sha256": "d5590444b8aee9854c0f36e6465a7a778e7fd0226541ddc6b567512447873000",
+    "langgraph": {
+      "distinct_inputs": 3,
+      "langgraph_version": "1.2.25",
+      "outputs_match_generated_adapter": true
+    },
+    "matching_paths": [
+      "python",
+      "rest",
+      "mcp"
+    ],
+    "numeric_input": {
+      "mcp_tool_error": true,
+      "rest_status": 422
+    },
+    "observed_outputs": {
+      "A-%42": "a-b",
+      "FOO_bar": "foo-bar",
+      "My%5FPkg..Name": "my-pkg-name"
+    },
+    "platform": [
+      "Darwin",
+      "arm64",
+      "3.11.14"
+    ],
+    "refused_before_generation": [
+      "forward_reference",
+      "plan_digest_mismatch",
+      "wrong_argument",
+      "unreviewed_constant",
+      "missing_grant",
+      "outside_reviewed_set",
+      "catalog_drift_with_self_asserted_digest",
+      "changed_wheel"
+    ],
+    "standalone_transport_runtime": true,
+    "tampered_plan_refused_at_startup": [
+      "rest",
+      "mcp"
+    ]
+  }
+}
