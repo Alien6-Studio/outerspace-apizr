@@ -51,14 +51,22 @@ MLflow 3.18.0 in separate runtimes.
    ```
 
 4. Evaluate validation first. The recommendation compares nDCG@10 with the
-   predeclared +0.005 gain over cosine. Keep final-test judgments in the
-   operator workspace. For each scoring run, Apizr retains the rankings
-   before the evaluation code opens the corresponding labels.
+   predeclared +0.005 gain over cosine. Then run the same LangGraph command
+   with `--validation-report "$VALIDATION/evaluation.json"` as its
+   action. The graph correlates the report with the retained job and Run
+   and checks the recommendation. Keep final-test judgments in the
+   operator workspace. Apizr retains the rankings before the scorer
+   opens the corresponding labels.
 
    ```sh
    "$CORE_PYTHON" examples/academy-code-retriever/study.py --work "$JOB" \
      evaluate --features "$FEATURES" --splits "$PARTITIONS" \
      --partition validation --output "$VALIDATION"
+   ```
+
+   After the graph records its recommendation, score the final partition.
+
+   ```sh
    "$CORE_PYTHON" examples/academy-code-retriever/study.py --work "$JOB" \
      evaluate --features "$FEATURES" --splits "$PARTITIONS" \
      --partition final_test --output "$FINAL"
@@ -115,6 +123,24 @@ over MCP stdio. The warm medians over seven requests were 9.1 and 9.9 ms.
 First-request timing includes loading the serving asset. Process startup,
 protocol handshake and encoding the query text run outside this measurement.
 [Run identities, metrics and asset digests](evidence.json)
+
+## Replay from GitHub Actions
+
+The hosted replay verified all nine distribution checksums from the
+`release-candidate` artifact for commit `1eb06f7f`. Fresh installations
+used those exact core and MCP wheels. Jupyter captured the split manifest,
+the approved training job produced one Run, and the learned weights and
+held-out rankings were byte-identical to the local qualification.
+LangGraph checked the correlated validation report. Generated REST and
+MCP reproduced all eight probes, and local MLflow retained the same loss
+metrics and artifact. The `hosted_replay` entry in [evidence.json](evidence.json)
+records the wheel and Run digests.
+
+The workflow artifact requires a GitHub account and uses the development
+branch's 0.4.6 compatibility version. The direct download request returned
+HTTP 401 without authentication. The qualification from publicly
+downloadable 0.5.0 candidate wheels remains tracked in #383.
+[Workflow artifact](https://github.com/Alien6-Studio/outerspace-apizr/actions/runs/46890277558/artifacts/15609025875) · [Ticket #383](https://github.com/Alien6-Studio/outerspace-apizr/issues/383)
 
 ## Responsibilities and sources
 

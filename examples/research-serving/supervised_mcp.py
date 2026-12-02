@@ -15,6 +15,7 @@ class State(TypedDict, total=False):
     decision: dict
     job: dict
     evaluation: dict
+    recommendation: dict
 
 
 async def checked_call(client: Client, tool: str, arguments: dict) -> dict:
@@ -24,7 +25,42 @@ async def checked_call(client: Client, tool: str, arguments: dict) -> dict:
     return reply.structured_content
 
 
-async def run(target: StdioServerParameters, proposal: dict, *, execute: bool) -> State:
+def recommend(job: dict | None, report: dict) -> dict:
+    if (
+        job is None
+        or job["state"] != "succeeded"
+        or report["partition"] != "validation"
+        or report["training_job_id"] != job["job_id"]
+        or report["training_run_digest"] != job["run_digest"]
+    ):
+        raise ValueError("The validation report must match the retained training Run.")
+    scores = report["metrics"]
+    cosine = scores["cosine"]["ndcg@10"]
+    reranker = scores["reranker"]["ndcg@10"]
+    minimum = report["recommendation"]["minimum_gain"]
+    if not all(
+        type(value) in (float, int) and 0 <= value <= 1
+        for value in (cosine, reranker, minimum)
+    ):
+        raise ValueError("Invalid nDCG@10 scores or minimum gain.")
+    gain = reranker - cosine
+    decision = {
+        "ndcg_at_10_gain": gain,
+        "minimum_gain": minimum,
+        "candidate": "reranker" if gain >= minimum else "cosine",
+    }
+    if decision != report["recommendation"]:
+        raise ValueError("The recorded recommendation differs from its metrics.")
+    return decision
+
+
+async def run(
+    target: StdioServerParameters,
+    proposal: dict,
+    *,
+    execute: bool,
+    validation_report: dict | None = None,
+) -> State:
     async with Client(target) as client:
         tools = {item.name for item in (await client.list_tools()).tools}
 
@@ -54,6 +90,8 @@ async def run(target: StdioServerParameters, proposal: dict, *, execute: bool) -
 
         async def evaluate(state: State) -> State:
             job = state.get("job")
+            if validation_report is not None:
+                return {"recommendation": recommend(job, validation_report)}
             if (
                 job is None
                 or job["state"] != "succeeded"
@@ -94,7 +132,13 @@ def main() -> None:
     parser.add_argument("--plugins-dir", type=Path, required=True)
     parser.add_argument("--experiment-selection", type=Path, required=True)
     parser.add_argument("--proposal", type=Path, required=True)
-    parser.add_argument("--execute", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--execute", action="store_true")
+    action.add_argument(
+        "--validation-report",
+        type=Path,
+        help="Review an operator-supplied Academy validation report for the retained Run",
+    )
     args = parser.parse_args()
     target = StdioServerParameters(
         command=args.apizr,
@@ -112,8 +156,18 @@ def main() -> None:
         ],
     )
     proposal = json.loads(args.proposal.read_bytes())
+    report = (
+        json.loads(args.validation_report.read_bytes())
+        if args.validation_report is not None
+        else None
+    )
     print(
-        json.dumps(asyncio.run(run(target, proposal, execute=args.execute)), indent=2)
+        json.dumps(
+            asyncio.run(
+                run(target, proposal, execute=args.execute, validation_report=report)
+            ),
+            indent=2,
+        )
     )
 
 
