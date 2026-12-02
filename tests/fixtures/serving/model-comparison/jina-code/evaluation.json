@@ -1,0 +1,41 @@
+{
+  "documents": 453,
+  "environment": {
+    "machine": "arm64",
+    "python": "3.11.14",
+    "runtime_versions": {
+      "numpy": "2.4.6",
+      "onnx": "1.23.2",
+      "onnxruntime": "1.32.0",
+      "tokenizers": "0.22.2"
+    },
+    "system": "Darwin"
+  },
+  "installed_cli_verified": true,
+  "metrics": {
+    "academy_final": {
+      "mrr@10": 0.6866319444444444,
+      "ndcg@10": 0.7462475432023423,
+      "recall@1": 0.5625,
+      "recall@10": 0.9375,
+      "recall@5": 0.8125
+    },
+    "catalog": {
+      "mrr@10": 0.6937872023809525,
+      "ndcg@10": 0.7591269724746801,
+      "recall@1": 0.5625,
+      "recall@10": 0.96875,
+      "recall@5": 0.78125
+    }
+  },
+  "model": "jina-code",
+  "protocol_sha256": "c5234a672f7dd0b9d580e1b668b5bdfd5bd3be4af27cdd179a0929f643e50985",
+  "queries": 48,
+  "rankings_sha256": "63af1209f8052d29758e8039e3b124a9990b10afa9bb661afc9cc8880514948a",
+  "runtime": {
+    "load_verify_and_encode_documents_ms": 20464.906542,
+    "peak_rss_bytes": 1848328192,
+    "ranking_median_ms": 21.1593125,
+    "warm_encode_median_ms": 6.7282705
+  }
+}

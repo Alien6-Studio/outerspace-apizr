@@ -1,0 +1,962 @@
+[
+  {
+    "local_id": "python:_api:stream",
+    "query": "Stream an HTTP response without reading the whole body up front",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "a01b8a950ac3d439513e505f2043173c7e818e48b10e2771fdab560b342b4d0e",
+    "top10": [
+      "a01b8a950ac3d439513e505f2043173c7e818e48b10e2771fdab560b342b4d0e",
+      "62efc05fa4030de55533c7ebe4f321f29ea74e9941795d9ee1d2580390be00ea",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "1d075918c0470063b1bd68cd79e2416c4acaea916c657d6569f570c5e0d12803",
+      "0f3c3c837ac1f08ca56f9cf6e53dac6f0c936c645f0e46c3bccb0b77190b9dd0",
+      "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+      "be0f0c0b6f3f617f1412fbc7b11671e12c7f86fc745a90a51170aa15a4ed3143",
+      "d6d66b5511a3920650ed8c7f3794a944b2c6d072b14f0bd1aeb58e9293060659",
+      "a5ab17ff5d0ca0dff525e9812d8385109082b4e73b9525e497cdb9b71aa37e8b",
+      "c3447ef66701fc59a8f53e25faee8cb9e41dc074188a749aedce90cae5a1106a"
+    ]
+  },
+  {
+    "local_id": "python:_content:encode_multipart_data",
+    "query": "Prepare an HTTP request with text fields and attached files using multipart encoding",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "e92dfa0fb01b519a1ddbae8d6433d95d32b3969bdb7e677a6d9b35c09c6b7b1a",
+    "top10": [
+      "e92dfa0fb01b519a1ddbae8d6433d95d32b3969bdb7e677a6d9b35c09c6b7b1a",
+      "17e003b777796a99fb8c520428669fef947d93a4c256b2f655e9d7c876b2bd0d",
+      "a5c8bdf5fea3b4386e7699d641d25463eb890ded53c4fd3f9156b8b3af697732",
+      "a5ab17ff5d0ca0dff525e9812d8385109082b4e73b9525e497cdb9b71aa37e8b",
+      "d6d66b5511a3920650ed8c7f3794a944b2c6d072b14f0bd1aeb58e9293060659",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "73b75a39765854f14ae95463213b881af3ea4dd68bcd3d7717719faf05f8a0ef",
+      "d7e9f4ac4f406f39758ad2941b5a7bba3b4d9c3d66eb5b67000ed7ece6d9d603",
+      "7956e23e5c39b8a1cf57f5f98b748d6862ce075695c4fe7b19beb412fba0c51f",
+      "e8d274a6631fbe9c3b9abc53b6cbf0cbd43441d2ed43493bab1a9c74a552711c"
+    ]
+  },
+  {
+    "local_id": "python:_config:create_ssl_context",
+    "query": "Construct the certificate verification context for outbound HTTP requests",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "6d1d048ef4b3eb48683aaa167fbbc55296c6259af2e2546a3d572e9b8e26d08e",
+    "top10": [
+      "6d1d048ef4b3eb48683aaa167fbbc55296c6259af2e2546a3d572e9b8e26d08e",
+      "f1aa0690a8cb95e006a09242a9a5ac2f3ee6ac949a24c5ab176d4eeb0eb7c61d",
+      "60f5db09797ae22ce2c509ea354569f2be7320509d69c510c1504f128c140d78",
+      "b9abf90efd6bc2ad2f3ca58133b240912352456e076112816c3680594ba9c88c",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "4113d9ea10a23aed5cbd2948313a49ca033775ebedb11764fa7b9388bad55901",
+      "8e0bd5ce5ed7f34520d9de1da06ff147c2c3fe042192fdf7cf71abc8a8a32ae8",
+      "21a4640a131ed38998f9ff25ae2dbc37c504d6dc8a808c1bdd6411d2c9673254",
+      "5cf14dd73bfea2c8c570eda802030c1dfa9e6fa5647e3af575a953d885ce58e3",
+      "f8ea73e6253f8e4287e83f657a8d7ebc407aa1e300776a0e222cac688598c5bc"
+    ]
+  },
+  {
+    "local_id": "python:_urlparse:normalize_port",
+    "query": "Treat the standard port of a web scheme as omitted from the normalized address",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "d281e1cf0d871586f628a2d05ec7633e14a993e607b19ff2739292e2ae807c47",
+    "top10": [
+      "d281e1cf0d871586f628a2d05ec7633e14a993e607b19ff2739292e2ae807c47",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c",
+      "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+      "c1bf391bc7e422dc585de08814586e668b2ea74c256328f5f1286ea6d7dcb399",
+      "0565b9ed8ca92829a89a11ddf8be81816c368d795e2393d825ca52a25b431c93",
+      "065778a0372e0027ecc3470aaaa59352a612a6c17f4be431e40c4f4049289ba8",
+      "950c692472ba7aecc5ef8b3edb34b745bd7a3da04ed5c37d0f6fbe8e9a2a6346",
+      "6d02d1220ebaacf9fd2a9e04698834c99e7e3980b2e69beed9f0e18d51c398fb",
+      "3e02322981fdf0f05efb936878af09411bcd44cb332c78d4c46672bd3c11b0e9",
+      "ae6b7c3113542910ee4b1165409e4a01cfbe8057fadd30856357c5c042b9af81"
+    ]
+  },
+  {
+    "local_id": "python:_main:format_response_headers",
+    "query": "Format the response headers for display in the HTTPX command-line interface",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "93def1c8b7fdcb7674784191f9001bf94df5f23438710494773283288311d967",
+    "top10": [
+      "93def1c8b7fdcb7674784191f9001bf94df5f23438710494773283288311d967",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "6223189e3182b607dcc9b6d79342022ee242751eb409053aae8bb6926f98aaf3",
+      "a01b8a950ac3d439513e505f2043173c7e818e48b10e2771fdab560b342b4d0e",
+      "5bca17269bc4b2df8eb7b8696ac64b6da2cae01a861c591604ec9aff1b5779d7",
+      "2106b4b71fed00cf814051748767d50bbfb888e270f236fe7743300e5b0ba72d",
+      "3143c5531636290e0ffec20c8cf2cdf1df5b32596a6957a2c85b80929f49a3ea",
+      "be0f0c0b6f3f617f1412fbc7b11671e12c7f86fc745a90a51170aa15a4ed3143",
+      "9847190f663b6e49a312b20078e02a72c37da885d56d18f99124fc2f285bab6d",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c"
+    ]
+  },
+  {
+    "local_id": "python:_exceptions:request_context",
+    "query": "Attach the originating HTTP request to an exception when handling a failed call",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "2dea88975981de728d99c335f23a375be7c6a911aed2746578c1ec9a13e13373",
+    "top10": [
+      "2dea88975981de728d99c335f23a375be7c6a911aed2746578c1ec9a13e13373",
+      "f7e90c4685ac227a878cf4d71a495d3c394024b27e82dce2daf4ac736d479f2d",
+      "b9abf90efd6bc2ad2f3ca58133b240912352456e076112816c3680594ba9c88c",
+      "ab42cc88c2b90e0fd986fe9c5dca55c0c8398437cc3721a825098e6bd94b6b60",
+      "60f5db09797ae22ce2c509ea354569f2be7320509d69c510c1504f128c140d78",
+      "8e0bd5ce5ed7f34520d9de1da06ff147c2c3fe042192fdf7cf71abc8a8a32ae8",
+      "199e956a1e11de00314aa8974d31690996cd5bb8280bb08044a73d20f696bc82",
+      "be0f0c0b6f3f617f1412fbc7b11671e12c7f86fc745a90a51170aa15a4ed3143",
+      "c4a05748fa167596977ad6421fa38203559e237ac21060776b40a50e98710933",
+      "5e2310f687e017342d46e9f10568efcb8607f4ebe8adad85a585ec823a3d9c07"
+    ]
+  },
+  {
+    "local_id": "python:_utils:peek_filelike_length",
+    "query": "Determine how many bytes remain in a file-like body without consuming it",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "5d6b59aec684a719d3e675372565e5b214f5cf31d51eb299b7656372f3436933",
+    "top10": [
+      "5d6b59aec684a719d3e675372565e5b214f5cf31d51eb299b7656372f3436933",
+      "546f8fa399168c0abf0b50973a698d60b998158470813f64c214f4c6f159800c",
+      "d7e9f4ac4f406f39758ad2941b5a7bba3b4d9c3d66eb5b67000ed7ece6d9d603",
+      "e92dfa0fb01b519a1ddbae8d6433d95d32b3969bdb7e677a6d9b35c09c6b7b1a",
+      "17e003b777796a99fb8c520428669fef947d93a4c256b2f655e9d7c876b2bd0d",
+      "7956e23e5c39b8a1cf57f5f98b748d6862ce075695c4fe7b19beb412fba0c51f",
+      "969714cd1f75a5d6159e8c7316a452da0e035e432febd9692fa0390249216047",
+      "b013730726bcbc5451d70682957e9ab0934a53270909d519629953cb384e5f2e",
+      "7c42f42c8699cad698948c2098f998568775b95cbbdacf2c1696ce17d9da2b08",
+      "af72d6ae0612e0fa11fe340c4372928fca3c92a806217d9d8e1fb38955604a0c"
+    ]
+  },
+  {
+    "local_id": "python:_content:encode_json",
+    "query": "Find encode_json for writing a JSON request payload",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "catalog",
+    "target": "703207db3c8189ef5ed3a9217b564c1fcfc4cbe77984b5da0fcb9aa50ced345a",
+    "top10": [
+      "703207db3c8189ef5ed3a9217b564c1fcfc4cbe77984b5da0fcb9aa50ced345a",
+      "17e003b777796a99fb8c520428669fef947d93a4c256b2f655e9d7c876b2bd0d",
+      "a5ab17ff5d0ca0dff525e9812d8385109082b4e73b9525e497cdb9b71aa37e8b",
+      "0f3c3c837ac1f08ca56f9cf6e53dac6f0c936c645f0e46c3bccb0b77190b9dd0",
+      "7c42f42c8699cad698948c2098f998568775b95cbbdacf2c1696ce17d9da2b08",
+      "73b75a39765854f14ae95463213b881af3ea4dd68bcd3d7717719faf05f8a0ef",
+      "178c558d35a0bd72d582238b1a04d93da042bc5754cca4abb8bc30c7e5871556",
+      "d6d66b5511a3920650ed8c7f3794a944b2c6d072b14f0bd1aeb58e9293060659",
+      "3f86fe530ed22abd82f65b812a607b4e24519694079026a9bfcde998395c0a31",
+      "e92dfa0fb01b519a1ddbae8d6433d95d32b3969bdb7e677a6d9b35c09c6b7b1a"
+    ]
+  },
+  {
+    "local_id": "python:shell_completion:split_arg_string",
+    "query": "Recover command arguments from a partially entered shell command with unmatched quotes",
+    "rank": 1,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "982e16f26cf9de9450b12daa00c5488149a7d24922a1c83033185b45de5b3dd8",
+    "top10": [
+      "982e16f26cf9de9450b12daa00c5488149a7d24922a1c83033185b45de5b3dd8",
+      "ec3995ee0953b8c5882930b881277bf9b860bf83f5568a3009947f43cc2c74a7",
+      "2022aa89cdf440d9e3a19643c39556dd821e7e842790c519b99e30eedc841241",
+      "c0d1f612ee334526c4f707093cbf207e8a3432f96aea5ad2b3166bf7a2072995",
+      "eaae0b48284a6ef3c68ed8bf52aaea44ce9d02210813fea902abcbbc0b320a17",
+      "5e5b17e4625faa5644fbd2a35e17fc5df33bf6cecd387b05802e928d93109710",
+      "e8d274a6631fbe9c3b9abc53b6cbf0cbd43441d2ed43493bab1a9c74a552711c",
+      "6d02d1220ebaacf9fd2a9e04698834c99e7e3980b2e69beed9f0e18d51c398fb",
+      "6dfe424b9c9b90cc62546eb7d92b55377aec5680d9d5712a40c3d846cd5cb311",
+      "74fdb82257b17af650f1a5aa4cbd2a9d59cd9072b581e0f098a3387719cca8d3"
+    ]
+  },
+  {
+    "local_id": "python:formatting:measure_table",
+    "query": "Calculate the width required by each column of a help table",
+    "rank": 1,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "370f498a9503cbc35aaf72d9ddfadfff0eec170554d503d857340e1abb4d745c",
+    "top10": [
+      "370f498a9503cbc35aaf72d9ddfadfff0eec170554d503d857340e1abb4d745c",
+      "3009122007b9773545c65e1522e8cf499fa4e13e85a29d3f4206db68056040be",
+      "68ac09d7af25b770b6fdfdb324cf7b48019f8a902bda4cc8be9c749acd8c27c9",
+      "9309fa2cda68c21502aa7ca2d33367c2bdee86ed538da9a2abb4b8e7590f44d5",
+      "e3e68262678a3603997627410d8e6378919ff33573388a4e8e10dadb25b460c8",
+      "27c0b9ba8d6dd9aaece1622e0be618b8f481b0f213a825fb258e4840a3cc302f",
+      "272f1302180c002e790afa3c4b2ff248508049961ecce4d202f5d82015711028",
+      "be47f525177861f9aa52ff8a0a098f1cc0a5ec5c4bba6aac06f07f14ae747574",
+      "e6af0ec96c192cafe262544f79fe9c065352480f0d150ef38f09d4c4b58cd025",
+      "2d6aa33543b17b3e43d71d1c6667670b14768d64fc8181a4d00e0a857e184049"
+    ]
+  },
+  {
+    "local_id": "python:termui:echo_via_pager",
+    "query": "Send large amounts of command output into a terminal pager",
+    "rank": 7,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "40ce941b8e7b9c7fbdebae5da3d81efdc39c2ea7ea207fd586ba4de3669a300d",
+    "top10": [
+      "52b9fbb4dd61a4da687fc90544480033efcef4f07011edade1a3f6445c01f54a",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "b9c079a23a1dadad242ec8be5841e2dcaaebfadd8fd2f3a41fe5457cfc48940c",
+      "d200e95fedb84d4d206802cc14687594e2706d7899a1e6ebd571b503d03d7f47",
+      "9f2f431fd1a3c7420f5d0c9d11fbf2aeb4d9f0472e8a01dc52f44931ad7c836d",
+      "a804c83b4a86eedf7e0719674f142732a04f2da623eaaf6b65985e350d02a9f3",
+      "40ce941b8e7b9c7fbdebae5da3d81efdc39c2ea7ea207fd586ba4de3669a300d",
+      "ab7104626b2cf72c8db4f1728c4c04a1e924f964bf52be4f7275d6cb01df39da",
+      "7aff0e66d68f96ac2cec99705b92700605f18ed5f1b7f13885476e7d30b509d0",
+      "b0332b476c7863a2026ae08ca85a570316947f940cd4d8327f5c33f3f0aa5d45"
+    ]
+  },
+  {
+    "local_id": "python:decorators:pass_context",
+    "query": "Inject the active Click context as the first argument of a command callback",
+    "rank": 1,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "c2449879f8865b339176df1fbe019a27c9f8c102c403318a2948a1587dec909a",
+    "top10": [
+      "c2449879f8865b339176df1fbe019a27c9f8c102c403318a2948a1587dec909a",
+      "f6d543bb475c02a9dd8a8f24255f34db612a3a330cfd099454f9249c5f3c484a",
+      "11b15def3423c93354b1ac9d2aca6d95a0c8fdd128af6803aba0bcd177597570",
+      "2022aa89cdf440d9e3a19643c39556dd821e7e842790c519b99e30eedc841241",
+      "a55c0601a3c12a604b883342c64ab8e3ed9851ec639a22de172887dfc022f3fb",
+      "eb354eb42acf7b4556cd80cd357203053b2536ebec53ad1f48f55316f407d68f",
+      "ab7104626b2cf72c8db4f1728c4c04a1e924f964bf52be4f7275d6cb01df39da",
+      "d08d25c48900ebcfbf47b1ebc77a11ef32048cba1a623d62ffcb21535e575bcd",
+      "299bda5c007c30018b0bd3afc852a8934661663d166e48317611eb501a9ce53a",
+      "2dea88975981de728d99c335f23a375be7c6a911aed2746578c1ec9a13e13373"
+    ]
+  },
+  {
+    "local_id": "python:globals:resolve_color_default",
+    "query": "Choose whether to use color based on the command context and an explicit override",
+    "rank": 2,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "9f52bee1e68c5d930ead0b08ca19a750d13d60b4cfb775f573720fb1e75df3b0",
+    "top10": [
+      "ab7104626b2cf72c8db4f1728c4c04a1e924f964bf52be4f7275d6cb01df39da",
+      "9f52bee1e68c5d930ead0b08ca19a750d13d60b4cfb775f573720fb1e75df3b0",
+      "0b63c7d10bb1ad6b49af112cfec75dab4c3243dba2bdc12095984c83ee499f35",
+      "a804c83b4a86eedf7e0719674f142732a04f2da623eaaf6b65985e350d02a9f3",
+      "1f28f5be7c8e47b7e14971165b301bba4511be88fb7412389d7845208868ca50",
+      "9cb93e49ec74169c626630a2bde56d316d6a00fc74d7725b5d1c8fc3be47da13",
+      "40ce941b8e7b9c7fbdebae5da3d81efdc39c2ea7ea207fd586ba4de3669a300d",
+      "46cecca9823aaed99e152e028d95619deb0ea7f6c98d01286c4c992219901369",
+      "b9c079a23a1dadad242ec8be5841e2dcaaebfadd8fd2f3a41fe5457cfc48940c",
+      "52b9fbb4dd61a4da687fc90544480033efcef4f07011edade1a3f6445c01f54a"
+    ]
+  },
+  {
+    "local_id": "python:testing:make_input_stream",
+    "query": "Create the standard input stream used during a CLI test invocation",
+    "rank": 1,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "5778d947d31499cae0090421afc208b414d66b43d2a15e5baf0de8cbd8487fdb",
+    "top10": [
+      "5778d947d31499cae0090421afc208b414d66b43d2a15e5baf0de8cbd8487fdb",
+      "7b73fb92e7497b1b990b85e72b385bca46cbbd7e0972b6b77e49a7cf0a70fd0f",
+      "5e5b17e4625faa5644fbd2a35e17fc5df33bf6cecd387b05802e928d93109710",
+      "0e5934719a27c70a1f1335a4b29ce8cd0259a1b76e7d4d9cedcd310e7da23d6c",
+      "73b85c549954b5917090236274dd4839f0bfdff1f3957abdd4fa351f25ed49ed",
+      "7940afd6e30a253109acde1a5fcd47bf61cd85b7a1c17253b114fe39f4a886ab",
+      "1bc47e361cb6f2ecb53dc2ea4d27612d7a232063d6e7a0ae6ad1c7ca081ec126",
+      "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+      "ce37b72fe5c1dbc490140be5c7efa603c7f13fd1eadfaf5ce91509d7d251a0f0",
+      "712260842dff00289723177a9b63979640fa273d65ffecfae5070e43a3f2ebe9"
+    ]
+  },
+  {
+    "local_id": "python:termui:unstyle",
+    "query": "Strip ANSI styling escape sequences from terminal text",
+    "rank": 4,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "338ffa4de6486a50564b03f6dcae074b07f6a45a7182fc81bc6dddebe7692961",
+    "top10": [
+      "6d02d1220ebaacf9fd2a9e04698834c99e7e3980b2e69beed9f0e18d51c398fb",
+      "0b63c7d10bb1ad6b49af112cfec75dab4c3243dba2bdc12095984c83ee499f35",
+      "950c692472ba7aecc5ef8b3edb34b745bd7a3da04ed5c37d0f6fbe8e9a2a6346",
+      "338ffa4de6486a50564b03f6dcae074b07f6a45a7182fc81bc6dddebe7692961",
+      "e7ebc11963209a17e0da060d206a2f19eb54d5ee9bf0016e9a7c07469fd71af1",
+      "1f28f5be7c8e47b7e14971165b301bba4511be88fb7412389d7845208868ca50",
+      "e1673fc3a2140dbfa0c7a4ea2e3d1b35584065c4bae6fccab5d806cc445d8ded",
+      "67b638ae7bcf28fb1f1ba3034c4aac1d6b90c8d5d1d58f63949afb7dd58e0d34",
+      "f65e43c66925413fdb79b420fcdcb60e12d249c36630a1b2094430e17f94dcfc",
+      "2ee9c32c0001b54fcc434fcbdfeabdd50fc879fb996472cece3ca3be7733ce3d"
+    ]
+  },
+  {
+    "local_id": "python:utils:get_app_dir",
+    "query": "Find get_app_dir for per-user application data storage",
+    "rank": 1,
+    "repository": "click",
+    "suite": "catalog",
+    "target": "ef471b9d275cea49ba3d58339b4d984a4c3a4eecfd9f34685805a7822764af6e",
+    "top10": [
+      "ef471b9d275cea49ba3d58339b4d984a4c3a4eecfd9f34685805a7822764af6e",
+      "a16cc47c714bcfefc048f5ec265835993b856c582504dd65b7d09a02f2db6c77",
+      "b2e002ba18d5d7d53383746a6ca13cf7fca49211f519109bb4c88c5935603991",
+      "c7704ca2e85e1b5bde55e6d9355bd1ef050a70aa761d35408457b9a0e3d34147",
+      "6e29f8aba0b1d697accb1a0f7a14e00ed4216b82167caa80aedf9b15cfc471a1",
+      "a126277988195eaae5ef651ea2a907514fc27e2e10289a649a225335b850dc0b",
+      "ec7acbb32c3ca6f312d1e58b0fdbf262ee5a8c2d5eee696f683ef8fce6b9e794",
+      "244f97740df22c3f6b90864a4301006e8515280a9a1799f72d98e7c228d1d334",
+      "4f5a991eafe77a58abde83ed804ec508659ec89fa1a8f3a13f11dc53c107a6bc",
+      "d65c740de11274b85c1041004b0a1e6df645538c3000faa5f72d800229ce46ff"
+    ]
+  },
+  {
+    "local_id": "python:cookies:extract_cookies_to_jar",
+    "query": "Transfer received HTTP cookies from a Requests response to the session cookie jar",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "cfec4f3d91e4e84c1ffabe8486d92f11ec33ef7e4cec4f6314c2c529918e98d6",
+    "top10": [
+      "cfec4f3d91e4e84c1ffabe8486d92f11ec33ef7e4cec4f6314c2c529918e98d6",
+      "3d1cb2104fe510124463bd1216c9868c84e5406330d344f1504df3deb26c4eaf",
+      "019d7fd1f17fc4fc9b7550ad864f082b9f31759a68f4407742ff6d30740436e5",
+      "548a789b828bb446d39a3797d5d42f2573cdf482ed907d924b22c215ddb7b166",
+      "bb4ad93b34a58b4836c3e6fdf53140c77b344649f1726ffe536617d2c2d08f18",
+      "9a4d7e26a6be81a86b557c40a969e399cc746ba565fca42b8ebe0e168a241d7c",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "60f5db09797ae22ce2c509ea354569f2be7320509d69c510c1504f128c140d78",
+      "918a0aa5a039e8b8cf37dbf25886c18e0eb13c7ccd96f146c4cc4806c2cf04b2",
+      "4113d9ea10a23aed5cbd2948313a49ca033775ebedb11764fa7b9388bad55901"
+    ]
+  },
+  {
+    "local_id": "python:utils:guess_json_utf",
+    "query": "Guess the Unicode encoding of JSON bytes by looking at a byte order mark or leading zeros",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "3f86fe530ed22abd82f65b812a607b4e24519694079026a9bfcde998395c0a31",
+    "top10": [
+      "3f86fe530ed22abd82f65b812a607b4e24519694079026a9bfcde998395c0a31",
+      "d7e9f4ac4f406f39758ad2941b5a7bba3b4d9c3d66eb5b67000ed7ece6d9d603",
+      "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+      "43c0b2a7768eed582cfd96e0850e75435cfb55c989fcfa8b64258ac2c0e61781",
+      "b013730726bcbc5451d70682957e9ab0934a53270909d519629953cb384e5f2e",
+      "ae52b027e341c5f3f01bac6b8d4ded9b4e305b5ee7e9b8dd3a2e04b89131b43d",
+      "41c2c5da51b576a73d0ad8d021b51be91d3e3fc07f57d759fc326f450cf95905",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c",
+      "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+      "1c86abe990637fb1fe0ada835dabf47a7f164222c6c887c67c05cc0bccfbf4e6"
+    ]
+  },
+  {
+    "local_id": "python:utils:rewind_body",
+    "query": "Reset a seekable outgoing request body to its saved position so it can be resent",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "0101f0a7da45811592473a821c92e86bba5b59ed87f30a66bad381d0ff104313",
+    "top10": [
+      "0101f0a7da45811592473a821c92e86bba5b59ed87f30a66bad381d0ff104313",
+      "0e13bcc021ccb01cb068968909dfec4cb1d8f91cf398def5a9eafc59eb594816",
+      "c3447ef66701fc59a8f53e25faee8cb9e41dc074188a749aedce90cae5a1106a",
+      "a01b8a950ac3d439513e505f2043173c7e818e48b10e2771fdab560b342b4d0e",
+      "8e0bd5ce5ed7f34520d9de1da06ff147c2c3fe042192fdf7cf71abc8a8a32ae8",
+      "be0f0c0b6f3f617f1412fbc7b11671e12c7f86fc745a90a51170aa15a4ed3143",
+      "21a4640a131ed38998f9ff25ae2dbc37c504d6dc8a808c1bdd6411d2c9673254",
+      "b9abf90efd6bc2ad2f3ca58133b240912352456e076112816c3680594ba9c88c",
+      "859a9e104615166fefb4ef2629bd546fafbb7685092a2193d353b37adcc70cd8",
+      "032a58dda805b32873e18f8fbcd21bd013b77503086e8ac5d7b539ca4da9c972"
+    ]
+  },
+  {
+    "local_id": "python:utils:get_environ_proxies",
+    "query": "In Requests, read proxy settings from the environment for a specific URL while respecting no-proxy",
+    "rank": 2,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "6ea550f33cbf2ca2b7c77adfc8ba0496d0196288fe8d409ef19e59eea7a760cf",
+    "top10": [
+      "cbf27d971d35ab0a4c715b39fe44d9661e9f83c4d5d771fb032c6a50e3736e6e",
+      "6ea550f33cbf2ca2b7c77adfc8ba0496d0196288fe8d409ef19e59eea7a760cf",
+      "1c11c09232837bc003b1fc09617be842e0257a88e8f67abe9470c21199640384",
+      "eff7a7fd230dfce7a239aeec4447cfbf3cc25ace4524e5de83fbb237e8c3b28c",
+      "043ddcc7cbb2925a61f63010e7006c1d85fae3158ede268584952f05433c23c2",
+      "27b58cec72b0ea9551db6e1e7b519b07bcb62619d64b397a14fd7722a15bf3f0",
+      "60f5db09797ae22ce2c509ea354569f2be7320509d69c510c1504f128c140d78",
+      "b9abf90efd6bc2ad2f3ca58133b240912352456e076112816c3680594ba9c88c",
+      "21a4640a131ed38998f9ff25ae2dbc37c504d6dc8a808c1bdd6411d2c9673254",
+      "8e0bd5ce5ed7f34520d9de1da06ff147c2c3fe042192fdf7cf71abc8a8a32ae8"
+    ]
+  },
+  {
+    "local_id": "python:utils:parse_header_links",
+    "query": "Read relation targets and attributes from the HTTP Link response header",
+    "rank": 0,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "e3b61bc30a4556d7e45755bde482a24098d28080615afcfe2abdf4fbf18cb4a9",
+    "top10": [
+      "2106b4b71fed00cf814051748767d50bbfb888e270f236fe7743300e5b0ba72d",
+      "b2d62041a8a8e761b6214c8451bd3724892423b983c00c6b60ac8e319490973c",
+      "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+      "82a713ede7217fdfe44b5398e91e7baf915f1e816aac86ce81ec19dd2bb36457",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c",
+      "8966800911a675cb9df2e9c06a4a6dfb55c494c6a03e402078d3c56bfdcd4eca",
+      "93def1c8b7fdcb7674784191f9001bf94df5f23438710494773283288311d967",
+      "be0f0c0b6f3f617f1412fbc7b11671e12c7f86fc745a90a51170aa15a4ed3143",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "130cf8491e4c78bde4c55d65bda6f89add2d5bb9fb2fde4959edd37d240911a6"
+    ]
+  },
+  {
+    "local_id": "python:sessions:merge_hooks",
+    "query": "Combine per-request hooks with session hooks without disabling the defaults accidentally",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "be3b636d371d1a3381e03ff6eea83f823b6b0751975450c99582cc87fcb6798e",
+    "top10": [
+      "be3b636d371d1a3381e03ff6eea83f823b6b0751975450c99582cc87fcb6798e",
+      "d593eba3c96366083faa66e2d353f6b2b71530d9aa6d4709a5b346877fa188da",
+      "4b0ec355389eb4e8bfd8fbae76b13a38df6a3e7ac3c653835d3e770e57383027",
+      "d0a9b801d5fac943a1058bc9ffdd88b3e8045b01f7771395cf8e09bb1dc1d527",
+      "2dea88975981de728d99c335f23a375be7c6a911aed2746578c1ec9a13e13373",
+      "3e02322981fdf0f05efb936878af09411bcd44cb332c78d4c46672bd3c11b0e9",
+      "b9abf90efd6bc2ad2f3ca58133b240912352456e076112816c3680594ba9c88c",
+      "60f5db09797ae22ce2c509ea354569f2be7320509d69c510c1504f128c140d78",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "712260842dff00289723177a9b63979640fa273d65ffecfae5070e43a3f2ebe9"
+    ]
+  },
+  {
+    "local_id": "python:utils:get_netrc_auth",
+    "query": "Look up HTTP login credentials for a host using the local netrc file",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "2bc38235c453157257eb132467332323a330d4f15e028eb6652231fe98921679",
+    "top10": [
+      "2bc38235c453157257eb132467332323a330d4f15e028eb6652231fe98921679",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "c09c3c7e96c8df0f1c3c9f96384c6577b369e9eed38774f846887d0d3951127c",
+      "c1070b407255e1d20242da927c24e2ff8afc7dcb0206b31f23b4d06413ca5c15",
+      "178c558d35a0bd72d582238b1a04d93da042bc5754cca4abb8bc30c7e5871556",
+      "6467f31e2c40e1be98488e50f1a0b4f1cbb0d6a6e202bca47b4de9410f0e1efc",
+      "be0f0c0b6f3f617f1412fbc7b11671e12c7f86fc745a90a51170aa15a4ed3143",
+      "b7f053c9df9ad88d99ba04c68ff7b47c5937dc9a9201b50370be971886e17ef0",
+      "f1aa0690a8cb95e006a09242a9a5ac2f3ee6ac949a24c5ab176d4eeb0eb7c61d",
+      "70726bf7c6749a5c56dfc9cdf300a5507103b674d099669a089fa8740b1f8f06"
+    ]
+  },
+  {
+    "local_id": "python:utils:requote_uri",
+    "query": "Find requote_uri to normalize escaping of an address",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "catalog",
+    "target": "eeffb1b5e7cc207b3c458fe32ed88b3ac620d933a82584550a94c61e8be66408",
+    "top10": [
+      "eeffb1b5e7cc207b3c458fe32ed88b3ac620d933a82584550a94c61e8be66408",
+      "0c281bc32c1c657a168cf1eeffab7730ad66e20668d896a5ae0b0f832191d20c",
+      "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec",
+      "d281e1cf0d871586f628a2d05ec7633e14a993e607b19ff2739292e2ae807c47",
+      "3980e7b17b4fd5ee7b48f22e8f1508a3ba4fac25d2a5cbb7881be8315b40e3f8",
+      "c79a61d3d8793714ce2100f8fe1c2a0435b7105e3ef1ac58df19becb23e974ad",
+      "ec3995ee0953b8c5882930b881277bf9b860bf83f5568a3009947f43cc2c74a7",
+      "5582a058582f49b36d3becc29f4bf07028ae42fe368a40cdf3c3c79a5854b060",
+      "d7b9e4507ec7765045d007a0c7ba8b2e3efe5557a79ee419863f5210305bc934",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c"
+    ]
+  },
+  {
+    "local_id": "python:utils:parse_wheel_filename",
+    "query": "Extract the distribution name, version and supported interpreter tags from a .whl filename",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "e2bab3377ba51a44ae75c74bb141e6fb2d0ca5b86460db0f280f28fcccf85932",
+    "top10": [
+      "e2bab3377ba51a44ae75c74bb141e6fb2d0ca5b86460db0f280f28fcccf85932",
+      "19569140883ccd93d98812667e8dd7f8a02031530fb58be26a7c4a5bc066d065",
+      "04fd84942172187dcc58fb61d55c960965e7365bb1acccef14e8924489ba766f",
+      "52e33744a73f30055b8d127b8756831948921c91c73dc96cd9fbbdaf8b638aa6",
+      "917ec31799e606321a1644ac917981c8afb0681e8aa917e09168f912ec8da1f9",
+      "be6d0d4982b4c16713e5f4f3eb2086371d994a663e5fc2a0c1b5e9deb51abb01",
+      "5788f75f5f6a7dde9749359ce61d50398b698d4b36cb195655713ab49af9101f",
+      "be17df5882b7ff666ffcee4677c91319b30e6fc1186bad4a6c7d2b2bca2137c8",
+      "1a783b130305f8addbfa3c92adee481715ede0125053e9502a7a369b5648297e",
+      "38635dd696a32201470b9de18ee75d804c0cf4da60834f42d3f31bcb0c47b7a0"
+    ]
+  },
+  {
+    "local_id": "python:utils:canonicalize_name",
+    "query": "Normalize a Python distribution name by folding case and repeated punctuation",
+    "rank": 2,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819",
+    "top10": [
+      "12b184dd7560b4ee8fdfe1826ee18322d815d7dc71ab9d7c0d0a5764a9bba791",
+      "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819",
+      "06180f9aa2af78599e4233569696e62a0378bf421ad107ebe520d4502090717c",
+      "9789bc22d0448f0e3ce1f1a93a270049cc7bddc7508ccf8fe89ffbeadf82383d",
+      "d7b9e4507ec7765045d007a0c7ba8b2e3efe5557a79ee419863f5210305bc934",
+      "c79a61d3d8793714ce2100f8fe1c2a0435b7105e3ef1ac58df19becb23e974ad",
+      "62f0c84ac4da8b2b9ad1dc562d5b5bf5bf0d4691eb3c879b3cfd7c4277a65856",
+      "62e439c943a7424be1b5230c96a7e50fd89900af9badaabfdc0f8baccfb2800d",
+      "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec",
+      "5c195b44260e788ca8e62d5ea18b40f9b1bc079ad23a8ac6737f586fd08113a4"
+    ]
+  },
+  {
+    "local_id": "python:markers:default_environment",
+    "query": "Get the current interpreter and operating system attributes used in environment markers",
+    "rank": 2,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "6238e582ef2c426c083246ed3a8f02232f06338167f528b9fc24d58352d220ef",
+    "top10": [
+      "3d7b14d776163813779e594453e459c5d399f33e89ce4e44c1ee68648f6c7769",
+      "6238e582ef2c426c083246ed3a8f02232f06338167f528b9fc24d58352d220ef",
+      "fcf8f85bf3b6f65e1d989f16ea2944ec6b17db76ec2fb1e0f5995e4b849126ff",
+      "803375b354daa4a24512ab9069f1b936265991f6ecd2d53b588fd31a32b47eb0",
+      "954c7b2cba570e83d563098c9c2e0690903f93c4eb1607c0603d7af068bc2b65",
+      "19569140883ccd93d98812667e8dd7f8a02031530fb58be26a7c4a5bc066d065",
+      "244f97740df22c3f6b90864a4301006e8515280a9a1799f72d98e7c228d1d334",
+      "cbf27d971d35ab0a4c715b39fe44d9661e9f83c4d5d771fb032c6a50e3736e6e",
+      "0f3449559de4d02458afbe3844b66158e216586ad75229c0314a49bd23350182",
+      "22ba4990f53f82df9874c74440be3c18c121712addc98ee136de5942e0ce765c"
+    ]
+  },
+  {
+    "local_id": "python:tags:parse_tag",
+    "query": "Expand a compact set of wheel compatibility triples into individual tags",
+    "rank": 9,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "f9c8fac024d23398a3c352e94862596a72d44e172f2309d838b6fb405b309848",
+    "top10": [
+      "be6d0d4982b4c16713e5f4f3eb2086371d994a663e5fc2a0c1b5e9deb51abb01",
+      "04fd84942172187dcc58fb61d55c960965e7365bb1acccef14e8924489ba766f",
+      "b96e34f34f2dda59f64e48e6a9502b5144b889bb8530c4d1c52a0a6fb2c0f1fd",
+      "1a783b130305f8addbfa3c92adee481715ede0125053e9502a7a369b5648297e",
+      "4f5e156f1a3157976e7cb291ccb23abcba3a3cf1314a16def49d385cd4e775c1",
+      "f052e947328204c1f6ffe328f13236254e48af4f3a12fb1440624511e384c0b8",
+      "5e6a0587660f5f7a9365ac40662cbaf296735c7fa7fe19c823c8b7931f1a4d4a",
+      "e2bab3377ba51a44ae75c74bb141e6fb2d0ca5b86460db0f280f28fcccf85932",
+      "f9c8fac024d23398a3c352e94862596a72d44e172f2309d838b6fb405b309848",
+      "4f5a991eafe77a58abde83ed804ec508659ec89fa1a8f3a13f11dc53c107a6bc"
+    ]
+  },
+  {
+    "local_id": "python:licenses:canonicalize_license_expression",
+    "query": "Normalize the case of SPDX identifiers in a license expression and check its syntax",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "428baa327001a9c9a20e50f9ca170d511c9af4d2a7f45b69dc39c0c89dfb2cb5",
+    "top10": [
+      "428baa327001a9c9a20e50f9ca170d511c9af4d2a7f45b69dc39c0c89dfb2cb5",
+      "044952c82e4d5d33758eceb36cf98ac3435210311ab5c3cd3c31cfceb25059d7",
+      "5c195b44260e788ca8e62d5ea18b40f9b1bc079ad23a8ac6737f586fd08113a4",
+      "9789bc22d0448f0e3ce1f1a93a270049cc7bddc7508ccf8fe89ffbeadf82383d",
+      "a44b4b41cde7023507e7c9c37910ef90d865e57a9d62c23b83cb2b34b8ba1ad5",
+      "e2bab3377ba51a44ae75c74bb141e6fb2d0ca5b86460db0f280f28fcccf85932",
+      "c79a61d3d8793714ce2100f8fe1c2a0435b7105e3ef1ac58df19becb23e974ad",
+      "87d58ab44e5d1906b052312355dcbbfed63273ce2df1ccbd3e1c727cef345c4e",
+      "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819",
+      "6d616a82af0280f83395a2ac3ab6bd06b859902d3b5ddcd3b535aa8adec91903"
+    ]
+  },
+  {
+    "local_id": "python:metadata:parse_email",
+    "query": "Parse distribution metadata headers in the RFC822 format and preserve unknown headers",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "8433dc8f23b7a5786147d9e8f5d1ec1e2dc8c4b52781b57d95259ec6fccf277d",
+    "top10": [
+      "8433dc8f23b7a5786147d9e8f5d1ec1e2dc8c4b52781b57d95259ec6fccf277d",
+      "2106b4b71fed00cf814051748767d50bbfb888e270f236fe7743300e5b0ba72d",
+      "b2d62041a8a8e761b6214c8451bd3724892423b983c00c6b60ac8e319490973c",
+      "969714cd1f75a5d6159e8c7316a452da0e035e432febd9692fa0390249216047",
+      "a16cc47c714bcfefc048f5ec265835993b856c582504dd65b7d09a02f2db6c77",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c",
+      "e92dfa0fb01b519a1ddbae8d6433d95d32b3969bdb7e677a6d9b35c09c6b7b1a",
+      "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+      "3e02322981fdf0f05efb936878af09411bcd44cb332c78d4c46672bd3c11b0e9",
+      "dc8b0fb08dbef76b1f58ecfa39b901e51a32e01b24be6a60a7c64fc1e3e30953"
+    ]
+  },
+  {
+    "local_id": "python:tags:sys_tags",
+    "query": "Yield compatible interpreter, ABI and platform tags for the current system",
+    "rank": 7,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "f052e947328204c1f6ffe328f13236254e48af4f3a12fb1440624511e384c0b8",
+    "top10": [
+      "1a783b130305f8addbfa3c92adee481715ede0125053e9502a7a369b5648297e",
+      "917ec31799e606321a1644ac917981c8afb0681e8aa917e09168f912ec8da1f9",
+      "4f5e156f1a3157976e7cb291ccb23abcba3a3cf1314a16def49d385cd4e775c1",
+      "04fd84942172187dcc58fb61d55c960965e7365bb1acccef14e8924489ba766f",
+      "22ba4990f53f82df9874c74440be3c18c121712addc98ee136de5942e0ce765c",
+      "884c0028d26029d0e3101106c38038a36461eb5fa7251d9ffd79fefaff65f99e",
+      "f052e947328204c1f6ffe328f13236254e48af4f3a12fb1440624511e384c0b8",
+      "42819f7b4ff5769b8909d8d4dff306d499820c9baa18a957b6daa39fd84d112e",
+      "69566b515b4f7e7353e5706c21540f3d6b038db7038e12dd60d6674481b130e2",
+      "c89dab27ae1abf92d30a1456f00c6f72e6f376f56c9ce45fac82199482bdea32"
+    ]
+  },
+  {
+    "local_id": "python:pylock:is_valid_pylock_path",
+    "query": "Find is_valid_pylock_path to check whether a name follows the pylock.toml convention",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "catalog",
+    "target": "d534d6de9c96bc111d347404aeb27917c9a6a024f4a23c453a1b41c584f36641",
+    "top10": [
+      "d534d6de9c96bc111d347404aeb27917c9a6a024f4a23c453a1b41c584f36641",
+      "9fc632a1fbb6a30c0b90bf81c21fa328d500de21479239415ea2d37df754a915",
+      "1bb27f8376dc85130b541852fad22c7c7e0fca01173faa59db55eae43f7a0b52",
+      "9789bc22d0448f0e3ce1f1a93a270049cc7bddc7508ccf8fe89ffbeadf82383d",
+      "8cdb6972a7e2894e358d02c7019edf77d0f3e7997de052434e2b916238e2e906",
+      "385a157cf4cf48d4a8b7a6c237630b3ec0d18721841eb333254961ab9ff73174",
+      "855ddccb79dc74cb6cc2c4a6fd66b274cd4d5b9de5657a31c0bb570bcbddc606",
+      "454ef1cc0045be76741c621d2fe032358830d1eb676ddf623634664a007ee80d",
+      "065778a0372e0027ecc3470aaaa59352a612a6c17f4be431e40c4f4049289ba8",
+      "866f6106b2d70062cf3cfe8e337adedbbb76001d20a232af0656e0ea21f76859"
+    ]
+  },
+  {
+    "local_id": "python:_content:encode_response",
+    "query": "Build response headers and a byte stream from text, HTML or a JSON body.",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "academy_final",
+    "target": "0f3c3c837ac1f08ca56f9cf6e53dac6f0c936c645f0e46c3bccb0b77190b9dd0",
+    "top10": [
+      "0f3c3c837ac1f08ca56f9cf6e53dac6f0c936c645f0e46c3bccb0b77190b9dd0",
+      "a01b8a950ac3d439513e505f2043173c7e818e48b10e2771fdab560b342b4d0e",
+      "17e003b777796a99fb8c520428669fef947d93a4c256b2f655e9d7c876b2bd0d",
+      "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4",
+      "62efc05fa4030de55533c7ebe4f321f29ea74e9941795d9ee1d2580390be00ea",
+      "93def1c8b7fdcb7674784191f9001bf94df5f23438710494773283288311d967",
+      "6223189e3182b607dcc9b6d79342022ee242751eb409053aae8bb6926f98aaf3",
+      "dc8b0fb08dbef76b1f58ecfa39b901e51a32e01b24be6a60a7c64fc1e3e30953",
+      "5778d947d31499cae0090421afc208b414d66b43d2a15e5baf0de8cbd8487fdb",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c"
+    ]
+  },
+  {
+    "local_id": "python:_models:_normalize_header_key",
+    "query": "Convert a string header name to bytes while accepting a name already supplied as bytes.",
+    "rank": 3,
+    "repository": "httpx",
+    "suite": "academy_final",
+    "target": "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+    "top10": [
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c",
+      "8fea1648b31cd7a6d0e60844ce50e69816b9f3755275252831b56b862a8066ba",
+      "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+      "b013730726bcbc5451d70682957e9ab0934a53270909d519629953cb384e5f2e",
+      "130cf8491e4c78bde4c55d65bda6f89add2d5bb9fb2fde4959edd37d240911a6",
+      "7940afd6e30a253109acde1a5fcd47bf61cd85b7a1c17253b114fe39f4a886ab",
+      "a5c8bdf5fea3b4386e7699d641d25463eb890ded53c4fd3f9156b8b3af697732",
+      "9fcf012d9b48c6b88ee29f0983317df6d9287ec22c6358d686ffbfa64d590454",
+      "e368dfbb6548d0a6d86854b1b19872b26c5966a240b32b3f5392f91d4eff07d1",
+      "af72d6ae0612e0fa11fe340c4372928fca3c92a806217d9d8e1fb38955604a0c"
+    ]
+  },
+  {
+    "local_id": "python:_urlparse:normalize_path",
+    "query": "Remove current-directory and parent-directory segments from the path component of a URL.",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "academy_final",
+    "target": "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec",
+    "top10": [
+      "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec",
+      "859a9e104615166fefb4ef2629bd546fafbb7685092a2193d353b37adcc70cd8",
+      "d72603aaa5d0860051c85c4f652da48d6a5271a24f9cd86b1188e4271bf93d8c",
+      "22de178c213974aa953e8f5cdf3809ecae6593ae89967f0fa632c0523886da04",
+      "578e15923748c87b70b8d1790d0e69c640265645e6ee4b4f315895ace2561b3c",
+      "72b1d070cafa055d43b6d6c395fc576c137436ebf87736e01f49e3ddf6905228",
+      "5b27ee58b3a6ef66860621c7f709fe6d72c52443f02f7a5b13155e425be6919c",
+      "065778a0372e0027ecc3470aaaa59352a612a6c17f4be431e40c4f4049289ba8",
+      "4f5a991eafe77a58abde83ed804ec508659ec89fa1a8f3a13f11dc53c107a6bc",
+      "d0ac5d5dce87221bc8c227b9f889ef9a0c2960ef438d911c2713b6a19df6fa6e"
+    ]
+  },
+  {
+    "local_id": "python:_urlparse:quote",
+    "query": "Percent-encode a URL string while preserving escapes that are already present.",
+    "rank": 1,
+    "repository": "httpx",
+    "suite": "academy_final",
+    "target": "3980e7b17b4fd5ee7b48f22e8f1508a3ba4fac25d2a5cbb7881be8315b40e3f8",
+    "top10": [
+      "3980e7b17b4fd5ee7b48f22e8f1508a3ba4fac25d2a5cbb7881be8315b40e3f8",
+      "5582a058582f49b36d3becc29f4bf07028ae42fe368a40cdf3c3c79a5854b060",
+      "814421a0c9f234a7bf256b1a568cafdad8875f091f2ff2d1abd1edd24b4c9645",
+      "0c281bc32c1c657a168cf1eeffab7730ad66e20668d896a5ae0b0f832191d20c",
+      "178c558d35a0bd72d582238b1a04d93da042bc5754cca4abb8bc30c7e5871556",
+      "b5babde99fe68f34b124da410d5d301fa5be65eeeff4a7fe55a5e95cb14ebbd5",
+      "88bb860e7156663d1e72e8a442a623894d2b3c55c078a9089469588c9883f0cb",
+      "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+      "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec",
+      "ddbb4e25ad245ecb6c87406c7e085b1013902ace7dec1636c118781aa29042b7"
+    ]
+  },
+  {
+    "local_id": "python:_compat:get_best_encoding",
+    "query": "Choose a text encoding for an output stream with an unsuitable or missing encoding.",
+    "rank": 1,
+    "repository": "click",
+    "suite": "academy_final",
+    "target": "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+    "top10": [
+      "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+      "7940afd6e30a253109acde1a5fcd47bf61cd85b7a1c17253b114fe39f4a886ab",
+      "6aefa21723f7420686643d16566da1df981d68707af5820d0b86a273fc1e9ece",
+      "9bf642f4a8bbd62d8708d833f306523a908c3fc0ae616e145344625a0afac3e6",
+      "7b73fb92e7497b1b990b85e72b385bca46cbbd7e0972b6b77e49a7cf0a70fd0f",
+      "67b638ae7bcf28fb1f1ba3034c4aac1d6b90c8d5d1d58f63949afb7dd58e0d34",
+      "4733f5ffc66f2206d91abf98e80fb16240d415f5b94055732958edf01b8c0544",
+      "30910345ba3dd6d2f9cc5e1f07e4d0e24f0dc3bcd142fcc71d0d5312382fe996",
+      "43c0b2a7768eed582cfd96e0850e75435cfb55c989fcfa8b64258ac2c0e61781",
+      "b0332b476c7863a2026ae08ca85a570316947f940cd4d8327f5c33f3f0aa5d45"
+    ]
+  },
+  {
+    "local_id": "python:parser:_unpack_args",
+    "query": "Allocate command line tokens according to positional argument arities and return unused tokens.",
+    "rank": 3,
+    "repository": "click",
+    "suite": "academy_final",
+    "target": "c0d1f612ee334526c4f707093cbf207e8a3432f96aea5ad2b3166bf7a2072995",
+    "top10": [
+      "044952c82e4d5d33758eceb36cf98ac3435210311ab5c3cd3c31cfceb25059d7",
+      "87d58ab44e5d1906b052312355dcbbfed63273ce2df1ccbd3e1c727cef345c4e",
+      "c0d1f612ee334526c4f707093cbf207e8a3432f96aea5ad2b3166bf7a2072995",
+      "272f1302180c002e790afa3c4b2ff248508049961ecce4d202f5d82015711028",
+      "b4bc602f1162eb0586ea44c8f10e5397a2b4bc6aa4aa3b3370a9bda10a48f55f",
+      "10e60b537f2c857436d169b7df0d0af28cfe6082ec9164e8448e989be1562b53",
+      "74fdb82257b17af650f1a5aa4cbd2a9d59cd9072b581e0f098a3387719cca8d3",
+      "467d6f1fcf0ee62e99c28ff0abc04507d684c2f824de9bca2b9ffff0c3df33e2",
+      "8787a24d7a928a72b402c6eae181e761452c64ad9e2d894e33f7d70f6718b8f9",
+      "4103e891eab925720f8129e56b127d0e8588eec5f60a67aefd7439e6f2f19ef1"
+    ]
+  },
+  {
+    "local_id": "python:termui:progressbar",
+    "query": "Wrap iteration in a context that displays elapsed progress and an estimated time remaining.",
+    "rank": 1,
+    "repository": "click",
+    "suite": "academy_final",
+    "target": "27c0b9ba8d6dd9aaece1622e0be618b8f481b0f213a825fb258e4840a3cc302f",
+    "top10": [
+      "27c0b9ba8d6dd9aaece1622e0be618b8f481b0f213a825fb258e4840a3cc302f",
+      "e3e68262678a3603997627410d8e6378919ff33573388a4e8e10dadb25b460c8",
+      "c2449879f8865b339176df1fbe019a27c9f8c102c403318a2948a1587dec909a",
+      "79605aaa4006de957d790d0e98d3921265aba73c5f006a81eee6c8aaf2a20b7a",
+      "6b29ed4567ab3ec753c4efa4f3acc5b145329502f415dce634319f0b1e3f22a8",
+      "04d4d17cbed20441e54b50daf212ba19c1e1eb37b8bb7aeaf715e7eb729d676b",
+      "044474755b38aa7127bdc4590a56bce47910e5b191f11114d7094e61b00a77f3",
+      "1cc6b4eacaf29b0cc1cfc1491f806dfd226f44a65a33a853f6061f5361359acd",
+      "2dea88975981de728d99c335f23a375be7c6a911aed2746578c1ec9a13e13373",
+      "4f5e156f1a3157976e7cb291ccb23abcba3a3cf1314a16def49d385cd4e775c1"
+    ]
+  },
+  {
+    "local_id": "python:termui:style",
+    "query": "Return the input text wrapped in terminal escape codes for the chosen color and formatting.",
+    "rank": 1,
+    "repository": "click",
+    "suite": "academy_final",
+    "target": "1f28f5be7c8e47b7e14971165b301bba4511be88fb7412389d7845208868ca50",
+    "top10": [
+      "1f28f5be7c8e47b7e14971165b301bba4511be88fb7412389d7845208868ca50",
+      "0b63c7d10bb1ad6b49af112cfec75dab4c3243dba2bdc12095984c83ee499f35",
+      "e3e68262678a3603997627410d8e6378919ff33573388a4e8e10dadb25b460c8",
+      "9cb93e49ec74169c626630a2bde56d316d6a00fc74d7725b5d1c8fc3be47da13",
+      "b0332b476c7863a2026ae08ca85a570316947f940cd4d8327f5c33f3f0aa5d45",
+      "40ce941b8e7b9c7fbdebae5da3d81efdc39c2ea7ea207fd586ba4de3669a300d",
+      "a804c83b4a86eedf7e0719674f142732a04f2da623eaaf6b65985e350d02a9f3",
+      "9f52bee1e68c5d930ead0b08ca19a750d13d60b4cfb775f573720fb1e75df3b0",
+      "e7ebc11963209a17e0da060d206a2f19eb54d5ee9bf0016e9a7c07469fd71af1",
+      "b9c079a23a1dadad242ec8be5841e2dcaaebfadd8fd2f3a41fe5457cfc48940c"
+    ]
+  },
+  {
+    "local_id": "python:cookies:remove_cookie_by_name",
+    "query": "Delete cookies by name with optional domain and path restrictions.",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "academy_final",
+    "target": "ff18fd927cc219b6020f53be272baf18c79dc34cceff19f8d780e7caf674e37b",
+    "top10": [
+      "ff18fd927cc219b6020f53be272baf18c79dc34cceff19f8d780e7caf674e37b",
+      "0e13bcc021ccb01cb068968909dfec4cb1d8f91cf398def5a9eafc59eb594816",
+      "065778a0372e0027ecc3470aaaa59352a612a6c17f4be431e40c4f4049289ba8",
+      "8d9d1101883f0ed3ec53f93bedcdbb7afbcfb3c5949b3e3d1e6e85b1024da997",
+      "d72603aaa5d0860051c85c4f652da48d6a5271a24f9cd86b1188e4271bf93d8c",
+      "019d7fd1f17fc4fc9b7550ad864f082b9f31759a68f4407742ff6d30740436e5",
+      "859a9e104615166fefb4ef2629bd546fafbb7685092a2193d353b37adcc70cd8",
+      "548a789b828bb446d39a3797d5d42f2573cdf482ed907d924b22c215ddb7b166",
+      "bc4fb49362873596c3382ba9026e17b81de24b98801910dce482efb9f82f4391",
+      "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec"
+    ]
+  },
+  {
+    "local_id": "python:utils:extract_zipped_paths",
+    "query": "Resolve an archive member masquerading as a file path by extracting it to a real file.",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "academy_final",
+    "target": "578e15923748c87b70b8d1790d0e69c640265645e6ee4b4f315895ace2561b3c",
+    "top10": [
+      "578e15923748c87b70b8d1790d0e69c640265645e6ee4b4f315895ace2561b3c",
+      "72b1d070cafa055d43b6d6c395fc576c137436ebf87736e01f49e3ddf6905228",
+      "e8d274a6631fbe9c3b9abc53b6cbf0cbd43441d2ed43493bab1a9c74a552711c",
+      "c89dab27ae1abf92d30a1456f00c6f72e6f376f56c9ce45fac82199482bdea32",
+      "b2e002ba18d5d7d53383746a6ca13cf7fca49211f519109bb4c88c5935603991",
+      "caafbd1c9061d13194999ce5df3f3276b3a0958527fbccf35ddf070656c39aec",
+      "5788f75f5f6a7dde9749359ce61d50398b698d4b36cb195655713ab49af9101f",
+      "a16cc47c714bcfefc048f5ec265835993b856c582504dd65b7d09a02f2db6c77",
+      "065778a0372e0027ecc3470aaaa59352a612a6c17f4be431e40c4f4049289ba8",
+      "0df7ecb0ffb8f45cfd7e8e3f47845ab19eabffd511e51961aa03148ffecdc6c8"
+    ]
+  },
+  {
+    "local_id": "python:utils:get_encodings_from_content",
+    "query": "Find candidate character encodings declared inside a response body.",
+    "rank": 0,
+    "repository": "requests",
+    "suite": "academy_final",
+    "target": "a46cc4f4468995ef567f8664c9c0182127154032df7b54f74518d5d20fcec6f2",
+    "top10": [
+      "0f3c3c837ac1f08ca56f9cf6e53dac6f0c936c645f0e46c3bccb0b77190b9dd0",
+      "5ea051bb44006403eab0ff1cee9ac878bd15550b2d9817a4c511dea4a75a8876",
+      "b013730726bcbc5451d70682957e9ab0934a53270909d519629953cb384e5f2e",
+      "1c86abe990637fb1fe0ada835dabf47a7f164222c6c887c67c05cc0bccfbf4e6",
+      "3143c5531636290e0ffec20c8cf2cdf1df5b32596a6957a2c85b80929f49a3ea",
+      "43c0b2a7768eed582cfd96e0850e75435cfb55c989fcfa8b64258ac2c0e61781",
+      "62efc05fa4030de55533c7ebe4f321f29ea74e9941795d9ee1d2580390be00ea",
+      "ca119ce3ccc68b8d04ac631e616ae13d4d02f9243af9b48128862e7b604eb179",
+      "b1520f962129f09305a63f1c027f2c68681485087ffe45fb1065a1ca269dab5c",
+      "8966800911a675cb9df2e9c06a4a6dfb55c494c6a03e402078d3c56bfdcd4eca"
+    ]
+  },
+  {
+    "local_id": "python:utils:parse_list_header",
+    "query": "Split a comma-delimited HTTP header into entries while preserving commas inside quoted entries.",
+    "rank": 1,
+    "repository": "requests",
+    "suite": "academy_final",
+    "target": "09e427344cfb83b41bb16b96ba9ef3e31fb14d68cb4350f2024c48530a62bc2d",
+    "top10": [
+      "09e427344cfb83b41bb16b96ba9ef3e31fb14d68cb4350f2024c48530a62bc2d",
+      "9263f81135e392820b1b2276f102f6ee3559beb6fd84570d5a6e363051e38f2a",
+      "2106b4b71fed00cf814051748767d50bbfb888e270f236fe7743300e5b0ba72d",
+      "9fcf012d9b48c6b88ee29f0983317df6d9287ec22c6358d686ffbfa64d590454",
+      "3980e7b17b4fd5ee7b48f22e8f1508a3ba4fac25d2a5cbb7881be8315b40e3f8",
+      "114b58e19097509eae58aa54357f503511b4ddc1a948982e62b1d4335629646c",
+      "b2d62041a8a8e761b6214c8451bd3724892423b983c00c6b60ac8e319490973c",
+      "8966800911a675cb9df2e9c06a4a6dfb55c494c6a03e402078d3c56bfdcd4eca",
+      "2e876d08ab68ea872528eea568bc044ee87a2f897188d9fbb1df9e708da4671c",
+      "dc8b0fb08dbef76b1f58ecfa39b901e51a32e01b24be6a60a7c64fc1e3e30953"
+    ]
+  },
+  {
+    "local_id": "python:tags:compatible_tags",
+    "query": "Generate Python compatibility tags that pair a generic ABI with supported platforms.",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "academy_final",
+    "target": "04fd84942172187dcc58fb61d55c960965e7365bb1acccef14e8924489ba766f",
+    "top10": [
+      "04fd84942172187dcc58fb61d55c960965e7365bb1acccef14e8924489ba766f",
+      "4f5e156f1a3157976e7cb291ccb23abcba3a3cf1314a16def49d385cd4e775c1",
+      "917ec31799e606321a1644ac917981c8afb0681e8aa917e09168f912ec8da1f9",
+      "1a783b130305f8addbfa3c92adee481715ede0125053e9502a7a369b5648297e",
+      "ca188f0f24dd1fe77da8a9201a6f43d55b8ac80fd945328f121e3d1a55b30f08",
+      "06f578d5e69d553517a74ff0084d2fbc393bc0f2310d1708cef053426d0cc48e",
+      "823df6a4a0cb917ab406478152715df33e66b7a4be255abf5bfab9f332d69cd0",
+      "22ba4990f53f82df9874c74440be3c18c121712addc98ee136de5942e0ce765c",
+      "be6d0d4982b4c16713e5f4f3eb2086371d994a663e5fc2a0c1b5e9deb51abb01",
+      "884c0028d26029d0e3101106c38038a36461eb5fa7251d9ffd79fefaff65f99e"
+    ]
+  },
+  {
+    "local_id": "python:tags:interpreter_version",
+    "query": "Determine the running interpreter's version suffix for compatibility tags.",
+    "rank": 2,
+    "repository": "packaging",
+    "suite": "academy_final",
+    "target": "31261de2fe3c801ee33aed36d06d68802c74de7f5eca8e0d2049f45570743196",
+    "top10": [
+      "19569140883ccd93d98812667e8dd7f8a02031530fb58be26a7c4a5bc066d065",
+      "31261de2fe3c801ee33aed36d06d68802c74de7f5eca8e0d2049f45570743196",
+      "04fd84942172187dcc58fb61d55c960965e7365bb1acccef14e8924489ba766f",
+      "22ba4990f53f82df9874c74440be3c18c121712addc98ee136de5942e0ce765c",
+      "823df6a4a0cb917ab406478152715df33e66b7a4be255abf5bfab9f332d69cd0",
+      "06f578d5e69d553517a74ff0084d2fbc393bc0f2310d1708cef053426d0cc48e",
+      "52e33744a73f30055b8d127b8756831948921c91c73dc96cd9fbbdaf8b638aa6",
+      "917ec31799e606321a1644ac917981c8afb0681e8aa917e09168f912ec8da1f9",
+      "d1bff8c086c6316b895c5cf159a5928ca6066093080e48455cd0c410e024432d",
+      "1a783b130305f8addbfa3c92adee481715ede0125053e9502a7a369b5648297e"
+    ]
+  },
+  {
+    "local_id": "python:utils:canonicalize_version",
+    "query": "Canonicalize a package version and optionally keep trailing zero components in the release.",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "academy_final",
+    "target": "4c76be6fda189bf262b437bf4a47b935f2549c42a8de5d27ed744d187fbed684",
+    "top10": [
+      "4c76be6fda189bf262b437bf4a47b935f2549c42a8de5d27ed744d187fbed684",
+      "68f6910ec9409b67c6d049d0d47f8f786bac516cfc7bcba2c5c2eb337130f524",
+      "272f1302180c002e790afa3c4b2ff248508049961ecce4d202f5d82015711028",
+      "ec8b159186ae277c1e981b9aa18fddc5653b62a6b44529c6fe0a4aa4f9b43a65",
+      "5e4e4ae1743272db5719d9af14967da8acc9443bd3fb3d16a00f57bf1c80f82c",
+      "e157fe8daa5b2dcc3e22b2e4e2190cdc5cedfc654ee6fbb35b280898d0611d32",
+      "359fb845fcaa2605f0cfd71488e930688c6f5d8d93045bb1a43ae1b35cdd66c2",
+      "1c513ceb1a9df8f2283a3f8abb08d96e0d29a1ccfa393caf3a01e38f3ef9965f",
+      "b77b5ced1d1a62a62366beb30a25bf24b3435e62d014e6fc566a480f17899304",
+      "4a89110678b1c09abac6d09ecd05b29869f50077f48c3bd230ebe85a17bd9951"
+    ]
+  },
+  {
+    "local_id": "python:utils:parse_sdist_filename",
+    "query": "Extract normalized package name and version from a source distribution archive filename.",
+    "rank": 1,
+    "repository": "packaging",
+    "suite": "academy_final",
+    "target": "5788f75f5f6a7dde9749359ce61d50398b698d4b36cb195655713ab49af9101f",
+    "top10": [
+      "5788f75f5f6a7dde9749359ce61d50398b698d4b36cb195655713ab49af9101f",
+      "e2bab3377ba51a44ae75c74bb141e6fb2d0ca5b86460db0f280f28fcccf85932",
+      "4c76be6fda189bf262b437bf4a47b935f2549c42a8de5d27ed744d187fbed684",
+      "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819",
+      "12b184dd7560b4ee8fdfe1826ee18322d815d7dc71ab9d7c0d0a5764a9bba791",
+      "52e33744a73f30055b8d127b8756831948921c91c73dc96cd9fbbdaf8b638aa6",
+      "62e439c943a7424be1b5230c96a7e50fd89900af9badaabfdc0f8baccfb2800d",
+      "b2e002ba18d5d7d53383746a6ca13cf7fca49211f519109bb4c88c5935603991",
+      "578e15923748c87b70b8d1790d0e69c640265645e6ee4b4f315895ace2561b3c",
+      "5cf258109b56d9313c62123d5160e79aaa093df4b7f8b03db09da02073f7dcc4"
+    ]
+  }
+]
