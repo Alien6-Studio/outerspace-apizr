@@ -55,6 +55,7 @@ class JobReceipt(ExperimentValue):
     worker_timeout_ms: int | None
     cancellation_requested: bool
     run_digest: Digest | None
+    run_diagnostics: tuple[str, ...] = ()
     diagnostic: Literal["worker_outcome_unknown"] | None
     usage: JobUsage
 
@@ -195,6 +196,11 @@ def call_experiment(
             worker_timeout_ms=job.progress.timeout_ms,
             cancellation_requested=job.progress.cancellation_requested,
             run_digest=job.progress.run_digest if job.run is not None else None,
+            run_diagnostics=(
+                tuple(item.code for item in job.run.diagnostics)
+                if job.run is not None
+                else ()
+            ),
             diagnostic=job.progress.diagnostic,
             usage=job.usage,
         )

@@ -1134,6 +1134,20 @@ MUTATIONS = (
         "tests/execution/test_policy.py::test_backend_capability_availability_and_required_support",
     ),
     Mutation(
+        "job-wall-budget-boundary",
+        "src/apizr/experiment_jobs/backend.py",
+        "        if options.timeout_ms > 1000 * limits.timeout_seconds:",
+        "        if options.timeout_ms > 1000 * limits.timeout_seconds + 1:",
+        "tests/experiment_jobs/test_lifecycle.py::test_qualification_refuses_unenforced_limits[wall-budget]",
+    ),
+    Mutation(
+        "mcp-job-terminal-diagnostic",
+        "plugins/mcp/src/apizr_mcp/experiments.py",
+        "                tuple(item.code for item in job.run.diagnostics)",
+        "                ()",
+        "tests/mcp_plugin/test_mcp_experiment_jobs.py::test_wall_budget_stops_one_host_attempt_and_retains_a_redacted_timeout",
+    ),
+    Mutation(
         "output-follows-symlink",
         "src/apizr/interfaces/output.py",
         "os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW",

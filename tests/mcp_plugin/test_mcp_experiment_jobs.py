@@ -1,6 +1,7 @@
 """Use the MCP SDK to qualify supervised operations and explicit authority."""
 
 import json
+import os
 from hashlib import sha256
 
 import anyio
@@ -14,9 +15,11 @@ from mcp import Client
 
 from apizr.evaluation import EvaluationSpec
 from apizr.evaluation.model import DatasetSplit, RankingMetric
-from apizr.experiment_jobs import admit_job
+from apizr.experiment_jobs import RUN_HISTORY, admit_job
+from apizr.experiment_requests import Limits
 from apizr.experiments.outputs import OutputDeclaration
 from apizr.experiments.planning import RunOptions
+from apizr.experiments.store import records
 from apizr.workspace.analysis_session import load_scope
 from apizr.workspace.mcp_experiments import (
     ExperimentSelection,
@@ -36,7 +39,14 @@ def workspace(tmp_path):
 
 
 def start(
-    workspace, job, *, execute=False, cancel=False, evaluation=None, history=False
+    workspace,
+    job,
+    *,
+    execute=False,
+    cancel=False,
+    evaluation=None,
+    history=False,
+    limits=None,
 ):
     project, store, config = workspace
     root = project.parent
@@ -61,7 +71,7 @@ def start(
     config.write_text("changed after capture")
     return server.create_server(
         server.Calculations(
-            McpSession(analysis=scope, experiments=captured), ServerLimits()
+            McpSession(analysis=scope, experiments=captured), limits or ServerLimits()
         )
     )
 
@@ -172,6 +182,77 @@ def test_job_store_replacement_is_refused(workspace):
             await call(client, "status", error="job_store_changed")
 
     anyio.run(exercise)
+
+
+def test_job_status_timeout_is_structured_and_releases_the_observer_slot(
+    workspace, monkeypatch
+):
+    project, store, _ = workspace
+    job, _ = plan_workload((project.parent, store), "pass")
+    app = start(workspace, job, limits=ServerLimits(timeout_ms=150))
+    operation = server.call_experiment
+    delays = [True]
+
+    def wait_once(session, scope, verb, arguments, cancel):
+        if delays:
+            delays.pop()
+            assert cancel.wait(10)
+        return operation(session, scope, verb, arguments, cancel)
+
+    monkeypatch.setattr(server, "call_experiment", wait_once)
+
+    async def exercise():
+        async with Client(app) as client:
+            await call(client, "status", error="operation_timeout")
+            assert (await call(client, "status"))["state"] == "planned"
+
+    anyio.run(exercise)
+
+
+def test_wall_budget_stops_one_host_attempt_and_retains_a_redacted_timeout(
+    workspace,
+):
+    project, store, _ = workspace
+    root = project.parent
+    job, operator = plan_workload(
+        (root, store),
+        r"""
+        import os
+        import time
+        from pathlib import Path
+
+        with Path("worker-uid").open("a") as identity:
+            identity.write(f"{os.geteuid()}\n")
+        print("PRIVATE_TEST_OUTPUT", flush=True)
+        time.sleep(30)
+        Path("finished").touch()
+        """,
+        options=RunOptions(timeout_ms=2000),
+        limits=Limits(timeout_seconds=2, network="egress"),
+    )
+    admit_job(store, job.job_id, **operator)
+    app = start(workspace, job, execute=True)
+
+    async def exercise():
+        async with Client(app) as client:
+            arguments = {"expected_job_id": job.job_id}
+            receipt = await call(client, "execute", arguments)
+            assert receipt["state"] == "failed"
+            assert receipt["approved_timeout_ms"] == 2000
+            assert receipt["worker_timeout_ms"] == 2000
+            assert receipt["usage"]["wall_time_state"] == "measured"
+            assert 1.9 <= receipt["usage"]["wall_time_seconds"] < 10
+            assert "PRIVATE_TEST_OUTPUT" not in json.dumps(receipt)
+            assert await call(client, "status") == receipt
+            assert await call(client, "execute", arguments) == receipt
+            assert [record.run_digest for record in records(store / RUN_HISTORY)] == [
+                receipt["run_digest"]
+            ]
+            return receipt
+
+    assert anyio.run(exercise)["run_diagnostics"] == ["execution_timeout"]
+    assert (root / "worker-uid").read_text().splitlines() == [str(os.geteuid())]
+    assert not (root / "finished").exists()
 
 
 def test_cancel_is_delivered_while_the_approved_worker_is_running(workspace):

@@ -78,8 +78,9 @@ def plan_workload(
         code=(code,),
         data=artifacts,
         allow_network=True,
-        enforceable=("timeout", "memory"),
+        enforceable=("timeout", "memory", "gpu"),
         max_memory_bytes=2**20,
+        max_gpu_count=1,
         max_timeout_seconds=60,
     )
     request = ExperimentRequestV1(
@@ -397,6 +398,11 @@ def test_admission_is_bound_to_current_authority_and_exact_workspace(paths):
             "job_worker_resource_unsupported",
         ),
         (
+            RunOptions(),
+            Limits(timeout_seconds=60, network="egress", gpu_count=1),
+            "job_worker_resource_unsupported",
+        ),
+        (
             RunOptions(inherit_environment=True),
             Limits(timeout_seconds=60, network="egress"),
             "job_worker_environment_unsupported",
@@ -407,10 +413,13 @@ def test_admission_is_bound_to_current_authority_and_exact_workspace(paths):
             "job_worker_timeout_exceeds_request",
         ),
     ],
+    ids=["offline-policy", "memory-quota", "gpu-quota", "environment", "wall-budget"],
 )
 def test_qualification_refuses_unenforced_limits(paths, options, limits, diagnostic):
     _, store = paths
     job, operator = plan_workload(paths, "pass", options=options, limits=limits)
+    with pytest.raises(JobError, match=diagnostic):
+        operator["worker"].prepare(job)
     with pytest.raises(JobError, match=diagnostic):
         admit_job(store, job.job_id, **operator)
     assert get_job(store, job.job_id).state == "planned"
