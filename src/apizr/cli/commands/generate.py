@@ -38,7 +38,11 @@ def main(argv: Sequence[str]) -> int:
         target.add_argument(
             "--decisions", type=Path, help="Private promotion decisions directory"
         )
-        target.add_argument("--weights", type=Path, help="Exact local model file")
+        target.add_argument(
+            "--weights",
+            type=Path,
+            help="Exact local model file or staged serving snapshot",
+        )
     args = parser.parse_args(argv)
     from apizr.capabilities import document_digest
     from apizr.capabilities.source import read_source
@@ -80,12 +84,15 @@ def main(argv: Sequence[str]) -> int:
                 weights=args.weights,
                 module_name=module_name,
             )
+            serving = json.loads((args.output_dir / "apizr-serving.json").read_bytes())[
+                "schema_version"
+            ]
             print(
                 json.dumps(
                     {
                         "schema_version": f"apizr.{args.target}/v1",
                         "files": names,
-                        "execution": {"mode": "direct", "serving": "apizr.serving/v1"},
+                        "execution": {"mode": "direct", "serving": serving},
                     },
                     sort_keys=True,
                 )

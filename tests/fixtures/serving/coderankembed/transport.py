@@ -24,11 +24,15 @@ from apizr.execution.policy import Environment, ExecutionPolicy, Limits
 from apizr.execution.supervisor import execute
 from apizr.generators.mcp import generate as generate_mcp
 from apizr.generators.rest import generate as generate_rest
+from apizr.oci.model import ExecutionPolicyV2, Resources, RuntimeImage
+from apizr.oci.planner import plan as oci_plan
+from apizr.oci.supervisor import execute as execute_oci
 
 
 def _environment(workspace):
     return {
         "APIZR_CODERANK_WORKSPACE": str(workspace),
+        "APIZR_SERVING_MODEL_DIR": str(workspace),
         "HF_HOME": str(workspace.parent / "hf-cache"),
         "HF_HUB_OFFLINE": "1",
         "TRANSFORMERS_OFFLINE": "1",
@@ -36,7 +40,7 @@ def _environment(workspace):
 
 
 @contextmanager
-def _rest(root, workspace, log_path):
+def _rest(root, workspace, log_path, *, startup_timeout=15):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -65,7 +69,7 @@ def _rest(root, workspace, log_path):
         origin = f"http://127.0.0.1:{port}"
         try:
             with httpx.Client(timeout=120, trust_env=False) as client:
-                deadline = time.monotonic() + 15
+                deadline = time.monotonic() + startup_timeout
                 while True:
                     try:
                         if (
@@ -90,7 +94,7 @@ def _rest(root, workspace, log_path):
                     process.wait(timeout=5)
 
 
-def _inputs(work):
+def _inputs(work, *, limit=8):
     queries = json.loads((work / "coderankembed/queries.json").read_bytes())[
         "final_test"
     ]["queries"]
@@ -98,8 +102,10 @@ def _inputs(work):
         "final_test"
     ]["rankings"]
     by_query = {row["query_id"]: row["documents"] for row in predictions}
-    rankings = [by_query[sha256(query.encode()).hexdigest()] for query in queries[:8]]
-    return queries[:8], rankings
+    rankings = [
+        by_query[sha256(query.encode()).hexdigest()] for query in queries[:limit]
+    ]
+    return queries[:limit], rankings
 
 
 def _evaluated_model(work):
@@ -148,7 +154,7 @@ async def _mcp_run(root, workspace, queries, rankings):
         }
         for inputs, expected, samples, count in (
             (queries[:1], rankings[:1], warm, 12),
-            (queries, rankings, batched, 6),
+            (queries[:8], rankings[:8], batched, 6),
         ):
             for _ in range(count):
                 mark = time.perf_counter_ns()
@@ -162,6 +168,13 @@ async def _mcp_run(root, workspace, queries, rankings):
                 assert (
                     json.loads(response.content[0].text) == response.structured_content
                 )
+        if queries[8:]:
+            response = await client.call_tool(
+                "retrieve", {"queries": queries[8:], "limit": 10}
+            )
+            assert not response.is_error and response.structured_content == {
+                "result": rankings[8:]
+            }
         malformed = await client.call_tool("retrieve", {"queries": [1], "limit": 10})
         assert malformed.is_error
     return cold, warm, batched
@@ -296,11 +309,62 @@ def measure_fresh_local(work, output):
     print(f"Retained fresh-worker timings in {output / 'fresh-local.json'}", flush=True)
 
 
+def measure_fresh_oci(work, output, image):
+    _, source, evidence = _evaluated_model(work)
+    queries, rankings = _inputs(work)
+    os.environ["APIZR_CODERANK_WORKSPACE"] = "/model-evidence"
+    os.environ["HF_HOME"] = "/tmp/model-cache"
+    resources = Resources(memory_bytes=3 * 1024**3, cpu_millis=4000, pids=128)
+    policy = ExecutionPolicyV2(
+        limits=Limits(wall_time_ms=120000),
+        resources=resources,
+        environment=Environment(allow=("APIZR_CODERANK_WORKSPACE", "HF_HOME")),
+    )
+    runtime = RuntimeImage(image=image, platform="linux/arm64")
+    plan = oci_plan(
+        inspect_source(source, module_name="fresh_coderankembed"),
+        source,
+        "retrieve",
+        policy,
+        runtime,
+    )
+    samples = []
+    for _ in range(3):
+        start = time.perf_counter_ns()
+        result = execute_oci(plan, source, {"queries": queries[:1], "limit": 10})
+        samples.append(_ms(start))
+        if result.status != "success" or result.value != rankings[:1]:
+            raise RuntimeError(f"Fresh OCI worker failed: {result.status}")
+    report = {
+        "mode": "one governed OCI worker per invocation",
+        "runtime": runtime.model_dump(mode="json"),
+        "resources": resources.model_dump(mode="json"),
+        "source_sha256": sha256(source).hexdigest(),
+        "weights_sha256": evidence["model"]["files"]["model.safetensors"]["sha256"],
+        "rankings_sha256": evidence["rankings_sha256"],
+        "single_fresh_worker": _summary(samples),
+        "reproduced_rankings": True,
+    }
+    output.mkdir(parents=True, exist_ok=False)
+    (output / "fresh-oci.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n"
+    )
+    print(
+        f"Retained fresh OCI worker timings in {output / 'fresh-oci.json'}", flush=True
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--fresh-local", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--fresh-local", action="store_true")
+    modes.add_argument("--fresh-oci-image")
     args = parser.parse_args()
-    qualify = measure_fresh_local if args.fresh_local else verify
-    qualify(args.work.resolve(strict=True), args.output.resolve())
+    work, output = args.work.resolve(strict=True), args.output.resolve()
+    if args.fresh_oci_image:
+        measure_fresh_oci(work, output, args.fresh_oci_image)
+    else:
+        qualify = measure_fresh_local if args.fresh_local else verify
+        qualify(work, output)

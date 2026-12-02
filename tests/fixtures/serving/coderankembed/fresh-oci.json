@@ -1,0 +1,23 @@
+{
+  "mode": "one governed OCI worker per invocation",
+  "rankings_sha256": "1134323651714efed1d2f41668e1b51ec3a54293d4b9f60432f7dc4ae1bfd7b9",
+  "reproduced_rankings": true,
+  "resources": {
+    "cpu_millis": 4000,
+    "memory_bytes": 3221225472,
+    "pids": 128,
+    "scratch_bytes": 16777216
+  },
+  "runtime": {
+    "image": "sha256:35ee5771be7e05fddd280ca27832f2e1c2d8d79df4e67ff32305bff7dec34b08",
+    "platform": "linux/arm64",
+    "provider": "apizr.docker-engine/v1"
+  },
+  "single_fresh_worker": {
+    "median_ms": 44362.94,
+    "p95_nearest_rank_ms": 46401.167,
+    "samples": 3
+  },
+  "source_sha256": "15d4e2388bc8af6e248b4cc9795b7d06843fdc791224ce1d4e99c3081ae4ad02",
+  "weights_sha256": "827529bcd58aef0d9082e66eeff7e7d53a02f62bd005f841a26b3d3e2fb17ebe"
+}

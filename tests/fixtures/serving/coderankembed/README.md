@@ -48,7 +48,7 @@ also checks typed request rejection and refuses a substituted checkpoint.
 on the first resident process. `fresh-local.json` records three separately
 launched local workers with the same model and single-query input. Cold
 timings include the model load and corpus encoding. The REST RSS is sampled
-after inference. Current OCI serving benchmarks use the lexical fixture.
+after inference. These measurements predate the locked resident profile below.
 
 | Mode | First response, median | Resident single query, median | Resident batch of eight, median |
 |---|---:|---:|---:|
@@ -59,9 +59,46 @@ after inference. Current OCI serving benchmarks use the lexical fixture.
 The largest sampled REST process RSS was 1.73 GiB. These timings describe the
 recorded macOS arm64 environment and the corpus in this fixture.
 
-This trial qualifies a public candidate locally. The selection decision and
-the supported serving profile for verified external promotion remain part of
-[#377](https://github.com/Alien6-Studio/outerspace-apizr/issues/377).
+## Locked resident profile
+
+`apizr generate rest` and `apizr generate mcp` emit the v2 profile for this
+checkpoint. Both bundles reproduced all 12 held-out Apizr rankings. This
+used a local qualification decision for the exact external version and the
+files observed by the evaluation Run. The recorded decision applies to a
+test target. CodeRankEmbed remains under evaluation for the release.
+[#377](https://github.com/Alien6-Studio/outerspace-apizr/issues/377)
+
+| Environment and mode | First response, median | Warm single, median | Warm batch of eight, median |
+|---|---:|---:|---:|
+| macOS arm64, resident REST | 10.62 s | 18.36 ms | 38.36 ms |
+| macOS arm64, resident MCP stdio | 10.71 s | 18.97 ms | 39.00 ms |
+| Linux arm64 OCI, resident REST | 44.47 s | 82.98 ms | 166.38 ms |
+| Linux arm64 OCI, resident MCP stdio | 42.69 s | 79.28 ms | 161.75 ms |
+| Linux arm64, fresh governed OCI worker | 44.36 s | — | — |
+
+The resident measurements each use three process starts, 36 warm single
+queries and 18 batches. The first response includes the private snapshot
+copy, model load and corpus encoding. Peak sampled REST process RSS was
+1.66 GiB on macOS and 0.97 GiB in the Linux container. The Linux resident
+and per-call samples ran under Docker Desktop on the same macOS host with
+four CPUs, 3 GiB and network access disabled. The Linux install used the
+CPU-only PyTorch wheel, with GPU availability checked before measurement.
+These are local process and VM timings for the recorded hardware and mounts.
+The REST and MCP runtimes report strict result and input errors and refuse
+to start from a changed model file or an unexpected Python environment.
+
+The profiles retain each wheel SHA-256, runtime and model inventory.
+The environment needs local disk for the verified copy. The serving CLI
+refuses OCI **per-request** execution as a resident backend. The OCI samples
+above separately measure a resident service in a container and the existing
+governed per-invocation worker. The worker's immutable local image contains
+the exact reviewed weights and uses the same retrieval code as the Run.
+This compares the cold cost and supports keeping the existing direct resident
+generator for these trusted CPU deployments.
+
+- [macOS profile](resident-darwin-arm64-profile.json) and [macOS measurements](resident-darwin-arm64.json)
+- [Linux profile](resident-linux-arm64-profile.json) and [Linux measurements](resident-linux-arm64.json)
+- [Local qualification decision](resident-qualification-decision.json) and [fresh OCI measurements](fresh-oci.json)
 
 ## Reproduce on macOS arm64
 
@@ -118,3 +155,24 @@ PY
 /tmp/apizr-coderank-runtime/bin/python -I tests/fixtures/serving/coderankembed/transport.py \
   --work /tmp/apizr-coderank-evaluation --output /tmp/apizr-coderank-fresh --fresh-local
 ```
+
+For the resident replay, build the current wheel and install it in the
+preparation environment. Assemble a local `WHEELHOUSE` matching the hashes
+in the recorded profile. For Linux stage `torch==2.15.0+cpu` from the official
+PyTorch CPU index. Run `resident.py --work EVALUATION --output BUNDLES prepare
+--wheelhouse WHEELHOUSE`. For a cross-build supply the target `--system`,
+`--machine` and `--python`. The generated requirements enumerate the complete
+lock with hashes. Install them in a clean matching interpreter with
+`pip install --no-index --find-links WHEELHOUSE -r BUNDLES/rest/requirements.txt`.
+The measurement process also uses the current Apizr wheel to run its probes.
+Run `resident.py --work EVALUATION --output RESULTS measure --bundles BUNDLES`.
+The Linux sample used `python:3.11-slim` local image config
+`7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34`
+and CPython 3.11.18.
+
+For the governed worker, build `fresh-worker.Dockerfile` with the Linux
+target and no network. Use BuildKit named contexts `wheelhouse` for the
+wheel directory, `serving` for the Linux REST bundle, `core` for the Apizr
+wheel directory and `evidence` for `EVALUATION/coderankembed`. Pass its
+local full image ID to `transport.py --fresh-oci-image` with the same
+`--work` and a new `--output`.

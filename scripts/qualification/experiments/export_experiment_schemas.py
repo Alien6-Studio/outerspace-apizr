@@ -50,7 +50,7 @@ from apizr.scientific_providers.contracts.selection import (
     ProviderReport,
     ProviderSelection,
 )
-from apizr.serving import ServingDeclaration
+from apizr.serving import ServingDeclaration, ServingDeclarationV2
 
 
 def main() -> None:
@@ -79,6 +79,13 @@ def main() -> None:
             json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",
             encoding="utf-8",
         )
+    (root / "apizr-serving-v2.schema.json").write_text(
+        json.dumps(
+            ServingDeclarationV2.model_json_schema(), indent=2, ensure_ascii=False
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     for name, model in (
         ("provider-selection", ProviderSelection),
         ("scientific-providers", ProviderReport),

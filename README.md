@@ -239,6 +239,26 @@ peak process RSS for the direct profile and the existing fresh-worker
 baselines. See `tests/fixtures/serving/qualification.md` for the setup and
 `tests/fixtures/serving/benchmark.json` for the measurements.
 
+#### Serve a locked model snapshot
+
+`apizr.serving/v2` accepts a staged directory through `--weights`. Its
+declaration lists each relative asset path, evaluation input name, byte
+count and SHA-256. `weights_path` identifies the selected model weights.
+Generation checks every file against the selected decision's evaluation
+policy. The reviewed module receives a private verified directory through
+`_apizr_load_model(snapshot: pathlib.Path)`.
+
+The declaration pins the OS, machine, CPython version and the complete
+wheel lock for the chosen runtime. Install the generated `requirements.txt`
+in a clean environment with `python -m pip install --no-index --find-links
+WHEELHOUSE -r BUNDLE/requirements.txt`. At startup, set
+`APIZR_SERVING_MODEL_DIR` to the canonical absolute path of the staged
+assets. The server checks dependency versions, streams the verified files
+into a private local directory and loads the model once. Each worker needs
+temporary disk space for the snapshot. Allocate at least the declared
+`minimum_memory_bytes` in the deployment. The model loader runs as trusted
+code. The profile supports CPU and request-only cancellation.
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "ServingAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "evaluation_input": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Evaluation Input",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size": {
+          "maximum": 1073741824,
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "evaluation_input",
+        "sha256",
+        "size"
+      ],
+      "title": "ServingAsset",
+      "type": "object"
+    },
+    "ServingEnvironment": {
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "enum": [
+            "Darwin",
+            "Linux"
+          ],
+          "title": "System",
+          "type": "string"
+        },
+        "machine": {
+          "enum": [
+            "arm64",
+            "aarch64",
+            "x86_64"
+          ],
+          "title": "Machine",
+          "type": "string"
+        },
+        "python": {
+          "pattern": "^3\\.[0-9]{1,2}\\.[0-9]{1,3}$",
+          "title": "Python",
+          "type": "string"
+        },
+        "wheels": {
+          "items": {
+            "$ref": "#/$defs/ServingWheel"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Wheels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "system",
+        "machine",
+        "python",
+        "wheels"
+      ],
+      "title": "ServingEnvironment",
+      "type": "object"
+    },
+    "ServingWheel": {
+      "additionalProperties": false,
+      "properties": {
+        "distribution": {
+          "maxLength": 128,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Distribution",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 64,
+          "pattern": "^[0-9][0-9A-Za-z.!+_-]*$",
+          "title": "Version",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "distribution",
+        "version",
+        "sha256"
+      ],
+      "title": "ServingWheel",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "decision_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Decision Digest",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "weights_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Weights Sha256",
+      "type": "string"
+    },
+    "callable": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Callable",
+      "type": "string"
+    },
+    "backend": {
+      "const": "direct",
+      "title": "Backend",
+      "type": "string"
+    },
+    "lifecycle": {
+      "const": "resident",
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "device": {
+      "const": "cpu",
+      "title": "Device",
+      "type": "string"
+    },
+    "cancellation": {
+      "const": "request-only",
+      "title": "Cancellation",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "apizr.serving/v2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "weights_path": {
+      "maxLength": 1024,
+      "minLength": 1,
+      "title": "Weights Path",
+      "type": "string"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/ServingAsset"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Assets",
+      "type": "array"
+    },
+    "environment": {
+      "$ref": "#/$defs/ServingEnvironment"
+    },
+    "minimum_memory_bytes": {
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740992,
+      "title": "Minimum Memory Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "decision_digest",
+    "source_sha256",
+    "weights_sha256",
+    "callable",
+    "backend",
+    "lifecycle",
+    "device",
+    "cancellation",
+    "schema_version",
+    "weights_path",
+    "assets",
+    "environment",
+    "minimum_memory_bytes"
+  ],
+  "title": "ServingDeclarationV2",
+  "type": "object"
+}
