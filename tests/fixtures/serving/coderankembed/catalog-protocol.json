@@ -1,0 +1,239 @@
+{
+  "embedding_input_sha256": "d14241315e78e1ba8f6ba5239cff08ab3698a3413ae74ef88a46069c5068fa90",
+  "hybrid_rrf_k": 60,
+  "primary_metric": "ndcg@10",
+  "queries": [
+    {
+      "local_id": "python:_api:stream",
+      "query": "Stream an HTTP response without reading the whole body up front",
+      "repository": "httpx",
+      "target": "a01b8a950ac3d439513e505f2043173c7e818e48b10e2771fdab560b342b4d0e"
+    },
+    {
+      "local_id": "python:_content:encode_multipart_data",
+      "query": "Prepare an HTTP request with text fields and attached files using multipart encoding",
+      "repository": "httpx",
+      "target": "e92dfa0fb01b519a1ddbae8d6433d95d32b3969bdb7e677a6d9b35c09c6b7b1a"
+    },
+    {
+      "local_id": "python:_config:create_ssl_context",
+      "query": "Construct the certificate verification context for outbound HTTP requests",
+      "repository": "httpx",
+      "target": "6d1d048ef4b3eb48683aaa167fbbc55296c6259af2e2546a3d572e9b8e26d08e"
+    },
+    {
+      "local_id": "python:_urlparse:normalize_port",
+      "query": "Treat the standard port of a web scheme as omitted from the normalized address",
+      "repository": "httpx",
+      "target": "d281e1cf0d871586f628a2d05ec7633e14a993e607b19ff2739292e2ae807c47"
+    },
+    {
+      "local_id": "python:_main:format_response_headers",
+      "query": "Format the response headers for display in the HTTPX command-line interface",
+      "repository": "httpx",
+      "target": "93def1c8b7fdcb7674784191f9001bf94df5f23438710494773283288311d967"
+    },
+    {
+      "local_id": "python:_exceptions:request_context",
+      "query": "Attach the originating HTTP request to an exception when handling a failed call",
+      "repository": "httpx",
+      "target": "2dea88975981de728d99c335f23a375be7c6a911aed2746578c1ec9a13e13373"
+    },
+    {
+      "local_id": "python:_utils:peek_filelike_length",
+      "query": "Determine how many bytes remain in a file-like body without consuming it",
+      "repository": "httpx",
+      "target": "5d6b59aec684a719d3e675372565e5b214f5cf31d51eb299b7656372f3436933"
+    },
+    {
+      "local_id": "python:_content:encode_json",
+      "query": "Find encode_json for writing a JSON request payload",
+      "repository": "httpx",
+      "target": "703207db3c8189ef5ed3a9217b564c1fcfc4cbe77984b5da0fcb9aa50ced345a"
+    },
+    {
+      "local_id": "python:shell_completion:split_arg_string",
+      "query": "Recover command arguments from a partially entered shell command with unmatched quotes",
+      "repository": "click",
+      "target": "982e16f26cf9de9450b12daa00c5488149a7d24922a1c83033185b45de5b3dd8"
+    },
+    {
+      "local_id": "python:formatting:measure_table",
+      "query": "Calculate the width required by each column of a help table",
+      "repository": "click",
+      "target": "370f498a9503cbc35aaf72d9ddfadfff0eec170554d503d857340e1abb4d745c"
+    },
+    {
+      "local_id": "python:termui:echo_via_pager",
+      "query": "Send large amounts of command output into a terminal pager",
+      "repository": "click",
+      "target": "40ce941b8e7b9c7fbdebae5da3d81efdc39c2ea7ea207fd586ba4de3669a300d"
+    },
+    {
+      "local_id": "python:decorators:pass_context",
+      "query": "Inject the active Click context as the first argument of a command callback",
+      "repository": "click",
+      "target": "c2449879f8865b339176df1fbe019a27c9f8c102c403318a2948a1587dec909a"
+    },
+    {
+      "local_id": "python:globals:resolve_color_default",
+      "query": "Choose whether to use color based on the command context and an explicit override",
+      "repository": "click",
+      "target": "9f52bee1e68c5d930ead0b08ca19a750d13d60b4cfb775f573720fb1e75df3b0"
+    },
+    {
+      "local_id": "python:testing:make_input_stream",
+      "query": "Create the standard input stream used during a CLI test invocation",
+      "repository": "click",
+      "target": "5778d947d31499cae0090421afc208b414d66b43d2a15e5baf0de8cbd8487fdb"
+    },
+    {
+      "local_id": "python:termui:unstyle",
+      "query": "Strip ANSI styling escape sequences from terminal text",
+      "repository": "click",
+      "target": "338ffa4de6486a50564b03f6dcae074b07f6a45a7182fc81bc6dddebe7692961"
+    },
+    {
+      "local_id": "python:utils:get_app_dir",
+      "query": "Find get_app_dir for per-user application data storage",
+      "repository": "click",
+      "target": "ef471b9d275cea49ba3d58339b4d984a4c3a4eecfd9f34685805a7822764af6e"
+    },
+    {
+      "local_id": "python:cookies:extract_cookies_to_jar",
+      "query": "Transfer received HTTP cookies from a Requests response to the session cookie jar",
+      "repository": "requests",
+      "target": "cfec4f3d91e4e84c1ffabe8486d92f11ec33ef7e4cec4f6314c2c529918e98d6"
+    },
+    {
+      "local_id": "python:utils:guess_json_utf",
+      "query": "Guess the Unicode encoding of JSON bytes by looking at a byte order mark or leading zeros",
+      "repository": "requests",
+      "target": "3f86fe530ed22abd82f65b812a607b4e24519694079026a9bfcde998395c0a31"
+    },
+    {
+      "local_id": "python:utils:rewind_body",
+      "query": "Reset a seekable outgoing request body to its saved position so it can be resent",
+      "repository": "requests",
+      "target": "0101f0a7da45811592473a821c92e86bba5b59ed87f30a66bad381d0ff104313"
+    },
+    {
+      "local_id": "python:utils:get_environ_proxies",
+      "query": "In Requests, read proxy settings from the environment for a specific URL while respecting no-proxy",
+      "repository": "requests",
+      "target": "6ea550f33cbf2ca2b7c77adfc8ba0496d0196288fe8d409ef19e59eea7a760cf"
+    },
+    {
+      "local_id": "python:utils:parse_header_links",
+      "query": "Read relation targets and attributes from the HTTP Link response header",
+      "repository": "requests",
+      "target": "e3b61bc30a4556d7e45755bde482a24098d28080615afcfe2abdf4fbf18cb4a9"
+    },
+    {
+      "local_id": "python:sessions:merge_hooks",
+      "query": "Combine per-request hooks with session hooks without disabling the defaults accidentally",
+      "repository": "requests",
+      "target": "be3b636d371d1a3381e03ff6eea83f823b6b0751975450c99582cc87fcb6798e"
+    },
+    {
+      "local_id": "python:utils:get_netrc_auth",
+      "query": "Look up HTTP login credentials for a host using the local netrc file",
+      "repository": "requests",
+      "target": "2bc38235c453157257eb132467332323a330d4f15e028eb6652231fe98921679"
+    },
+    {
+      "local_id": "python:utils:requote_uri",
+      "query": "Find requote_uri to normalize escaping of an address",
+      "repository": "requests",
+      "target": "eeffb1b5e7cc207b3c458fe32ed88b3ac620d933a82584550a94c61e8be66408"
+    },
+    {
+      "local_id": "python:utils:parse_wheel_filename",
+      "query": "Extract the distribution name, version and supported interpreter tags from a .whl filename",
+      "repository": "packaging",
+      "target": "e2bab3377ba51a44ae75c74bb141e6fb2d0ca5b86460db0f280f28fcccf85932"
+    },
+    {
+      "local_id": "python:utils:canonicalize_name",
+      "query": "Normalize a Python distribution name by folding case and repeated punctuation",
+      "repository": "packaging",
+      "target": "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819"
+    },
+    {
+      "local_id": "python:markers:default_environment",
+      "query": "Get the current interpreter and operating system attributes used in environment markers",
+      "repository": "packaging",
+      "target": "6238e582ef2c426c083246ed3a8f02232f06338167f528b9fc24d58352d220ef"
+    },
+    {
+      "local_id": "python:tags:parse_tag",
+      "query": "Expand a compact set of wheel compatibility triples into individual tags",
+      "repository": "packaging",
+      "target": "f9c8fac024d23398a3c352e94862596a72d44e172f2309d838b6fb405b309848"
+    },
+    {
+      "local_id": "python:licenses:canonicalize_license_expression",
+      "query": "Normalize the case of SPDX identifiers in a license expression and check its syntax",
+      "repository": "packaging",
+      "target": "428baa327001a9c9a20e50f9ca170d511c9af4d2a7f45b69dc39c0c89dfb2cb5"
+    },
+    {
+      "local_id": "python:metadata:parse_email",
+      "query": "Parse distribution metadata headers in the RFC822 format and preserve unknown headers",
+      "repository": "packaging",
+      "target": "8433dc8f23b7a5786147d9e8f5d1ec1e2dc8c4b52781b57d95259ec6fccf277d"
+    },
+    {
+      "local_id": "python:tags:sys_tags",
+      "query": "Yield compatible interpreter, ABI and platform tags for the current system",
+      "repository": "packaging",
+      "target": "f052e947328204c1f6ffe328f13236254e48af4f3a12fb1440624511e384c0b8"
+    },
+    {
+      "local_id": "python:pylock:is_valid_pylock_path",
+      "query": "Find is_valid_pylock_path to check whether a name follows the pylock.toml convention",
+      "repository": "packaging",
+      "target": "d534d6de9c96bc111d347404aeb27917c9a6a024f4a23c453a1b41c584f36641"
+    }
+  ],
+  "repositories": [
+    {
+      "descriptors": 66,
+      "revision": {
+        "commit": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+        "repository": "https://github.com/encode/httpx.git",
+        "subdir": "httpx"
+      }
+    },
+    {
+      "descriptors": 117,
+      "revision": {
+        "commit": "b2e30a175449cfda909ee4fbf4a29a6a071cad53",
+        "repository": "https://github.com/pallets/click.git",
+        "subdir": "src/click"
+      }
+    },
+    {
+      "descriptors": 63,
+      "revision": {
+        "commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+        "repository": "https://github.com/psf/requests.git",
+        "subdir": "src/requests"
+      }
+    },
+    {
+      "descriptors": 207,
+      "revision": {
+        "commit": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+        "repository": "https://github.com/pypa/packaging.git",
+        "subdir": "src/packaging"
+      }
+    }
+  ],
+  "schema_version": "apizr.catalog-retrieval-qualification/v1",
+  "scored_cutoffs": [
+    1,
+    5,
+    10
+  ]
+}
