@@ -1,0 +1,25 @@
+{
+  "experiment": {
+    "experiment_id": "17",
+    "name": "Review fixture",
+    "lifecycle_stage": "active",
+    "tags": [{"key": "private", "value": "provider-only-field"}]
+  },
+  "run": {
+    "info": {
+      "run_id": "0123456789abcdef0123456789abcdef",
+      "experiment_id": "17",
+      "lifecycle_stage": "active",
+      "artifact_uri": "mlflow-artifacts:/17/0123456789abcdef0123456789abcdef/artifacts"
+    },
+    "data": {"params": [{"key": "private", "value": "provider-only-field"}]}
+  },
+  "model_version": {
+    "name": "reviewed model",
+    "version": "2",
+    "run_id": "0123456789abcdef0123456789abcdef",
+    "status": "READY",
+    "source": "models:/m-0123456789abcdef0123456789abcdef",
+    "description": "provider-only-field"
+  }
+}

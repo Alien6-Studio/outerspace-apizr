@@ -1,0 +1,27 @@
+[project]
+name = "outerspace-apizr-mlflow"
+version = "0.4.6"
+description = "Read-only MLflow reference profile for Apizr 0.5.0 development"
+requires-python = ">=3.11.5,<3.16"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = ["outerspace-apizr==0.4.6"]
+
+[project.scripts]
+apizr-mlflow = "apizr_mlflow.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Alien6-Studio/outerspace-apizr"
+Documentation = "https://apizr.outerspace.sh/"
+Issues = "https://github.com/Alien6-Studio/outerspace-apizr/issues"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/apizr_mlflow"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/pyproject.toml", "/README.md", "/LICENSE"]

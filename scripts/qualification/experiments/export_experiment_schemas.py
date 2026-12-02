@@ -35,6 +35,7 @@ from apizr.experiments.history import (
 )
 from apizr.experiments.inspection_model import ExperimentInspection
 from apizr.experiments.store import RunRecord, RunRecordV2
+from apizr.external_models import EXTERNAL_REFERENCE
 from apizr.scientific_providers.contracts.selection import (
     ProviderReport,
     ProviderSelection,
@@ -43,6 +44,11 @@ from apizr.scientific_providers.contracts.selection import (
 
 def main() -> None:
     root = Path(__file__).resolve().parents[3] / "specs"
+    (root / "apizr-external-reference-v1.schema.json").write_text(
+        json.dumps(EXTERNAL_REFERENCE.json_schema(), indent=2, ensure_ascii=False)
+        + "\n",
+        encoding="utf-8",
+    )
     for name, model in (
         ("evaluation-spec", EvaluationSpec),
         ("evaluation-report", EvaluationReport),

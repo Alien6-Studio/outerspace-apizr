@@ -62,6 +62,12 @@ responsibility = "Versioned, bounded retrieval metrics over pinned partitions an
 allowed_internal_imports = ["apizr.evaluation", "apizr.experiments", "apizr.contracts.distribution", "apizr.contracts.json", "apizr.contracts.json_budget", "apizr.extension_runtime.protocol"]
 allowed_external_imports = ["pydantic"]
 
+[packages."external_models"]
+kind = "domain"
+responsibility = "Portable external tracker and model registry identities, trusted locations and file digest observations."
+allowed_internal_imports = ["apizr.external_models", "apizr.capabilities.types", "apizr.contracts.distribution"]
+allowed_external_imports = ["pydantic"]
+
 [packages."tracking"]
 kind = "domain"
 responsibility = "In-process experiment-tracking SDK sessions, bounded observation of existing kernel executions and explicit logging, publishing canonical experiment evidence through experiments; no execution isolation, CLI, plugin management or scientific-library dependency."

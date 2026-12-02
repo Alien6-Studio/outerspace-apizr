@@ -130,6 +130,13 @@ exact judgments file with `--sealed-labels`. Reports contain aggregate scores
 and provenance. The existing `experiment list`, `show` and `diff` commands
 continue to read the same history.
 
+### Read external model references
+
+The optional MLflow read profile in 0.5.0 development reads exact model
+versions, runs and experiments from a selected tracker. It can verify a file's
+SHA-256 through the MLflow artifact proxy. See `plugins/mlflow/README.md` for
+installation and usage.
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).
