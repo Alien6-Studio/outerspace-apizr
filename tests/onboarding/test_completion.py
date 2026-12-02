@@ -86,6 +86,7 @@ def test_completion_covers_actual_parsers_and_dispatch():
         (["doctor", "--profile", ""], ("clients", "core", "delivery", "mcp", "oci")),
         (["completion", ""], ("bash", "fish", "zsh")),
         (["generate", ""], ("mcp", "rest")),
+        (["generate", "rest", "--serving", ""], (FILES,)),
         (["delivery", ""], ("resume", "run")),
         (["init", "--source-root", ""], (FILES,)),
         (["inspect", ""], (FILES,)),

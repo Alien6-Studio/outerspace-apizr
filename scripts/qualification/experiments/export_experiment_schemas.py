@@ -48,6 +48,7 @@ from apizr.scientific_providers.contracts.selection import (
     ProviderReport,
     ProviderSelection,
 )
+from apizr.serving import ServingDeclaration
 
 
 def main() -> None:
@@ -58,6 +59,7 @@ def main() -> None:
         encoding="utf-8",
     )
     for name, model in (
+        ("serving", ServingDeclaration),
         ("model-candidate", ModelCandidate),
         ("promotion-proposal", PromotionProposal),
         ("promotion-policy", PromotionPolicy),

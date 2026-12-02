@@ -74,6 +74,12 @@ responsibility = "Model lineage, verified evaluation, operator-bound selection a
 allowed_internal_imports = ["apizr.promotion", "apizr.contracts.distribution", "apizr.contracts.json", "apizr.contracts.json_budget", "apizr.evaluation", "apizr.experiments", "apizr.extension_runtime.protocol", "apizr.external_models"]
 allowed_external_imports = ["pydantic"]
 
+[packages."serving"]
+kind = "domain"
+responsibility = "Explicit direct serving bundles bound to reviewed inference source and selected model bytes."
+allowed_internal_imports = ["apizr.serving", "apizr.capabilities", "apizr.contracts.distribution", "apizr.contracts.types", "apizr.experiments", "apizr.generators", "apizr.interfaces", "apizr.promotion", "apizr.workspace.files"]
+allowed_external_imports = ["pydantic"]
+
 [packages."tracking"]
 kind = "domain"
 responsibility = "In-process experiment-tracking SDK sessions, bounded observation of existing kernel executions and explicit logging, publishing canonical experiment evidence through experiments; no execution isolation, CLI, plugin management or scientific-library dependency."

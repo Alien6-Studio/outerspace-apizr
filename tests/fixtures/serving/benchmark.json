@@ -1,0 +1,92 @@
+{
+  "fixture": "trained lexical promotion fixture",
+  "host": {
+    "machine": "arm64",
+    "python": "3.15.0",
+    "system": "Darwin"
+  },
+  "model": {
+    "bytes": 24,
+    "sha256": "56d2de3df8160d8790c0f46de9682cd18936e164f9670e721f4df3d85b0c5c2c"
+  },
+  "results": {
+    "direct": {
+      "batch_8_queries_per_second_at_median": 13050.57,
+      "cold_start_to_first_response_ms": {
+        "median": 181.091,
+        "p95_nearest_rank": 190.267,
+        "samples": 3
+      },
+      "maximum_reported_process_peak_rss_bytes": 62013440,
+      "model_decode_and_rank_initialization_ms": {
+        "median": 0.008,
+        "p95_nearest_rank": 0.008,
+        "samples": 3
+      },
+      "repeated_batch_8_request_ms": {
+        "median": 0.613,
+        "p95_nearest_rank": 0.697,
+        "samples": 6
+      },
+      "repeated_single_request_ms": {
+        "median": 0.618,
+        "p95_nearest_rank": 0.838,
+        "samples": 12
+      }
+    },
+    "local-process": {
+      "batch_8_queries_per_second_at_median": 65.54,
+      "cold_start_to_first_response_ms": {
+        "median": 353.435,
+        "p95_nearest_rank": 357.389,
+        "samples": 3
+      },
+      "maximum_reported_process_peak_rss_bytes": 44630016,
+      "model_decode_and_rank_initialization_ms": {
+        "median": 0.009,
+        "p95_nearest_rank": 0.011,
+        "samples": 3
+      },
+      "repeated_batch_8_request_ms": {
+        "median": 122.065,
+        "p95_nearest_rank": 124.803,
+        "samples": 6
+      },
+      "repeated_single_request_ms": {
+        "median": 121.942,
+        "p95_nearest_rank": 124.698,
+        "samples": 12
+      }
+    },
+    "oci-container": {
+      "batch_8_queries_per_second_at_median": 19.29,
+      "cold_start_to_first_response_ms": {
+        "median": 771.42,
+        "p95_nearest_rank": 1319.532,
+        "samples": 3
+      },
+      "maximum_reported_process_peak_rss_bytes": 36851712,
+      "model_decode_and_rank_initialization_ms": {
+        "median": 0.011,
+        "p95_nearest_rank": 0.015,
+        "samples": 3
+      },
+      "repeated_batch_8_request_ms": {
+        "median": 414.758,
+        "p95_nearest_rank": 445.213,
+        "samples": 6
+      },
+      "repeated_single_request_ms": {
+        "median": 445.361,
+        "p95_nearest_rank": 458.434,
+        "samples": 12
+      }
+    }
+  },
+  "transport": "REST over loopback",
+  "worker": {
+    "image": "sha256:a7264e94ecb88f079e540cb614408d4664780d6ee0e7c4b11092b16828c27daf",
+    "platform": "linux/arm64",
+    "provider": "apizr.docker-engine/v1"
+  }
+}

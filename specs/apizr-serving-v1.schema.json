@@ -1,0 +1,70 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.serving/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decision_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Decision Digest",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "weights_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Weights Sha256",
+      "type": "string"
+    },
+    "callable": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Callable",
+      "type": "string"
+    },
+    "backend": {
+      "const": "direct",
+      "title": "Backend",
+      "type": "string"
+    },
+    "lifecycle": {
+      "const": "resident",
+      "title": "Lifecycle",
+      "type": "string"
+    },
+    "device": {
+      "const": "cpu",
+      "title": "Device",
+      "type": "string"
+    },
+    "dependencies": {
+      "const": "python-stdlib",
+      "title": "Dependencies",
+      "type": "string"
+    },
+    "cancellation": {
+      "const": "request-only",
+      "title": "Cancellation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "decision_digest",
+    "source_sha256",
+    "weights_sha256",
+    "callable",
+    "backend",
+    "lifecycle",
+    "device",
+    "dependencies",
+    "cancellation"
+  ],
+  "title": "ServingDeclaration",
+  "type": "object"
+}

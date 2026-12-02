@@ -178,6 +178,55 @@ in `supersedes`. Every decision remains available by its original digest.
 The Python history API provides `review_history` and
 `record_history_promotion` in `apizr.workspace.promotion_session`.
 
+### Serve selected model weights
+
+The optional direct serving profile takes a local promotion decision, a
+reviewed Python inference module and the exact local model file. The module
+defines `_apizr_load_model(weights: bytes)` and the typed inference function.
+The loader initializes the process from the verified bytes. Review the
+module as trusted code, including its import-time behavior and loader.
+
+```json
+{
+  "schema_version": "apizr.serving/v1",
+  "decision_digest": "DECISION_SHA256",
+  "source_sha256": "INFERENCE_SOURCE_SHA256",
+  "weights_sha256": "MODEL_SHA256",
+  "callable": "retrieve",
+  "backend": "direct",
+  "lifecycle": "resident",
+  "device": "cpu",
+  "dependencies": "python-stdlib",
+  "cancellation": "request-only"
+}
+```
+
+```sh
+apizr generate rest retriever.py --serving serving.json --decisions decisions \
+  --weights weights.json --output-dir rest-bundle
+apizr generate mcp retriever.py --serving serving.json --decisions decisions \
+  --weights weights.json --output-dir mcp-bundle
+```
+
+Install each bundle's generated requirements. Start REST with
+`uvicorn app:app --app-dir rest-bundle` and connect an MCP stdio client to
+`python mcp-bundle/server.py`.
+
+Each process checks its invocation contract and the bundled weights during
+startup, then uses the in-memory model for subsequent requests. Both
+transports check the declared JSON return type. The callable can accept a
+batch through a typed list argument. Use a single reviewed module with
+standard-library imports and a local model of up to 64 MiB. The profile runs
+trusted code with host access. Request cancellation can end the client's
+wait, and an in-flight synchronous call can finish in its thread. GPU,
+fresh-worker execution and enforced interruption requirements are refused.
+
+The lexical promotion fixture qualifies both generated transports. The
+loopback REST benchmark records startup, repeated inference, batches and
+peak process RSS for the direct profile and the existing fresh-worker
+baselines. See `tests/fixtures/serving/qualification.md` for the setup and
+`tests/fixtures/serving/benchmark.json` for the measurements.
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

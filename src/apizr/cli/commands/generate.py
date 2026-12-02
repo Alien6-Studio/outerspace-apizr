@@ -32,6 +32,13 @@ def main(argv: Sequence[str]) -> int:
             "--runtime-platform", choices=["linux/amd64", "linux/arm64"]
         )
         target.add_argument("--select", help="Comma-separated capability names or IDs")
+        target.add_argument(
+            "--serving", type=Path, help="Reviewed serving declaration JSON"
+        )
+        target.add_argument(
+            "--decisions", type=Path, help="Private promotion decisions directory"
+        )
+        target.add_argument("--weights", type=Path, help="Exact local model file")
     args = parser.parse_args(argv)
     from apizr.capabilities import document_digest
     from apizr.capabilities.source import read_source
@@ -47,6 +54,45 @@ def main(argv: Sequence[str]) -> int:
 
     try:
         module_name = args.module_name or args.source.stem
+        if args.serving is not None:
+            from apizr.serving import build_serving
+
+            if args.decisions is None or args.weights is None:
+                raise ValueError("Serving requires --decisions and --weights")
+            if any(
+                value is not None
+                for value in (
+                    args.execution_policy,
+                    args.runtime_image,
+                    args.runtime_platform,
+                    args.select,
+                )
+            ):
+                raise ValueError(
+                    "Serving requires the direct backend and the declared callable"
+                )
+            names = build_serving(
+                args.target,
+                args.source,
+                args.output_dir,
+                declaration=args.serving,
+                decisions=args.decisions,
+                weights=args.weights,
+                module_name=module_name,
+            )
+            print(
+                json.dumps(
+                    {
+                        "schema_version": f"apizr.{args.target}/v1",
+                        "files": names,
+                        "execution": {"mode": "direct", "serving": "apizr.serving/v1"},
+                    },
+                    sort_keys=True,
+                )
+            )
+            return 0
+        if args.decisions is not None or args.weights is not None:
+            raise ValueError("Model inputs require --serving")
         if args.source.suffix not in {".py", ".ipynb"}:
             raise ValueError(
                 f"{args.target.upper()} generation supports one .py or .ipynb file"
