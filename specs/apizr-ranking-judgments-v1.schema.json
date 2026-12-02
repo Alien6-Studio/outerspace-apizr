@@ -1,0 +1,74 @@
+{
+  "$defs": {
+    "QueryJudgments": {
+      "additionalProperties": false,
+      "properties": {
+        "query_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "relevant": {
+          "items": {
+            "$ref": "#/$defs/Relevance"
+          },
+          "maxItems": 128,
+          "title": "Relevant",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query_id",
+        "relevant"
+      ],
+      "title": "QueryJudgments",
+      "type": "object"
+    },
+    "Relevance": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Document",
+          "type": "string"
+        },
+        "grade": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Grade",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document",
+        "grade"
+      ],
+      "title": "Relevance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.ranking-judgments/v1",
+      "default": "apizr.ranking-judgments/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "queries": {
+      "items": {
+        "$ref": "#/$defs/QueryJudgments"
+      },
+      "maxItems": 1024,
+      "minItems": 1,
+      "title": "Queries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "queries"
+  ],
+  "title": "RankingJudgments",
+  "type": "object"
+}

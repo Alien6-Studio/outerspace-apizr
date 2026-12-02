@@ -146,7 +146,7 @@ def main(argv: Sequence[str]) -> int:
             help="History directory; default: .apizr/experiments/v1 under current directory",
         )
         history.add_argument("--format", choices=("text", "json"), default="text")
-    from apizr.cli.commands import experiment_jobs
+    from apizr.cli.commands import experiment_evaluation, experiment_jobs
     from apizr.cli.commands.experiment_exposure import add_arguments
 
     exposure = commands.add_parser(
@@ -157,7 +157,14 @@ def main(argv: Sequence[str]) -> int:
     experiment_jobs.add_arguments(
         commands.add_parser("job", help="Manage approved experiment jobs")
     )
+    experiment_evaluation.add_arguments(
+        commands.add_parser(
+            "evaluate", help="Score an approved ranked output against pinned judgments"
+        )
+    )
     args = parser.parse_args(argv)
+    if args.command == "evaluate":
+        return experiment_evaluation.dispatch(args)
     if args.command == "job":
         return experiment_jobs.dispatch(args)
     if args.command == "expose":

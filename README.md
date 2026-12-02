@@ -107,6 +107,29 @@ at launch. Its wall-time usage comes from the retained Run. An interrupted job
 without a Run reports unknown usage. CPU, GPU, memory and cost measurements are
 unsupported by the controller.
 
+### Evaluate a retrieval Run
+
+The operator supplies an EvaluationSpec that pins a successful Run and its
+ranked output, the judgments digest and membership for each split, and the
+metrics and optional thresholds. The existing project and history grants
+authorize the read.
+
+```sh
+apizr experiment evaluate --project project/apizr.toml \
+  --operator-policy operator.json --spec validation.json
+```
+
+The scorer computes Recall@k, MRR@k and graded nDCG@k from the retained ranking.
+Each report carries its Run, Plan, artifact, split and spec digests. A missing
+relevance judgment leaves the aggregate unknown. An explicitly empty ranking
+with known relevance scores zero.
+
+The validation spec selects a project-relative judgments file. For a sealed
+final test the operator selects a separate final-test spec and supplies the
+exact judgments file with `--sealed-labels`. Reports contain aggregate scores
+and provenance. The existing `experiment list`, `show` and `diff` commands
+continue to read the same history.
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

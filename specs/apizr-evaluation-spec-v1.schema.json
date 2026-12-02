@@ -1,0 +1,171 @@
+{
+  "$defs": {
+    "CandidateArtifact": {
+      "additionalProperties": false,
+      "description": "Exact ranked output of an approved, successful Experiment Run.",
+      "properties": {
+        "run_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Digest",
+          "type": "string"
+        },
+        "output": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Output",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_digest",
+        "output",
+        "digest"
+      ],
+      "title": "CandidateArtifact",
+      "type": "object"
+    },
+    "DatasetSplit": {
+      "additionalProperties": false,
+      "description": "Pinned judgments and exact membership for one independent partition.",
+      "properties": {
+        "role": {
+          "enum": [
+            "training",
+            "validation",
+            "final_test"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Digest",
+          "type": "string"
+        },
+        "query_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 1024,
+          "minItems": 1,
+          "title": "Query Ids",
+          "type": "array"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "maxLength": 1024,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference"
+        }
+      },
+      "required": [
+        "role",
+        "digest",
+        "query_ids"
+      ],
+      "title": "DatasetSplit",
+      "type": "object"
+    },
+    "RankingMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "recall",
+            "mrr",
+            "ndcg"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "k": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        }
+      },
+      "required": [
+        "name",
+        "k"
+      ],
+      "title": "RankingMetric",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Operator-selected artifact, partition membership and predeclared criteria.",
+  "properties": {
+    "schema_version": {
+      "const": "apizr.evaluation-spec/v1",
+      "default": "apizr.evaluation-spec/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "candidate": {
+      "$ref": "#/$defs/CandidateArtifact"
+    },
+    "partition": {
+      "default": "validation",
+      "enum": [
+        "validation",
+        "final_test"
+      ],
+      "title": "Partition",
+      "type": "string"
+    },
+    "splits": {
+      "items": {
+        "$ref": "#/$defs/DatasetSplit"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Splits",
+      "type": "array"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/RankingMetric"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "candidate",
+    "splits",
+    "metrics"
+  ],
+  "title": "EvaluationSpec",
+  "type": "object"
+}

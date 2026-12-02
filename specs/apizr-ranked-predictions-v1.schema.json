@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "QueryRanking": {
+      "additionalProperties": false,
+      "properties": {
+        "query_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Query Id",
+          "type": "string"
+        },
+        "documents": {
+          "items": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Documents",
+          "type": "array"
+        }
+      },
+      "required": [
+        "query_id",
+        "documents"
+      ],
+      "title": "QueryRanking",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.ranked-predictions/v1",
+      "default": "apizr.ranked-predictions/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "split_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Split Digest",
+      "type": "string"
+    },
+    "rankings": {
+      "items": {
+        "$ref": "#/$defs/QueryRanking"
+      },
+      "maxItems": 1024,
+      "minItems": 1,
+      "title": "Rankings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "split_digest",
+    "rankings"
+  ],
+  "title": "RankedPredictions",
+  "type": "object"
+}

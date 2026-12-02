@@ -56,6 +56,12 @@ responsibility = "Durable controller records for approved scientific workloads a
 allowed_internal_imports = ["apizr.experiment_jobs", "apizr.experiment_requests", "apizr.experiments", "apizr.contracts.distribution", "apizr.contracts.json", "apizr.scientific_providers.contracts.selection", "apizr.workspace.files"]
 allowed_external_imports = ["pydantic"]
 
+[packages."evaluation"]
+kind = "domain"
+responsibility = "Versioned, bounded retrieval metrics over pinned partitions and observed Experiment Run outputs."
+allowed_internal_imports = ["apizr.evaluation", "apizr.experiments", "apizr.contracts.distribution", "apizr.contracts.json", "apizr.contracts.json_budget", "apizr.extension_runtime.protocol"]
+allowed_external_imports = ["pydantic"]
+
 [packages."tracking"]
 kind = "domain"
 responsibility = "In-process experiment-tracking SDK sessions, bounded observation of existing kernel executions and explicit logging, publishing canonical experiment evidence through experiments; no execution isolation, CLI, plugin management or scientific-library dependency."
@@ -210,7 +216,7 @@ responsibility = "Opt-in Linux OCI subprocess prohibition; existing allow runtim
 [packages."workspace"]
 kind = "domain"
 responsibility = "Explicit project declarations, operator authority, pinned analysis sessions and retained compiler composition; bounded file and application-input capture without source execution, implicit discovery or publication."
-allowed_internal_imports = ["apizr.workspace", "apizr.capabilities", "apizr.contracts", "apizr.delivery_batch", "apizr.editor_contracts", "apizr.environment", "apizr.execution.policy", "apizr.experiments", "apizr.exposure", "apizr.extension_runtime.protocol", "apizr.git_source", "apizr.graph", "apizr.oci.model", "apizr.plugins.artifacts", "apizr.plugins.local.models", "apizr.repository", "apizr.repository_interfaces.generator", "apizr.repository_readiness", "apizr.scientific_providers.contracts.selection"]
+allowed_internal_imports = ["apizr.workspace", "apizr.capabilities", "apizr.contracts", "apizr.delivery_batch", "apizr.editor_contracts", "apizr.environment", "apizr.evaluation", "apizr.execution.policy", "apizr.experiments", "apizr.exposure", "apizr.extension_runtime.protocol", "apizr.git_source", "apizr.graph", "apizr.oci.model", "apizr.plugins.artifacts", "apizr.plugins.local.models", "apizr.repository", "apizr.repository_interfaces.generator", "apizr.repository_readiness", "apizr.scientific_providers.contracts.selection"]
 allowed_external_imports = ["pydantic"]
 
 [packages."contracts"]

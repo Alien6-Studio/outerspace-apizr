@@ -1,0 +1,44 @@
+{
+  "corpus": [
+    {
+      "reference": "examples/logistics-tool/route.py",
+      "sha256": "facd53938019d13915490cb11584a285e658f9e33336a2a0b6a0f6699198f9d8"
+    },
+    {
+      "reference": "examples/repository-shop/quote-service/src/api.py",
+      "sha256": "71624499fe24e95efe6e4761fcd2ff5b21f54a3b81b72d16c33c8438c0ebb007"
+    },
+    {
+      "reference": "examples/repository-shop/quote-service/src/inventory.py",
+      "sha256": "25bfbe23aa18acec64ebff82d9fadbf4236f6d63993939d9eeba4b8e5d44e2d6"
+    },
+    {
+      "reference": "examples/repository-shop/quote-service/src/pricing.py",
+      "sha256": "5cc64eacce9bedabc272fc1fd7c61b7945e26971fe6749889c259e2354632f65"
+    }
+  ],
+  "splits": {
+    "training": {
+      "digest": "c49ae5e3de9e4ae0f91c1a2a7e719626ed8e53c303e4e3e90ec03d38d3615bd8",
+      "queries": {
+        "stock catalogue sku": {"inventory.py:product": 3},
+        "integer coupon discount": {"pricing.py:discounted": 3}
+      }
+    },
+    "validation": {
+      "digest": "c240ec5885df686b349e739f447347ff7ffb7ca59e8a7faa22fc7622ebba2323",
+      "queries": {
+        "quote order stock tax": {"api.py:quote": 3, "inventory.py:product": 1, "pricing.py:tax": 2},
+        "lookup SKU in catalogue": {"inventory.py:product": 3},
+        "plan a route to the warehouse": {"route.py:plan_route": 3}
+      }
+    },
+    "final_test": {
+      "digest": "002083f36935ca8d9fb8ddf24fd5c2944191df8d9e6276ebad2bd3d2cc2f2b0e",
+      "queries": {
+        "subtotal to apply launch coupon": {"pricing.py:discounted": 3, "api.py:quote": 1},
+        "calculate illustrative VAT": {"pricing.py:tax": 3, "api.py:quote": 1}
+      }
+    }
+  }
+}

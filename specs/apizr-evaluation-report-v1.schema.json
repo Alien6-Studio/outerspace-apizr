@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "enum": [
+            "recall",
+            "mrr",
+            "ndcg"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "k": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "K",
+          "type": "integer"
+        },
+        "minimum": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Minimum"
+        },
+        "state": {
+          "enum": [
+            "measured",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "criterion_met": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion Met"
+        }
+      },
+      "required": [
+        "name",
+        "k",
+        "state"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "apizr.evaluation-report/v1",
+      "default": "apizr.evaluation-report/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "spec_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Spec Digest",
+      "type": "string"
+    },
+    "run_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Run Digest",
+      "type": "string"
+    },
+    "plan_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Plan Digest",
+      "type": "string"
+    },
+    "candidate_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Candidate Digest",
+      "type": "string"
+    },
+    "partition": {
+      "enum": [
+        "validation",
+        "final_test"
+      ],
+      "title": "Partition",
+      "type": "string"
+    },
+    "split_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Split Digest",
+      "type": "string"
+    },
+    "query_count": {
+      "maximum": 1024,
+      "minimum": 1,
+      "title": "Query Count",
+      "type": "integer"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "maxItems": 24,
+      "minItems": 1,
+      "title": "Metrics",
+      "type": "array"
+    },
+    "diagnostics": {
+      "default": [],
+      "items": {
+        "const": "evaluation_relevance_unknown",
+        "type": "string"
+      },
+      "maxItems": 1,
+      "title": "Diagnostics",
+      "type": "array"
+    }
+  },
+  "required": [
+    "spec_digest",
+    "run_digest",
+    "plan_digest",
+    "candidate_digest",
+    "partition",
+    "split_digest",
+    "query_count",
+    "metrics"
+  ],
+  "title": "EvaluationReport",
+  "type": "object"
+}

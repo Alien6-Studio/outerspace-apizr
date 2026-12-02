@@ -8,6 +8,12 @@ from apizr.editor_contracts.model import (
     EditorResponse,
     EngineCapabilities,
 )
+from apizr.evaluation.model import (
+    EvaluationReport,
+    EvaluationSpec,
+    RankedPredictions,
+    RankingJudgments,
+)
 from apizr.experiment_requests import (
     ExperimentApprovalV1,
     ExperimentAuthorityV1,
@@ -37,6 +43,16 @@ from apizr.scientific_providers.contracts.selection import (
 
 def main() -> None:
     root = Path(__file__).resolve().parents[3] / "specs"
+    for name, model in (
+        ("evaluation-spec", EvaluationSpec),
+        ("evaluation-report", EvaluationReport),
+        ("ranked-predictions", RankedPredictions),
+        ("ranking-judgments", RankingJudgments),
+    ):
+        (root / f"apizr-{name}-v1.schema.json").write_text(
+            json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     for name, model in (
         ("provider-selection", ProviderSelection),
         ("scientific-providers", ProviderReport),
