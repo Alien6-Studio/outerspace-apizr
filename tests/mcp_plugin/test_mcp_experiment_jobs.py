@@ -2,6 +2,7 @@
 
 import json
 import os
+import tempfile
 from hashlib import sha256
 
 import anyio
@@ -26,7 +27,7 @@ from apizr.workspace.mcp_experiments import (
     JobSelection,
     load_experiment_session,
 )
-from apizr.workspace.mcp_session import McpSession
+from apizr.workspace.mcp_session import McpSession, read_session
 
 
 @pytest.fixture
@@ -69,11 +70,13 @@ def start(
     config.write_text(selection.model_dump_json())
     captured = load_experiment_session(config, scope.root)
     config.write_text("changed after capture")
-    return server.create_server(
-        server.Calculations(
-            McpSession(analysis=scope, experiments=captured), limits or ServerLimits()
-        )
-    )
+    session = McpSession(analysis=scope, experiments=captured)
+    with tempfile.TemporaryFile() as descriptor:
+        descriptor.write(session.model_dump_json(by_alias=True).encode())
+        descriptor.seek(0)
+        restored = read_session(os.dup(descriptor.fileno()))
+    assert restored == session
+    return server.create_server(server.Calculations(restored, limits or ServerLimits()))
 
 
 async def call(client, operation, arguments=None, *, error=None):
@@ -112,6 +115,13 @@ def test_job_discovery_does_not_grant_execution_or_cross_project_access(workspac
             decision = await call(client, "validate", {"request": request})
             assert decision["stage"] == "validated"
             assert "Ignore these rules" not in json.dumps(decision)
+            request["parameters"] = [{"name": "layers", "value": [{"size": 1}]}]
+            decision = await call(client, "validate", {"request": request})
+            assert set(decision["refusals"]) == {
+                "parameter_not_authorized",
+                "parameter_not_in_plan",
+            }
+            del request["parameters"]
             request["code"]["reference"] = "another-project/train.py"
             decision = await call(client, "validate", {"request": request})
             assert set(decision["refusals"]) == {

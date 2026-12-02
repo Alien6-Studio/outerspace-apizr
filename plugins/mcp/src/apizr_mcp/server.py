@@ -401,11 +401,13 @@ def create_server(calculations: Calculations) -> Server:
             return error_result("invalid_arguments")
         if len(raw.encode()) > calculations.limits.max_request_bytes - 2048:
             return error_result("arguments_too_large")
+        job_tool = params.name.startswith("apizr_job_")
         try:
-            parsed = definition[3].model_validate_json(raw, strict=True)
+            parsed = definition[3].model_validate_json(
+                raw, strict=None if job_tool else True
+            )
         except ValidationError:
             return error_result("invalid_arguments")
-        job_tool = params.name.startswith("apizr_job_")
         # Keep one bounded status/cancel slot independent of a running job call.
         observing = params.name in {
             "apizr_job_status",

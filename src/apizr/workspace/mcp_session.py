@@ -97,7 +97,9 @@ def read_session(descriptor: int) -> McpSession:
     data = json.loads(raw, object_pairs_hook=unique_object)
     # Preserve the read-only launcher wire format for already-installed plugins.
     session = (
-        McpSession.model_validate_json(raw, strict=True)
+        # Model classes define their own strict boundaries. A global override
+        # also changes validation of the Plan's recursive frozen JSON values.
+        McpSession.model_validate_json(raw)
         if isinstance(data, dict) and "analysis" in data
         else McpSession(analysis=Scope.model_validate_json(raw, strict=True))
     )
