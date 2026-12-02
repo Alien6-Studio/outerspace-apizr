@@ -154,7 +154,7 @@ def _splits(protocol, corpus):
     return tuple(splits), judgments, tasks
 
 
-def _experiment(root, source, model_files=()):
+def _experiment(root, source, model_files=(), *, timeout_ms=180000):
     script = root / "retriever.py"
     script.write_bytes(source + ENTRYPOINT.encode())
     os.environ["APIZR_CODERANK_WORKSPACE"] = str(root)
@@ -172,7 +172,7 @@ def _experiment(root, source, model_files=()):
             ),
         ),
         options=RunOptions(
-            timeout_ms=180000,
+            timeout_ms=timeout_ms,
             environment_names=("APIZR_CODERANK_WORKSPACE", "HF_HOME"),
             outputs=tuple(
                 OutputDeclaration(name=role, reference=f"{role}-rankings.json")
@@ -218,7 +218,10 @@ def evaluate(snapshot, work, *, protocol_path=HERE / "protocol.json", collect=_c
                 shutil.copyfile(artifact, target)
         print(f"Running {method} on {len(documents)} passages", flush=True)
         record = _experiment(
-            stage, code, model_files if method == "coderankembed" else ()
+            stage,
+            code,
+            model_files if method == "coderankembed" else (),
+            timeout_ms=protocol.get("experiment_timeout_ms", 180000),
         )
         sources[method] = record.run.subject.digest
         if method == "coderankembed":

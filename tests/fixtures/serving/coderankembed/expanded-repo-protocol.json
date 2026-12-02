@@ -1,0 +1,320 @@
+{
+  "class_methods": true,
+  "experiment_timeout_ms": 360000,
+  "repositories": {
+    "click": {
+      "repository": "https://github.com/pallets/click.git",
+      "tag": "8.4.2",
+      "revision": "b2e30a175449cfda909ee4fbf4a29a6a071cad53",
+      "files": [
+        "src/click/core.py",
+        "src/click/decorators.py",
+        "src/click/exceptions.py",
+        "src/click/formatting.py",
+        "src/click/globals.py",
+        "src/click/parser.py",
+        "src/click/shell_completion.py",
+        "src/click/termui.py",
+        "src/click/testing.py",
+        "src/click/types.py",
+        "src/click/utils.py"
+      ]
+    },
+    "packaging": {
+      "repository": "https://github.com/pypa/packaging.git",
+      "tag": "26.4",
+      "revision": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+      "files": [
+        "src/packaging/dependency_groups.py",
+        "src/packaging/direct_url.py",
+        "src/packaging/licenses/__init__.py",
+        "src/packaging/markers.py",
+        "src/packaging/metadata.py",
+        "src/packaging/pylock.py",
+        "src/packaging/requirements.py",
+        "src/packaging/specifiers.py",
+        "src/packaging/tags.py",
+        "src/packaging/utils.py",
+        "src/packaging/version.py"
+      ]
+    },
+    "requests": {
+      "repository": "https://github.com/psf/requests.git",
+      "tag": "v2.34.2",
+      "revision": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+      "files": [
+        "src/requests/api.py",
+        "src/requests/adapters.py",
+        "src/requests/auth.py",
+        "src/requests/cookies.py",
+        "src/requests/exceptions.py",
+        "src/requests/models.py",
+        "src/requests/sessions.py",
+        "src/requests/structures.py",
+        "src/requests/utils.py"
+      ]
+    },
+    "httpx": {
+      "repository": "https://github.com/encode/httpx.git",
+      "tag": "0.29.0",
+      "revision": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+      "files": [
+        "httpx/_api.py",
+        "httpx/_auth.py",
+        "httpx/_client.py",
+        "httpx/_config.py",
+        "httpx/_exceptions.py",
+        "httpx/_models.py",
+        "httpx/_multipart.py",
+        "httpx/_urls.py",
+        "httpx/_transports/default.py"
+      ]
+    },
+    "attrs": {
+      "repository": "https://github.com/python-attrs/attrs.git",
+      "tag": "26.1.0",
+      "revision": "7bfc49e9b22d5ba25b6e429524c3d49fee27cb36",
+      "files": [
+        "src/attr/_make.py",
+        "src/attr/_next_gen.py",
+        "src/attr/converters.py",
+        "src/attr/exceptions.py",
+        "src/attr/filters.py",
+        "src/attr/setters.py",
+        "src/attr/validators.py"
+      ]
+    }
+  },
+  "splits": {
+    "training": [
+      [
+        "split an argv string with unfinished shell quotes",
+        "click:src/click/shell_completion.py:split_arg_string"
+      ],
+      [
+        "decode the keyword list from distribution metadata",
+        "packaging:src/packaging/metadata.py:_parse_keywords"
+      ]
+    ],
+    "validation": [
+      [
+        "Attach basic account credentials to an outgoing Requests request",
+        "requests:src/requests/auth.py:HTTPBasicAuth"
+      ],
+      [
+        "Remove unnecessary escapes and then quote a URL using its permitted characters",
+        "requests:src/requests/utils.py:requote_uri"
+      ],
+      [
+        "Read all query values for one repeated URL parameter",
+        "httpx:httpx/_urls.py:QueryParams.get_list"
+      ],
+      [
+        "Close the async client and all of its transport pools",
+        "httpx:httpx/_client.py:AsyncClient.aclose"
+      ],
+      [
+        "Declare a typed attrs field with its default, checker and conversion options",
+        "attrs:src/attr/_next_gen.py:field"
+      ],
+      [
+        "Require the field value to satisfy a supplied regular expression",
+        "attrs:src/attr/validators.py:matches_re"
+      ]
+    ],
+    "final_test": [
+      [
+        "For Requests, register a transport adapter under a URL prefix",
+        "requests:src/requests/sessions.py:Session.mount"
+      ],
+      [
+        "For Requests, choose the installed adapter whose prefix matches the URL",
+        "requests:src/requests/sessions.py:Session.get_adapter"
+      ],
+      [
+        "In Requests, merge proxy and CA configuration from the process environment with invocation options",
+        "requests:src/requests/sessions.py:Session.merge_environment_settings"
+      ],
+      [
+        "In Requests, combine a session cookie jar, auth and defaults into one prepared request",
+        "requests:src/requests/sessions.py:Session.prepare_request"
+      ],
+      [
+        "In Requests, follow redirect responses and maintain the history of requests",
+        "requests:src/requests/sessions.py:SessionRedirectMixin.resolve_redirects"
+      ],
+      [
+        "In Requests, configure verification and explicit client certificates on a connection",
+        "requests:src/requests/adapters.py:HTTPAdapter.cert_verify"
+      ],
+      [
+        "Turn the underlying urllib3 response object into a Requests response",
+        "requests:src/requests/adapters.py:HTTPAdapter.build_response"
+      ],
+      [
+        "In Requests, encode files or form data and set the outgoing body headers",
+        "requests:src/requests/models.py:PreparedRequest.prepare_body"
+      ],
+      [
+        "In Requests, validate the address and append the encoded query arguments",
+        "requests:src/requests/models.py:PreparedRequest.prepare_url"
+      ],
+      [
+        "In Requests, iterate response body chunks while streaming is enabled",
+        "requests:src/requests/models.py:Response.iter_content"
+      ],
+      [
+        "In Requests, raise the client or server status exception on an unsuccessful response",
+        "requests:src/requests/models.py:Response.raise_for_status"
+      ],
+      [
+        "In Requests, extract response cookies into an existing cookie jar",
+        "requests:src/requests/cookies.py:extract_cookies_to_jar"
+      ],
+      [
+        "Construct a Requests cookie object from its name, value and defaults",
+        "requests:src/requests/cookies.py:create_cookie"
+      ],
+      [
+        "Maintain a Requests header mapping that preserves spelling and compares keys case insensitively",
+        "requests:src/requests/structures.py:CaseInsensitiveDict"
+      ],
+      [
+        "Guess a JSON byte stream encoding from its leading null bytes or byte order mark",
+        "requests:src/requests/utils.py:guess_json_utf"
+      ],
+      [
+        "In Requests, seek an outgoing payload back to its saved position before a resend",
+        "requests:src/requests/utils.py:rewind_body"
+      ],
+      [
+        "In HTTPX, build and send an asynchronous request with request-specific overrides",
+        "httpx:httpx/_client.py:AsyncClient.request"
+      ],
+      [
+        "In HTTPX, provide a context manager for reading the response body without buffering",
+        "httpx:httpx/_client.py:Client.stream"
+      ],
+      [
+        "In HTTPX, create a request while merging client-level headers, parameters and cookies",
+        "httpx:httpx/_client.py:BaseClient.build_request"
+      ],
+      [
+        "Compare the scheme, host and effective port of two URLs for redirect handling",
+        "httpx:httpx/_client.py:_same_origin"
+      ],
+      [
+        "In HTTPX, choose the transport matching the URL routing mounts",
+        "httpx:httpx/_client.py:Client._transport_for_url"
+      ],
+      [
+        "Represent separate connect, receive, send and pool waiting deadlines",
+        "httpx:httpx/_config.py:Timeout"
+      ],
+      [
+        "Configure the maximum number of pooled connections and the keepalive lifetime",
+        "httpx:httpx/_config.py:Limits"
+      ],
+      [
+        "In HTTPX, retrieve the individual values of a repeated response header",
+        "httpx:httpx/_models.py:Headers.get_list"
+      ],
+      [
+        "In HTTPX, raise the status exception for a response that is outside the success range",
+        "httpx:httpx/_models.py:Response.raise_for_status"
+      ],
+      [
+        "In HTTPX, asynchronously iterate decoded response body bytes in chunks",
+        "httpx:httpx/_models.py:Response.aiter_bytes"
+      ],
+      [
+        "In HTTPX, update the cookie store from a response and its request",
+        "httpx:httpx/_models.py:Cookies.extract_cookies"
+      ],
+      [
+        "Calculate the complete encoded multipart size, returning unknown for unseekable parts",
+        "httpx:httpx/_multipart.py:MultipartStream.get_content_length"
+      ],
+      [
+        "Copy an HTTPX URL while combining its existing query arguments with new values",
+        "httpx:httpx/_urls.py:URL.copy_merge_params"
+      ],
+      [
+        "Resolve a relative HTTPX URL against its base address",
+        "httpx:httpx/_urls.py:URL.join"
+      ],
+      [
+        "Send a request asynchronously through the HTTPX network transport and convert its response stream",
+        "httpx:httpx/_transports/default.py:AsyncHTTPTransport.handle_async_request"
+      ],
+      [
+        "Handle the HTTP digest challenge and retry the request with authentication",
+        "httpx:httpx/_auth.py:DigestAuth.auth_flow"
+      ],
+      [
+        "Decorate an annotated class and generate its initializer, comparisons and slots",
+        "attrs:src/attr/_next_gen.py:define"
+      ],
+      [
+        "Convert an attrs instance to a recursive mapping with retained collection types",
+        "attrs:src/attr/_next_gen.py:asdict"
+      ],
+      [
+        "Turn an attrs instance into a tuple of field values",
+        "attrs:src/attr/_next_gen.py:astuple"
+      ],
+      [
+        "Return a new attrs object with individual field values replaced",
+        "attrs:src/attr/_make.py:evolve"
+      ],
+      [
+        "Create an attrs class dynamically from a class name and field declarations",
+        "attrs:src/attr/_make.py:make_class"
+      ],
+      [
+        "Look up the declared attrs field descriptors by their names",
+        "attrs:src/attr/_make.py:fields_dict"
+      ],
+      [
+        "Represent a deferred factory for a field default, optionally with the instance",
+        "attrs:src/attr/_make.py:Factory"
+      ],
+      [
+        "Run all field validators of an existing attrs instance",
+        "attrs:src/attr/_make.py:validate"
+      ],
+      [
+        "Substitute a predefined value or factory output when conversion receives None",
+        "attrs:src/attr/converters.py:default_if_none"
+      ],
+      [
+        "Interpret common true or false literal spellings as a Python boolean",
+        "attrs:src/attr/converters.py:to_bool"
+      ],
+      [
+        "Create a predicate that drops nominated fields or value classes from serialization",
+        "attrs:src/attr/filters.py:exclude"
+      ],
+      [
+        "Raise an error when code attempts to assign a frozen attribute",
+        "attrs:src/attr/setters.py:frozen"
+      ],
+      [
+        "Validate each element of a collection as well as the entire field value",
+        "attrs:src/attr/validators.py:deep_iterable"
+      ],
+      [
+        "Check the key and value of each dictionary entry and optionally the mapping itself",
+        "attrs:src/attr/validators.py:deep_mapping"
+      ],
+      [
+        "Skip validation for None and apply the existing field validator to other values",
+        "attrs:src/attr/validators.py:optional"
+      ],
+      [
+        "Accept a field if any of the supplied validators accepts it",
+        "attrs:src/attr/validators.py:or_"
+      ]
+    ]
+  }
+}

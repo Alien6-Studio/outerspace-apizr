@@ -1,4 +1,4 @@
-"""Compare CodeRankEmbed and BM25 on one corpus from two pinned repositories."""
+"""Compare CodeRankEmbed and BM25 on a corpus from pinned repositories."""
 
 import argparse
 import ast
@@ -25,12 +25,23 @@ def collect(protocol, sources):
             text = raw.decode("utf-8")
             for item in ast.parse(text).body:
                 if isinstance(item, DECLARATIONS):
-                    source = ast.get_source_segment(text, item)
-                    assert source is not None
-                    documents[f"{prefix}:{item.name}"] = "\n".join(
-                        source.splitlines()[:48]
-                    )[:3000]
+                    _passage(documents, text, f"{prefix}:{item.name}", item)
+                if protocol.get("class_methods") and isinstance(item, ast.ClassDef):
+                    for method in item.body:
+                        if isinstance(method, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            _passage(
+                                documents,
+                                text,
+                                f"{prefix}:{item.name}.{method.name}",
+                                method,
+                            )
     return documents, files
+
+
+def _passage(documents, text, identifier, item):
+    source = ast.get_source_segment(text, item)
+    assert source is not None
+    documents[identifier] = "\n".join(source.splitlines()[:48])[:3000]
 
 
 if __name__ == "__main__":
@@ -38,11 +49,14 @@ if __name__ == "__main__":
     parser.add_argument("--sources", required=True, type=Path)
     parser.add_argument("--snapshot", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path)
+    parser.add_argument(
+        "--protocol", type=Path, default=HERE / "multi-repo-protocol.json"
+    )
     args = parser.parse_args()
     evaluate = runpy.run_path(str(HERE / "benchmark.py"))["evaluate"]
     evaluate(
         args.snapshot.resolve(strict=True),
         args.work.resolve(),
-        protocol_path=HERE / "multi-repo-protocol.json",
+        protocol_path=args.protocol,
         collect=lambda protocol: collect(protocol, args.sources.resolve(strict=True)),
     )
