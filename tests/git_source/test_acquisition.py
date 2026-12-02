@@ -218,6 +218,11 @@ def test_incomplete_or_unsafe_sources_refused(remote, tls, scratch, kind, code):
     with pytest.raises(GitSourceError, match=code):
         with authorized_snapshot(url, "main", ca_file=tls[0]):
             pytest.fail("accepted")
+    with authorized_snapshot(url, "main", subdir="service", ca_file=tls[0]) as snapshot:
+        assert sorted(path.name for path in snapshot.root.parent.iterdir()) == [
+            "service"
+        ]
+        assert (snapshot.root / "calculator.py").is_file()
 
 
 def test_no_config_hooks_filters_or_project_execution(

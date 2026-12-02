@@ -15,6 +15,7 @@ ENTRYPOINTS = {
             "editor",
             "telemetry",
             "scan",
+            "catalog",
             "ci",
             "graph",
             "readiness",

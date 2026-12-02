@@ -59,8 +59,20 @@ def _resolve(advertisement: bytes, reference: str) -> str:
     return candidates[0]
 
 
-def _export(runner: GitRunner, commit: str, destination: Path) -> None:
-    listing = runner.run(["--git-dir=objects.git", "ls-tree", "-rlz", commit])
+def _export(
+    runner: GitRunner, commit: str, destination: Path, selected: PurePosixPath
+) -> None:
+    arguments = [
+        "--git-dir=objects.git",
+        "--literal-pathspecs",
+        "ls-tree",
+        "-rlz",
+        "--full-tree",
+        commit,
+    ]
+    if selected != PurePosixPath("."):
+        arguments.extend(("--", selected.as_posix()))
+    listing = runner.run(arguments)
     entries: list[tuple[str, int, PurePosixPath]] = []
     total = 0
     for record in listing.split(b"\0"):
@@ -76,6 +88,8 @@ def _export(runner: GitRunner, commit: str, destination: Path) -> None:
         if mode not in ("100644", "100755") or kind != "blob" or not OID.fullmatch(oid):
             raise GitSourceError("git_invalid_tree")
         path = relative_path(name.decode("utf-8"))
+        if not path.is_relative_to(selected):
+            raise GitSourceError("git_invalid_tree")
         length = int(size)
         total += length
         entries.append((oid, length, path))
@@ -240,7 +254,7 @@ def acquire_snapshot(
             if not OID.fullmatch(commit):
                 raise GitSourceError("git_invalid_commit")
             snapshot = work / "snapshot"
-            _export(runner, commit, snapshot)
+            _export(runner, commit, snapshot, selected)
             root = snapshot.joinpath(*selected.parts)
             if not root.is_dir():
                 raise GitSourceError("git_subdir_not_found")

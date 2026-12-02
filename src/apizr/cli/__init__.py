@@ -24,6 +24,7 @@ COMMAND_TARGETS: dict[str, tuple[str, str]] = {
     "repository-readiness": ("apizr.cli.commands.repository_readiness", "main"),
     "graph": ("apizr.cli.commands.graph", "main"),
     "scan": ("apizr.cli.commands.scan", "main"),
+    "catalog": ("apizr.cli.commands.catalog", "main"),
     "execute": ("apizr.cli.commands.execute", "main"),
     "inspect": ("apizr.cli.commands.inspect", "main"),
     "experiment": ("apizr.cli.commands.experiment", "main"),

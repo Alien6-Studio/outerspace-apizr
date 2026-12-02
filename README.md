@@ -259,6 +259,34 @@ temporary disk space for the snapshot. Allocate at least the declared
 `minimum_memory_bytes` in the deployment. The model loader runs as trusted
 code. The profile supports CPU and request-only cancellation.
 
+### Search a local catalog of repository capabilities
+
+`apizr catalog refresh` acquires an exact Git commit and derives descriptors
+from Catalog v1, Graph v1 and Repository Readiness v1. The operator policy
+must grant `git.fetch` and `source.analyze` for the supplied URL, commit and
+subdirectory. Use a private index directory whose parent already exists.
+`--source-root` selects Python roots within the granted subdirectory.
+
+```sh
+apizr catalog refresh ./capability-index --git REPOSITORY --ref COMMIT \
+  --subdir SUBDIR --operator-policy operator.json
+apizr catalog search ./capability-index --query 'stream a response' \
+  --operator-policy operator.json
+apizr catalog remove ./capability-index --git REPOSITORY --ref COMMIT \
+  --subdir SUBDIR --operator-policy operator.json
+```
+
+Search and removal work offline with `source.analyze` grants. Search can
+filter by repository, commit, subdirectory, local capability ID, descriptor
+SHA-256 or readiness. Omit the query for structured lookup. A refresh
+replaces the revision for the selected repository and subdirectory. Moving
+that entry to another commit requires analysis grants for both revisions.
+
+Each descriptor preserves static declaration evidence and the existing Graph
+evidence for dependencies. The inferred readiness state describes the
+analysis policy. An optional `--license` records a license declaration made
+by the operator. [Qualification on pinned Requests and HTTPX](tests/fixtures/capability-catalog/qualification.json)
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

@@ -1,0 +1,109 @@
+{
+  "acquisitions": [
+    {
+      "changed": true,
+      "descriptors": 63,
+      "revision": {
+        "commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+        "repository": "https://github.com/psf/requests.git",
+        "subdir": "src/requests"
+      }
+    },
+    {
+      "changed": true,
+      "descriptors": 66,
+      "revision": {
+        "commit": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+        "repository": "https://github.com/encode/httpx.git",
+        "subdir": "httpx"
+      }
+    }
+  ],
+  "clean_core_wheel": {
+    "installed_distributions": [
+      "annotated-types",
+      "outerspace-apizr",
+      "pydantic",
+      "pydantic_core",
+      "typing-inspection",
+      "typing_extensions"
+    ],
+    "ml_modules_absent": [
+      "torch",
+      "transformers",
+      "huggingface_hub"
+    ],
+    "offline_search_hits": 5,
+    "python": "3.11.14"
+  },
+  "corruption_refused": true,
+  "exact_deletion_idempotent": true,
+  "exact_lookup": [
+    {
+      "id": {
+        "algorithm": "sha256",
+        "value": "152a667e5cd917e87b1e016dbd44a58045bf9b8139f763dabb17f12de162895f"
+      },
+      "license": {
+        "evidence": "declared",
+        "expression": "Apache-2.0"
+      },
+      "local_id": "python:help:main",
+      "revision": {
+        "commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+        "repository": "https://github.com/psf/requests.git",
+        "subdir": "src/requests"
+      },
+      "source_digest": {
+        "algorithm": "sha256",
+        "value": "723519bb1884da18d84f6b2fb78f7ebf7fb57f732070b6025ae071dac6a2d179"
+      },
+      "source_path": "help.py",
+      "span": {
+        "end_line": 130,
+        "line": 128,
+        "module": "help",
+        "symbol": "main"
+      }
+    },
+    {
+      "id": {
+        "algorithm": "sha256",
+        "value": "6e62812f34a7f269b840b9cd666e93a9002a5c4b3cb3c892b83b152c64ec82d4"
+      },
+      "license": {
+        "evidence": "declared",
+        "expression": "BSD-3-Clause"
+      },
+      "local_id": "python:_main:main",
+      "revision": {
+        "commit": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+        "repository": "https://github.com/encode/httpx.git",
+        "subdir": "httpx"
+      },
+      "source_digest": {
+        "algorithm": "sha256",
+        "value": "0a0f4631a6e24d3fecc1a0df5202118ad4b0c4b44c4b05033a6ecb7521aa940e"
+      },
+      "source_path": "_main.py",
+      "span": {
+        "end_line": 506,
+        "line": 452,
+        "module": "_main",
+        "symbol": "main"
+      }
+    }
+  ],
+  "git_unavailable_during_lookup": true,
+  "index_payload_sha256": "8da98063463f4e96409babbadef914fe1ce070da916a7ce2a882c2b01d60e70f",
+  "offline_lexical_repositories": [
+    "https://github.com/psf/requests.git",
+    "https://github.com/encode/httpx.git"
+  ],
+  "offline_restricted_repositories": [
+    "https://github.com/psf/requests.git"
+  ],
+  "overlapping_symbol": "main",
+  "schema_version": "apizr.capability-catalog-qualification/v1",
+  "unauthorized_deletion_refused": true
+}

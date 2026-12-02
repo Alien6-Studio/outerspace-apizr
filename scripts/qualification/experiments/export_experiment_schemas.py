@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from apizr.capability_catalog import CapabilityDescriptor, CapabilityIndex
 from apizr.editor_contracts.model import (
     EditorRequest,
     EditorResponse,
@@ -74,6 +75,8 @@ def main() -> None:
         ("evaluation-report", EvaluationReport),
         ("ranked-predictions", RankedPredictions),
         ("ranking-judgments", RankingJudgments),
+        ("capability-descriptor", CapabilityDescriptor),
+        ("capability-index", CapabilityIndex),
     ):
         (root / f"apizr-{name}-v1.schema.json").write_text(
             json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",

@@ -14,6 +14,12 @@ responsibility = "Private experiments; no supported public API or CLI contract."
 kind = "domain"
 responsibility = "Typed, static Capability IR v1; independent of legacy generation."
 
+[packages."capability_catalog"]
+kind = "domain"
+responsibility = "Portable descriptors projected from validated repository evidence, an authorized local index, and deterministic offline lexical lookup."
+allowed_internal_imports = ["apizr.capability_catalog", "apizr.capabilities", "apizr.contracts.analysis", "apizr.contracts.json", "apizr.contracts.json_budget", "apizr.graph", "apizr.readiness", "apizr.repository", "apizr.repository_readiness", "apizr.workspace.files", "apizr.workspace.operator_policy"]
+allowed_external_imports = ["pydantic"]
+
 [packages."ci"]
 kind = "domain"
 responsibility = "Forge-neutral static CI operations and their portable result contract."
