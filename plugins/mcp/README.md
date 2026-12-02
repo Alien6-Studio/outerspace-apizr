@@ -1,5 +1,7 @@
 # Apizr MCP plugin
 
+<!-- apizr-development: 0.5.0 -->
+
 Let an MCP client inspect your Python project and review recorded experiments.
 Analysis reads your source without running its functions.
 

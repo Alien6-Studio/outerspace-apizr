@@ -1,5 +1,7 @@
 # Apizr OCI plugin
 
+<!-- apizr-development: 0.5.0 -->
+
 Build a container image from your generated REST or MCP service, then publish
 it to a registry when you are ready to share it.
 

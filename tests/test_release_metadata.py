@@ -2,6 +2,7 @@
 
 import io
 import json
+import re
 import shutil
 import tarfile
 import zipfile
@@ -40,7 +41,13 @@ def release(source):
         )
     docker = root / "Dockerfile"
     docker.write_text(
-        docker.read_text().replace("ARG SOURCE_REF=0.4.6", "ARG SOURCE_REF=v0.4.6")
+        re.sub(
+            r"^ARG SOURCE_REF=.*$",
+            "ARG SOURCE_REF=v0.4.6",
+            docker.read_text(),
+            count=1,
+            flags=re.M,
+        )
     )
     return root
 
@@ -87,6 +94,28 @@ def test_inherited_version_is_explicit_and_never_publishable(development):
             gate.check(development, ref=ref)
     with pytest.raises(ValueError, match="Development metadata marker"):
         gate.check(development, release=True, ref="refs/heads/0.4.6")
+
+
+def test_suffixed_development_ref_is_qualified_without_release_metadata(development):
+    policy = development / gate.POLICY
+    policy.write_text(
+        policy.read_text().replace(
+            'version="0.4.6"\n[development]\nbranch="0.4.6"',
+            'version="0.4.6"\nstatus="development"\nstable_version="0.4.5"\n[development]\nbranch="0.4.6-dev"',
+        )
+    )
+    docker = development / "Dockerfile"
+    docker.write_text(
+        docker.read_text().replace("ARG SOURCE_REF=0.4.6", "ARG SOURCE_REF=0.4.6-dev")
+    )
+    ref = "refs/heads/0.4.6-dev"
+    result = gate.check(development, ref=ref)
+    assert result["target_version"] == "0.4.6" and result["version"] == "0.4.5"
+    assert result["mode"] == "development" and not result["release_metadata_ready"]
+    with pytest.raises(ValueError, match="Development metadata marker"):
+        gate.check(development, release=True, ref=ref)
+    with pytest.raises(ValueError, match="Development metadata marker"):
+        gate.check(development, ref="refs/tags/v0.4.6")
 
 
 def test_missing_development_marker_is_not_an_implicit_exception(development):

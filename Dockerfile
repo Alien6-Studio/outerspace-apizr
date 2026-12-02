@@ -16,7 +16,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-ARG SOURCE_REF=v0.4.6
+ARG SOURCE_REF=0.5.0-dev
 ARG SOURCE_COMMIT
 RUN git clone --depth 1 --branch "$SOURCE_REF" https://github.com/Alien6-Studio/outerspace-apizr . \
     && if [ -n "$SOURCE_COMMIT" ]; then test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"; fi

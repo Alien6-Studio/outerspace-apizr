@@ -15,7 +15,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-release = tomllib.loads((ROOT / "policy/release-metadata.toml").read_text())["release"]
+policy = tomllib.loads((ROOT / "policy/release-metadata.toml").read_text())
+release = policy["release"]
+DEVELOPMENT = policy.get("development")
 STATE = {
     "target_version": release["version"],
     "stable_release": release["stable_version"],
@@ -23,6 +25,7 @@ STATE = {
 }
 STABLE = STATE["stable_release"]
 TARGET = STATE["target_version"]
+INSTALL_VERSION = DEVELOPMENT["published_version"] if DEVELOPMENT else TARGET
 
 README = (ROOT / "README.md").read_text()
 PACKAGING_READMES = {
@@ -36,8 +39,15 @@ VERSIONED_SURFACES = {
 
 
 def test_release_state_is_coherent():
-    assert STATE["status"] in {"stable", "release-candidate"}
+    assert STATE["status"] in {"stable", "release-candidate", "development"}
     version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    if STATE["status"] == "development":
+        assert DEVELOPMENT and STABLE != TARGET
+        assert DEVELOPMENT["branch"] in {TARGET, TARGET + "-dev"}
+        assert version == DEVELOPMENT["package_version"] and version != TARGET
+        assert INSTALL_VERSION == STABLE
+        return
+    assert DEVELOPMENT is None
     assert TARGET == version
     if STATE["status"] == "stable":
         assert STABLE == TARGET
@@ -45,20 +55,20 @@ def test_release_state_is_coherent():
         assert STABLE != TARGET
 
 
-def test_forge_defaults_pin_the_prepared_target_release():
+def test_forge_defaults_pin_the_install_version():
     action = yaml.safe_load((ROOT / "action.yml").read_text())
-    assert action["inputs"]["apizr-version"]["default"] == TARGET
+    assert action["inputs"]["apizr-version"]["default"] == INSTALL_VERSION
     header, _ = yaml.safe_load_all((ROOT / "templates/apizr.yml").read_text())
-    assert header["spec"]["inputs"]["apizr-version"]["default"] == TARGET
+    assert header["spec"]["inputs"]["apizr-version"]["default"] == INSTALL_VERSION
 
 
 def test_install_surfaces_follow_prepared_and_recorded_release_identities():
-    install = f"uv tool install outerspace-apizr=={TARGET}"
+    install = f"uv tool install outerspace-apizr=={INSTALL_VERSION}"
     assert install in README
     assert "development branch" not in README
     tape = (ROOT / "tests/fixtures/qualified-guides/uv-install.tape").read_text()
     assert install in tape
-    assert f"assets/videos/uv-install-{TARGET}.gif" in README
+    assert f"assets/videos/uv-install-{INSTALL_VERSION}.gif" in README
 
 
 def test_security_policy_names_the_current_line():

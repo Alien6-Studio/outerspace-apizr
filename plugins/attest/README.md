@@ -1,5 +1,7 @@
 # Apizr Attest plugin
 
+<!-- apizr-development: 0.5.0 -->
+
 Deliver a service image with a signed, timestamped record that the recipient
 can verify.
 

@@ -1,5 +1,7 @@
 # OuterSpace Apizr
 
+<!-- apizr-development: 0.5.0 -->
+
 Turn existing Python functions into REST APIs or MCP tools. Inspect training
 scripts and notebooks, record experiments, and compare their results.
 

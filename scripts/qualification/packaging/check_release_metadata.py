@@ -94,26 +94,35 @@ def check(root=ROOT, *, release=False, ref=None):
     policy = tomllib.loads((root / POLICY).read_text())
     if policy.get("schema_version") != 1:
         raise ValueError("Unsupported release metadata policy")
-    target = policy["release"]["version"]
+    release_policy = policy["release"]
+    target = release_policy["version"]
     if re.fullmatch(VERSION, target) is None:
         raise ValueError("Invalid release metadata version")
     version = tomllib.loads((root / "pyproject.toml").read_text())["project"]["version"]
     development = policy.get("development")
     if development:
+        branch = development["branch"]
+        public = development["published_version"]
         if (
             release
-            or (ref or reference(root)) != "refs/heads/" + development["branch"]
+            or (ref or reference(root)) != "refs/heads/" + branch
             or version != development["package_version"]
             or version == target
-            or development["branch"] != target
+            or branch not in {target, target + "-dev"}
             or not development.get("reason")
+            or (
+                branch.endswith("-dev")
+                and (
+                    release_policy.get("status") != "development"
+                    or release_policy.get("stable_version") != public
+                )
+            )
         ):
             raise ValueError(
                 "Development metadata marker cannot authorize this release/ref/version"
             )
-        public = development["published_version"]
     else:
-        if version != target:
+        if version != target or release_policy.get("status") == "development":
             raise ValueError("Release metadata disagrees with pyproject.toml")
         public = version
     errors, descriptions = [], []
@@ -172,7 +181,9 @@ def check(root=ROOT, *, release=False, ref=None):
         for branch in re.findall(
             re.escape(REPOSITORY) + r"/(?:tree|blob)/([^/]+)/", text
         ):
-            if branch != "v" + public and not (development and branch == target):
+            if branch != "v" + public and not (
+                development and branch == development["branch"]
+            ):
                 # Immutable illustration/demo source commits are historical assets.
                 if not re.fullmatch(r"[0-9a-f]{40}", branch):
                     errors.append(f"{name}: source link must use immutable v{public}")
@@ -211,7 +222,7 @@ def check(root=ROOT, *, release=False, ref=None):
     if match is None or match[1] != public:
         errors.append("templates/apizr.yml: stale apizr-version default")
     docker = (root / "Dockerfile").read_text()
-    expected_ref = target if development else "v" + version
+    expected_ref = development["branch"] if development else "v" + version
     if (
         re.findall(r"^ARG SOURCE_REF=(.+)$", docker, re.M) != [expected_ref]
         or '--branch "$SOURCE_REF"' not in docker

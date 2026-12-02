@@ -1,6 +1,12 @@
 schema_version = 1
 
 [release]
-version = "0.4.6"
-status = "stable"
+version = "0.5.0"
+status = "development"
 stable_version = "0.4.6"
+
+[development]
+branch = "0.5.0-dev"
+package_version = "0.4.6"
+published_version = "0.4.6"
+reason = "Qualify the 0.5.0 development branch with inherited package versions until the coordinated release metadata freeze."
