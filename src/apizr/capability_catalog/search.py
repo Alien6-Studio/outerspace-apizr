@@ -38,7 +38,7 @@ def _tokens(text: str) -> list[str]:
     return _TOKEN.findall(_CAMEL.sub(r"\1 \2", text).casefold())
 
 
-def _terms(item: CapabilityDescriptor) -> list[str]:
+def descriptor_text(item: CapabilityDescriptor) -> str:
     signature = item.signature
     fields = [item.span.module, item.span.symbol, item.description or ""]
     for parameter in signature.parameters:
@@ -47,7 +47,7 @@ def _terms(item: CapabilityDescriptor) -> list[str]:
             fields.append(parameter.annotation.declared)
     if signature.returns.annotation is not None:
         fields.append(signature.returns.annotation.declared)
-    return _tokens(" ".join(fields)[:8192])
+    return " ".join(fields)[:8192]
 
 
 def _eligible(
@@ -90,15 +90,27 @@ def search(
                 key=lambda item: (*item.revision.slot, item.local_id),
             )
         )
-    terms = sorted(set(_tokens(query.text)))
+    scores = lexical_scores(candidates, query.text)
+    return tuple(
+        SearchHit(descriptor=item, score=score)
+        for score, item in nsmallest(
+            query.limit, scores, key=lambda pair: (-pair[0], pair[1].id.value)
+        )
+    )
+
+
+def lexical_scores(
+    candidates: Iterable[CapabilityDescriptor], text: str
+) -> list[tuple[float, CapabilityDescriptor]]:
+    terms = sorted(set(_tokens(text)))
     if not terms:
-        return ()
+        return []
     vectors = []
     frequencies: Counter[str] = Counter()
     num_documents = total_length = 0
     selected = set(terms)
     for item in candidates:
-        tokens = _terms(item)
+        tokens = _tokens(descriptor_text(item))
         num_documents += 1
         total_length += len(tokens)
         counts = Counter(token for token in tokens if token in selected)
@@ -106,7 +118,7 @@ def search(
             frequencies.update(counts.keys())
             vectors.append((item, len(tokens), counts))
     if not vectors:
-        return ()
+        return []
     mean = total_length / num_documents
     weights = {
         term: math.log1p((num_documents - count + 0.5) / (count + 0.5))
@@ -121,9 +133,4 @@ def search(
             if term in counts
         )
         scores.append((score, item))
-    return tuple(
-        SearchHit(descriptor=item, score=score)
-        for score, item in nsmallest(
-            query.limit, scores, key=lambda pair: (-pair[0], pair[1].id.value)
-        )
-    )
+    return scores

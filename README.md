@@ -287,6 +287,24 @@ evidence for dependencies. The inferred readiness state describes the
 analysis policy. An optional `--license` records a license declaration made
 by the operator. [Qualification on pinned Requests and HTTPX](https://github.com/Alien6-Studio/outerspace-apizr/blob/71a175e478c9069239cdac7eed6fa7cabb46ee2a/tests/fixtures/capability-catalog/qualification.json)
 
+For optional hybrid search, use `apizr catalog embedding-input` to export the
+granted capability texts. An external encoder produces a document vector
+bank, a profile that pins that bank and a vector for the exact query.
+
+```sh
+apizr catalog embedding-input ./capability-index --operator-policy operator.json > input.json
+apizr catalog search ./capability-index --query 'stream a response' \
+  --operator-policy operator.json --semantic-profile profile.json \
+  --document-embeddings documents.json --query-embedding query.json
+```
+
+Select the profile from a trusted encoder. The core verifies the bank digest,
+catalog scope, document text digests, model identity, dimensions and query
+hash. Results report the BM25 and cosine scores alongside the fused rank score.
+Readiness and execution permissions retain their original meaning. The search
+command processes local files and keeps the encoder out of the core wheel.
+[Semantic retrieval qualification](https://github.com/Alien6-Studio/outerspace-apizr/issues/380)
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

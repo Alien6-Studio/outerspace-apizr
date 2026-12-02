@@ -4,6 +4,13 @@ import json
 from pathlib import Path
 
 from apizr.capability_catalog import CapabilityDescriptor, CapabilityIndex
+from apizr.capability_catalog.embeddings import (
+    DocumentEmbeddings,
+    EmbeddingInput,
+    EmbeddingProfile,
+    EmbeddingProvider,
+    QueryEmbedding,
+)
 from apizr.editor_contracts.model import (
     EditorRequest,
     EditorResponse,
@@ -77,6 +84,11 @@ def main() -> None:
         ("ranking-judgments", RankingJudgments),
         ("capability-descriptor", CapabilityDescriptor),
         ("capability-index", CapabilityIndex),
+        ("embedding-provider", EmbeddingProvider),
+        ("embedding-profile", EmbeddingProfile),
+        ("embedding-input", EmbeddingInput),
+        ("document-embeddings", DocumentEmbeddings),
+        ("query-embedding", QueryEmbedding),
     ):
         (root / f"apizr-{name}-v1.schema.json").write_text(
             json.dumps(model.model_json_schema(), indent=2, ensure_ascii=False) + "\n",

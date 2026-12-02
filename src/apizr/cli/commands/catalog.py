@@ -16,6 +16,16 @@ from apizr.capability_catalog import (
     remove,
     search,
 )
+from apizr.capability_catalog.embeddings import (
+    DocumentEmbeddings,
+    EmbeddingProfile,
+    QueryEmbedding,
+    SemanticRefused,
+    exchange_bytes,
+    project_input,
+    read_exchange,
+)
+from apizr.capability_catalog.hybrid import SemanticIndex
 from apizr.cli.commands.git_source import add_git_arguments, input_root
 from apizr.contracts.json import encode
 from apizr.git_source import GitSourceError
@@ -64,7 +74,22 @@ def main(argv: Sequence[str]) -> int:
     lookup.add_argument("--local-id", help="Exact Catalog v1 capability ID")
     lookup.add_argument("--readiness", choices=tuple(item.value for item in State))
     lookup.add_argument("--limit", type=int, default=20)
-    for action in (update, discard, lookup):
+    lookup.add_argument(
+        "--semantic-profile",
+        type=Path,
+        help="Approved provider and document bank digest",
+    )
+    lookup.add_argument(
+        "--document-embeddings", type=Path, help="Bound document vectors"
+    )
+    lookup.add_argument(
+        "--query-embedding", type=Path, help="Vector bound to the exact --query text"
+    )
+    embedding_input = subcommands.add_parser(
+        "embedding-input",
+        help="Export granted capability texts for an external encoder",
+    )
+    for action in (update, discard, lookup, embedding_input):
         action.add_argument("index", type=Path, help="Private index directory")
         action.add_argument("--operator-policy", required=True, type=Path)
     args = parser.parse_args(argv)
@@ -72,6 +97,11 @@ def main(argv: Sequence[str]) -> int:
         parser.error("catalog refresh requires --git and --ref with a full commit SHA")
 
     try:
+        if args.command == "embedding-input":
+            authority = load_operator_policy(args.operator_policy)
+            inputs = project_input(admitted_repositories(args.index, policy=authority))
+            sys.stdout.buffer.write(exchange_bytes(inputs))
+            return 0
         if args.command == "search":
             query = SearchQuery(
                 text=args.query,
@@ -84,8 +114,36 @@ def main(argv: Sequence[str]) -> int:
                 limit=args.limit,
             )
             authority = load_operator_policy(args.operator_policy)
-            hits = search(admitted_repositories(args.index, policy=authority), query)
-            result = {"hits": [item.model_dump(mode="json") for item in hits]}
+            repositories = admitted_repositories(args.index, policy=authority)
+            paths = (
+                args.semantic_profile,
+                args.document_embeddings,
+                args.query_embedding,
+            )
+            if any(path is not None for path in paths):
+                if (
+                    not all(path is not None for path in paths)
+                    or not query.text.strip()
+                ):
+                    raise SemanticRefused("semantic_inputs_required")
+                profile = read_exchange(args.semantic_profile, EmbeddingProfile)
+                bank = read_exchange(
+                    args.document_embeddings,
+                    DocumentEmbeddings,
+                    expected=profile.document_bank_sha256,
+                )
+                embedding = read_exchange(args.query_embedding, QueryEmbedding)
+                if bank.provider != profile.provider:
+                    raise SemanticRefused("semantic_provider_mismatch")
+                ranked = SemanticIndex(repositories, bank).search(query, embedding)
+                result = {
+                    "ranking": "rrf-v1",
+                    "provider": profile.provider.model_dump(mode="json"),
+                    "hits": [item.model_dump(mode="json") for item in ranked],
+                }
+            else:
+                hits = search(repositories, query)
+                result = {"hits": [item.model_dump(mode="json") for item in hits]}
         else:
             revision = RepositoryRevision(
                 repository=args.git,
@@ -128,6 +186,8 @@ def main(argv: Sequence[str]) -> int:
     except AuthorizationDenied as error:
         print(error.decision.model_dump_json(by_alias=True), file=sys.stderr)
     except GitSourceError as error:
+        print(json.dumps({"code": str(error)}), file=sys.stderr)
+    except SemanticRefused as error:
         print(json.dumps({"code": str(error)}), file=sys.stderr)
     except (OSError, ValueError, RecursionError):
         print(json.dumps({"code": "catalog_invalid_input_or_index"}), file=sys.stderr)

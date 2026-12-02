@@ -1,0 +1,72 @@
+{
+  "documents": 453,
+  "environment": {
+    "architecture": "arm64",
+    "python": "3.11.14",
+    "system": "Darwin"
+  },
+  "metrics": {
+    "bm25": {
+      "mrr@10": 0.6511656746031745,
+      "ndcg@10": 0.7054967450636256,
+      "recall@1": 0.53125,
+      "recall@10": 0.875,
+      "recall@5": 0.78125
+    },
+    "hybrid": {
+      "mrr@10": 0.7778645833333334,
+      "ndcg@10": 0.8313288312108877,
+      "recall@1": 0.65625,
+      "recall@10": 1.0,
+      "recall@5": 0.875
+    },
+    "semantic": {
+      "mrr@10": 0.8802083333333333,
+      "ndcg@10": 0.9028996643973242,
+      "recall@1": 0.8125,
+      "recall@10": 0.96875,
+      "recall@5": 0.96875
+    }
+  },
+  "offline_cli_verified": true,
+  "profile": {
+    "document_bank_sha256": {
+      "algorithm": "sha256",
+      "value": "2083eddc359eedb5d560ed85f357a7b77777975e2145f5421ee78d383ea949f4"
+    },
+    "provider": {
+      "dimensions": 768,
+      "id": "coderankembed-cpu",
+      "max_batch_size": 8,
+      "model": "nomic-ai/CodeRankEmbed",
+      "normalization": "l2",
+      "query_latency_budget_ms": 120000,
+      "revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1",
+      "schema_version": "apizr.embedding-provider/v1",
+      "snapshot_sha256": {
+        "algorithm": "sha256",
+        "value": "1e81a4212b2678bbbd7b8552c02f721827544ca8df39f34221c8c7e2fa969e0d"
+      },
+      "text_format": "apizr.capability-text/v1",
+      "weights_sha256": {
+        "algorithm": "sha256",
+        "value": "827529bcd58aef0d9082e66eeff7e7d53a02f62bd005f841a26b3d3e2fb17ebe"
+      }
+    },
+    "schema_version": "apizr.embedding-profile/v1"
+  },
+  "protocol_sha256": "50884910b90a21e5cbf3f2f4002eb22a8ddd906fee1ae8dede6d008813efbb22",
+  "queries": 32,
+  "rankings_sha256": "8012f78b7d15edcabc461df5364bcb31481cd01d247bcfa58a5f00bde44db274",
+  "runtime": {
+    "document_bank_bytes": 7497138,
+    "model_load_and_document_encode_ms": 18672.261833,
+    "peak_process_rss_bytes": 1903362048,
+    "resident_median_ms": {
+      "bm25": 5.5801665,
+      "hybrid": 22.9769165,
+      "query_encoder": 18.9274795,
+      "semantic": 22.765125
+    }
+  }
+}
