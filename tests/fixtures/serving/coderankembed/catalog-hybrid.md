@@ -6,8 +6,9 @@ descriptors. The 32 authored queries each identify one intended capability.
 The repository revisions, exported descriptor digest, questions and targets
 were frozen before scoring. The evaluated checkpoint follows the local
 inventory in `model-manifest.json`. The catalog benchmark compares ranking
-methods and leaves model selection to issue #377.
+methods. The subsequent release selection uses the wider model comparison.
 [Frozen protocol](catalog-protocol.json) · [Evaluation](catalog-evaluation.json) · [Rankings](catalog-rankings.json)
+[0.5.0 selection](../../../../releases/0.5.0.md#reference-code-retriever)
 
 | Ranking | First | Top 5 | Top 10 | nDCG@10 |
 |---|---:|---:|---:|---:|

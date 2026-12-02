@@ -37,7 +37,8 @@ CodeRankEmbed did so on 5. In the first trial, BM25 returned one more
 Packaging target in the top five. The results describe authored queries on
 these exact revisions. The public repositories may have been represented in
 the checkpoint's pretraining data. The expanded replay produced byte-identical
-rankings. Model selection remains open.
+rankings. The wider model comparison informed the
+[0.5.0 selection](../../../../releases/0.5.0.md#reference-code-retriever).
 
 - [Two-repository protocol](multi-repo-protocol.json), [evaluation](multi-repo-evaluation.json) and [raw rankings](multi-repo-rankings.json)
 - [Expanded protocol](expanded-repo-protocol.json), [evaluation](expanded-repo-evaluation.json) and [raw rankings](expanded-repo-rankings.json)

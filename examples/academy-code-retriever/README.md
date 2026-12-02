@@ -114,8 +114,9 @@ characterizes these queries and annotations.
 The approved training job ran 40 epochs on 128 pairs. Pairwise training
 loss moved from 0.574250 to 0.572947. Replaying training produced identical
 [reranker bytes](recorded-reranker.json) in the measured environment. Validation kept cosine because
-its nDCG@10 matched the trained variant's. The Academy choice applies to
-this study. [Model selection for the release](https://github.com/Alien6-Studio/outerspace-apizr/issues/377)
+its nDCG@10 matched the trained variant's. The wider release comparison
+selected the same frozen checkpoint for the Code Retriever.
+[0.5.0 selection](../../releases/0.5.0.md#reference-code-retriever)
 
 The generated REST and MCP services reproduced the selected top ten for
 eight final-test probes. The first request took 79.3 ms over REST and 59.9 ms

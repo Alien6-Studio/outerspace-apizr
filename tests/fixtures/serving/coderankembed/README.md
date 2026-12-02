@@ -66,10 +66,10 @@ recorded macOS arm64 environment and the corpus in this fixture.
 
 `apizr generate rest` and `apizr generate mcp` emit the v2 profile for this
 checkpoint. Both bundles reproduced all 12 held-out Apizr rankings. This
-used a local qualification decision for the exact external version and the
-files observed by the evaluation Run. The recorded decision applies to a
-test target. CodeRankEmbed remains under evaluation for the release.
-[#377](https://github.com/Alien6-Studio/outerspace-apizr/issues/377)
+used a local qualification decision for the test target, bound to the exact
+external version and files observed by the evaluation Run. The release
+decision selects the same checkpoint as the reference Code Retriever.
+[0.5.0 selection](../../../../releases/0.5.0.md#reference-code-retriever)
 
 | Environment and mode | First response, median | Warm single, median | Warm batch of eight, median |
 |---|---:|---:|---:|
@@ -102,6 +102,12 @@ generator for these trusted CPU deployments.
 - [macOS profile](resident-darwin-arm64-profile.json) and [macOS measurements](resident-darwin-arm64.json)
 - [Linux profile](resident-linux-arm64-profile.json) and [Linux measurements](resident-linux-arm64.json)
 - [Local qualification decision](resident-qualification-decision.json) and [fresh OCI measurements](fresh-oci.json)
+
+A clean install of the hosted development core wheel regenerated the same
+macOS profile and reproduced all 12 held-out rankings over both transports.
+The replay records the wheel SHA-256, the same checkpoint and decision
+digests, and its own cold, warm and batch measurements.
+[Hosted-wheel replay](resident-darwin-arm64-hosted-replay.json) · [CI candidate](https://github.com/Alien6-Studio/outerspace-apizr/actions/runs/46893833740)
 
 ## Reproduce on macOS arm64
 
