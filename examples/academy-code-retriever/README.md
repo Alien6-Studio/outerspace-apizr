@@ -143,6 +143,23 @@ HTTP 401 without authentication. The qualification from publicly
 downloadable 0.5.0 candidate wheels remains tracked in #383.
 [Workflow artifact](https://github.com/Alien6-Studio/outerspace-apizr/actions/runs/46890277558/artifacts/15609025875) · [Ticket #383](https://github.com/Alien6-Studio/outerspace-apizr/issues/383)
 
+## Replay with local 0.5.0 wheels
+
+The coordinated 0.5.0 rehearsal verified nine archive checksums. Fresh
+environments installed its exact core and MCP wheels. Jupyter produced the
+same split manifest, and the frozen encoder reproduced the feature files
+byte for byte. The read-only LangGraph pass observed the admitted job.
+Explicit execution produced one retained Run and the same learned weights.
+All three methods reproduced their validation and final-test rankings.
+
+Validation kept cosine with a gain of 0.0000 against the predeclared 0.005
+threshold. On the final test its nDCG@10 was 0.9226. Generated REST and MCP
+returned the expected rankings for all eight probes. Local MLflow read back
+the same artifact and both loss metrics. The `versioned_local_replay` record
+retains the checksums, Run identities and transport timings. The remaining
+acceptance check runs from publicly accessible wheels.
+[Local rehearsal evidence](evidence.json) · [Ticket #383](https://github.com/Alien6-Studio/outerspace-apizr/issues/383)
+
 ## Responsibilities and sources
 
 The Python trainer fits the weights. Apizr binds the Plan, approved budget,
