@@ -72,7 +72,10 @@ def reference(root):
     if ref:
         return ref
     return subprocess.check_output(
-        ["git", "symbolic-ref", "--quiet", "HEAD"], cwd=root, text=True, timeout=10
+        ["git", "-c", f"safe.directory={root}", "symbolic-ref", "--quiet", "HEAD"],
+        cwd=root,
+        text=True,
+        timeout=10,
     ).strip()
 
 

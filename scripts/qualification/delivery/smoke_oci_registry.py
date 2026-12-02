@@ -42,6 +42,14 @@ def main():
         if candidate
         else []
     )
+    # Candidate checks in the container use the same event ref as the build.
+    # A pull request also needs its base ref when applying development policy.
+    candidate_ref = [
+        argument
+        for name in ("GITHUB_REF", "GITHUB_BASE_REF")
+        if candidate and name in os.environ
+        for argument in ("--env", f"{name}={os.environ[name]}")
+    ]
     if args.artifacts:
         args.attest = True
     args.output.mkdir(parents=True, exist_ok=False)
@@ -199,6 +207,7 @@ PY
                 "--mount",
                 f"type=bind,src={REPO},dst=/repo,readonly",
                 *mounts,
+                *candidate_ref,
                 "--entrypoint",
                 "sh",
                 image,
