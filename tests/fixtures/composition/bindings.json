@@ -1,0 +1,47 @@
+{
+  "schema_version": "apizr.composition-bindings/v1",
+  "bindings": [
+    {
+      "descriptor_id": {
+        "algorithm": "sha256",
+        "value": "0c281bc32c1c657a168cf1eeffab7730ad66e20668d896a5ae0b0f832191d20c"
+      },
+      "descriptor_sha256": {
+        "algorithm": "sha256",
+        "value": "179761aabe48e2617a0db6cfcb97bf1a037da627e2d68c6606cb4e660365f40b"
+      },
+      "parameter": "uri",
+      "module": "requests.utils",
+      "pin": "requests==2.34.2",
+      "effects": "pure",
+      "wheel_sha256": {
+        "algorithm": "sha256",
+        "value": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+      }
+    },
+    {
+      "descriptor_id": {
+        "algorithm": "sha256",
+        "value": "ee6e1bca687fd5f1d0b1e379467722be4a40606cfd6668fe2c64ae900d026819"
+      },
+      "descriptor_sha256": {
+        "algorithm": "sha256",
+        "value": "4744173fb73d440707e52bf3c2bb682bd105a2cd12c99d21eda794ac80a78638"
+      },
+      "parameter": "name",
+      "constants": [
+        {
+          "parameter": "validate",
+          "value": true
+        }
+      ],
+      "module": "packaging.utils",
+      "pin": "packaging==26.4",
+      "effects": "pure",
+      "wheel_sha256": {
+        "algorithm": "sha256",
+        "value": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      }
+    }
+  ]
+}

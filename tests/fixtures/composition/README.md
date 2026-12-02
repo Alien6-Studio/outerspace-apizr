@@ -19,33 +19,46 @@ as separate runtime dependencies.
 
 ## Compile a plan
 
-`apizr.composition-plan/v1` describes one string input, two distinct
-capabilities and one string output. The first step consumes the request.
-The second step consumes its output and returns the workflow result. The
-example binds `validate=true` as a reviewed Boolean argument. The capability
-IDs and exact descriptor digests come from the existing multi-repository
-catalog. [Plan](plan.json) · [Prototype compiler](prototype.py)
+`apizr.composition-plan/v1` connects two to sixteen distinct synchronous
+capabilities from at least two indexed Git repositories. The first step
+consumes the request, each subsequent step consumes the previous output,
+and the final step returns the workflow result. Edges carry strings,
+integers or booleans. The example binds `validate=true` as a reviewed
+Boolean argument. [Plan](plan.json) · [Plan schema](../../../specs/apizr-composition-plan-v1.schema.json)
+
+The operator supplies `apizr.composition-bindings/v1` independently of the
+plan. The bindings pin the approved calls and constants, their full catalog
+descriptor SHA-256, Python import module and wheel SHA-256. `effects: pure`
+records the operator's review of those calls. Catalog search gives the
+capability identity, and `apizr catalog embedding-input` supplies the exact
+descriptor digest for each admitted capability. The full catalog can contain
+descriptors outside the reviewed set.
+[Reviewed bindings](bindings.json) · [Bindings schema](../../../specs/apizr-composition-bindings-v1.schema.json)
 
 The compiler checks analysis grants for both exact revisions, verifies the
 reviewed descriptor and wheel digests, and compares each selected module
 with the catalog's source digest. It emits the Python adapter without
-importing either application package. Both bundles retain the plan and
-origin evidence as verified application resources. The output directory
-also contains the two admitted wheels for local installation.
+importing either application package. It checks the callable signatures in
+the matching wheel source and validates each connection. At runtime the
+adapter checks the exact scalar type of the input and of each return value.
+Both bundles retain the plan and origin evidence as verified application
+resources. The output directory contains `workflow.py` and the admitted
+wheels for local installation.
 [Repository compiler](../../../src/apizr/workspace/compiler.py) · [Wheel inspection](../../../src/apizr/workspace/application_dependencies.py)
 
-Replay with the [core wheel used in qualification](../serving/coderankembed/resident-darwin-arm64-hosted-replay.json),
-the [authorized catalog at the pinned revisions](../serving/coderankembed/catalog-hybrid.md)
-and the [same wheel bytes](../serving/coderankembed/resident-darwin-arm64-profile.json).
+Use a core wheel built from `0.5.0-dev`, the
+[authorized catalog at the pinned revisions](../serving/coderankembed/catalog-hybrid.md)
+and the [same package wheel bytes](../serving/coderankembed/resident-darwin-arm64-profile.json).
 When rebuilding the catalog, use `--license Apache-2.0` for Requests and
 leave the Packaging descriptor's optional license field unset to match the
-reviewed digests. Set `PYTHON` to the environment with the core wheel.
+reviewed digests.
 
 ```sh
-"$PYTHON" -I -B tests/fixtures/composition/prototype.py \
+apizr compose build \
   --plan tests/fixtures/composition/plan.json \
+  --bindings tests/fixtures/composition/bindings.json \
   --index "$INDEX" --operator-policy "$OPERATOR_POLICY" \
-  --wheelhouse "$WHEELHOUSE" --output "$OUTPUT"
+  --wheelhouse "$WHEELHOUSE" --output-dir "$OUTPUT"
 ```
 
 For standalone replay, install the transport requirements and the wheels
@@ -80,7 +93,7 @@ compiler refused the tested forward reference, changed descriptor, revoked
 repository grant, unreviewed callable, mismatched argument and changed
 wheel. Repeated compilation produced byte-identical artifacts.
 Reordering the two steps in a second plan changed the generated call order.
-[Recorded checks and digests](qualification.json)
+[Original prototype and installed CLI checks](qualification.json)
 
 The same two functions, wired as two LangGraph 1.2.25 nodes, produced the
 same three values. A static adapter packages this fixed sequence with the
@@ -89,7 +102,7 @@ conditional edges when a caller needs runtime orchestration. The prototype
 uses the static adapter for the fixed, synchronous sequence.
 [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 
-## Open work
+## Supported scope
 
 The selected functions depend on a module-level character set and exception
 in Requests, and on regular expressions and a `NewType` over `str` in
@@ -99,8 +112,9 @@ checks at import. The generated direct service imports reviewed code with
 the rights of the serving process.
 [Requests utility module](https://github.com/psf/requests/blob/6e83187b8feb273ed4c6cdab5efd8d54901dfab3/src/requests/utils.py) · [Requests initialization](https://github.com/psf/requests/blob/6e83187b8feb273ed4c6cdab5efd8d54901dfab3/src/requests/__init__.py) · [Packaging utility module](https://github.com/pypa/packaging/blob/19a13d0652ab358ac6be3f069a7fb2f1b304ac73/src/packaging/utils.py)
 
-The review is specific to these two callables and their packaged dependency
-closures. Extending it to other catalog entries requires an explicit review
-contract for executable bindings, compatible types, dependencies and
-effects. The prototype belongs to the research fixtures. A supported CLI
-and its release scope remain open in [#381](https://github.com/Alien6-Studio/outerspace-apizr/issues/381).
+The command supports explicit linear dataflow between reviewed, top-level
+functions with scalar signatures. It reads a plain Python module from each
+reviewed wheel and reuses the whole installed distribution at runtime.
+Function bodies, module initialization and transitive dependencies are part
+of the operator's review. DAGs, automatic source slicing and selection for
+execution remain outside the scope of this contract.

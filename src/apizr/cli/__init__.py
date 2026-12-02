@@ -25,6 +25,7 @@ COMMAND_TARGETS: dict[str, tuple[str, str]] = {
     "graph": ("apizr.cli.commands.graph", "main"),
     "scan": ("apizr.cli.commands.scan", "main"),
     "catalog": ("apizr.cli.commands.catalog", "main"),
+    "compose": ("apizr.cli.commands.compose", "main"),
     "execute": ("apizr.cli.commands.execute", "main"),
     "inspect": ("apizr.cli.commands.inspect", "main"),
     "experiment": ("apizr.cli.commands.experiment", "main"),
@@ -106,6 +107,9 @@ def _main(argv: Sequence[str] | None = None) -> int:
         print("Git adds --git URL --ref REF and a separate git.fetch grant.")
         print("Use --project apizr.toml for explicit local project configuration.")
         print("Discover: apizr scan ROOT [--source-root DIR] [--catalog]")
+        print(
+            "Compose reviewed capabilities across Git repositories: apizr compose build --help"
+        )
         print("Understand: apizr graph ROOT [--source-root DIR] [--graph]")
         print("Assess: apizr readiness ROOT [--policy READINESS.json] [--report]")
         print("Select: apizr expose plan ROOT --policy EXPOSURE.json [--plan]")

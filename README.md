@@ -305,6 +305,28 @@ Readiness and execution permissions retain their original meaning. The search
 command processes local files and keeps the encoder out of the core wheel.
 [Semantic retrieval qualification](https://github.com/Alien6-Studio/outerspace-apizr/issues/380)
 
+### Compose capabilities from several Git repositories
+
+Use `apizr compose build` to generate one Python workflow and its standalone
+REST and MCP interfaces. The plan orders two to sixteen synchronous
+capabilities from at least two indexed repositories. Each step passes a
+string, integer or boolean to the next step. A separate operator-reviewed
+file binds each selected callable and its fixed arguments to an exact catalog
+descriptor and a local wheel.
+
+```sh
+apizr compose build --plan composition.json --bindings reviewed-bindings.json \
+  --index ./capability-index --operator-policy operator.json \
+  --wheelhouse ./wheelhouse --output-dir ./composition-build
+```
+
+Compilation checks the source grants, descriptor and wheel digests, and
+the type of every connection. It writes the generated `workflow.py`, REST
+and MCP bundles, the admitted wheels and their provenance. The generated
+services run the reviewed packages with the host process's rights. Use the
+exact emitted wheels and a trusted runtime dependency closure.
+[Plan and bindings example](tests/fixtures/composition/README.md)
+
 ## Go further
 
 - [Track Python calls and Jupyter cells](https://apizr.outerspace.sh/getting-started/tracking/).

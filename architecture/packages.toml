@@ -38,6 +38,12 @@ responsibility = "CLI adapters: parse arguments, call core operations, present r
 kind = "domain"
 responsibility = "Deterministic client collections from verified retained REST bundles."
 
+[packages."composition"]
+kind = "domain"
+responsibility = "Validate typed workflows over operator-reviewed catalog callables, verify their local packaged source and reuse the offline Python, REST and MCP compiler."
+allowed_internal_imports = ["apizr.capabilities", "apizr.capability_catalog", "apizr.contracts", "apizr.exposure", "apizr.extension_runtime.protocol", "apizr.readiness", "apizr.repository", "apizr.repository_interfaces.output", "apizr.repository_readiness", "apizr.workspace"]
+allowed_external_imports = ["pydantic"]
+
 [packages."delivery_batch"]
 kind = "domain"
 responsibility = "Managed multi-destination delivery and explicit resume of an existing build."

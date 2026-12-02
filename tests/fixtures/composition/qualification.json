@@ -36,6 +36,32 @@
     "plan_sha256": "ad5cecadf24e71c8ec2cc47d591d2f1491de3dc5878485b0178b0b94ddc400ba",
     "schema_version": "apizr.composition-evidence/v1"
   },
+  "installed_cli": {
+    "adapter_sha256": "1db0a64d50f9cb44bdd40df9a5b465bce87f8d66db2f154b94112fab01f626b0",
+    "bindings_sha256": "aa7dc73ca9a7557a065fdfe16e450b314ef573f1c3d90170809a97fd3d90454a",
+    "byte_identical_rebuild": true,
+    "command": "apizr compose build",
+    "compiler_wheel": "outerspace_apizr-0.4.6-py3-none-any.whl",
+    "compiler_wheel_sha256": "73896faeba8a5a240eeb31cfc80c4eb53132295f507985cbe75a3703d8ae814b",
+    "plan_sha256": "ad5cecadf24e71c8ec2cc47d591d2f1491de3dc5878485b0178b0b94ddc400ba",
+    "platform": [
+      "Darwin",
+      "arm64",
+      "3.11.14"
+    ],
+    "standalone_runtime": true,
+    "transport_checks": {
+      "cases": {
+        "A-%42": "a-b",
+        "FOO_bar": "foo-bar",
+        "My%5FPkg..Name": "my-pkg-name"
+      },
+      "invalid_type": "REST 422 and MCP error",
+      "mcp": "matched",
+      "python": "matched",
+      "rest": "matched"
+    }
+  },
   "qualification": {
     "alternate_plan_changed_generated_call_order": true,
     "application_imports_blocked_during_compile": true,
