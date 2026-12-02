@@ -2,7 +2,7 @@
   "dependencies": {
     "@opencollection/schema": "0.15.0",
     "@usebruno/cli": "4.3.0",
-    "postman-cli": "1.87.0"
+    "postman-cli": "1.95.0"
   },
   "overrides": {
     "@usebruno/cli@4.3.0": {
