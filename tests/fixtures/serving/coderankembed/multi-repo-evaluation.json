@@ -1,0 +1,387 @@
+{
+  "corpus_files": {
+    "click:src/click/core.py": {
+      "sha256": "ad9cfbea284d4c5578636b31a771fe9bddc6c4bd9a703e4faacd08a1b12f9ae9"
+    },
+    "click:src/click/decorators.py": {
+      "sha256": "f5ed4d76ee2384601c3fa44674d3c0c005adb8ff6112ce044e9d6ede52a61f5a"
+    },
+    "click:src/click/exceptions.py": {
+      "sha256": "1ef498df81b86ae8ff6d8451f3e4fc094f09c2aff5f8e72c454e1ecdfa337849"
+    },
+    "click:src/click/formatting.py": {
+      "sha256": "f125b628692f8dfcfd43535b7a88cc1ee64137471f9d0243b389aa0cfea85e6b"
+    },
+    "click:src/click/globals.py": {
+      "sha256": "80cf8d87a0383341c1fd2824685e4ce2770618c0c773f7e51d7bbdfe88781845"
+    },
+    "click:src/click/parser.py": {
+      "sha256": "a09f9f53fde6bf1ba022e36d1da0804d9e7a9601261d18208c9892a84818ae30"
+    },
+    "click:src/click/shell_completion.py": {
+      "sha256": "e6d186639a55de6019d7bc53db73a7b8aad6ab3132c8b56dac9df49e95318e45"
+    },
+    "click:src/click/termui.py": {
+      "sha256": "567f5e866ad097ddb3dbfe91e1b5593ac1d423a8fc2eb4fcbb44733595290af6"
+    },
+    "click:src/click/testing.py": {
+      "sha256": "4bd23ea6ca409491f746f6495834282576fe3349eb0042735dc533ad55ec4f7e"
+    },
+    "click:src/click/types.py": {
+      "sha256": "f46e0307e9c18fea2603f5d6b18c1b4371fd064a47f36c098fe93120f49c2a60"
+    },
+    "click:src/click/utils.py": {
+      "sha256": "5f0ac3c4ecd4fffae71e7fabbc9989703ede71bca950a31e0c94118cdd85f8e0"
+    },
+    "packaging:src/packaging/dependency_groups.py": {
+      "sha256": "2e93125f81e523ed510ce054d64cfa2c41f676d82b5e3f57d259cd26bf97ca9b"
+    },
+    "packaging:src/packaging/direct_url.py": {
+      "sha256": "b1b0ad1a257afda1fad1fc6e7d965cd43ac1b5e4aded46134ba0f294e01b38ac"
+    },
+    "packaging:src/packaging/licenses/__init__.py": {
+      "sha256": "e0184dcd384af0043325511a6871eabf6d49ce92d74fa90da678e28456373cb0"
+    },
+    "packaging:src/packaging/markers.py": {
+      "sha256": "920c8f5e43283d12b43541e1dd70b4ddc4f5a1b3931b1709bac4857fc2bfb001"
+    },
+    "packaging:src/packaging/metadata.py": {
+      "sha256": "4b6f9d57e9a0cdd3072feea3b2335e5998ecf03d73d0692088f6dceb9ac8e15d"
+    },
+    "packaging:src/packaging/pylock.py": {
+      "sha256": "5973120664ee86063b0f6108f0388c701097e10e3a8f4d4e9511fb60b0905e9b"
+    },
+    "packaging:src/packaging/requirements.py": {
+      "sha256": "b1e2bf677652017106042dab243ce3ce4d88dbad3e9ceebb9abb20245ed49c01"
+    },
+    "packaging:src/packaging/specifiers.py": {
+      "sha256": "b47ebf492252df10f90527bb77561c97cedc0a087415a5bccd02c0347a206a2d"
+    },
+    "packaging:src/packaging/tags.py": {
+      "sha256": "fd10aeb10311d9cdaddd40c1041ed9ad13cdf022142e5fe0f2993b92dddf2fed"
+    },
+    "packaging:src/packaging/utils.py": {
+      "sha256": "8773e7b9e7a9edb162dfc197336f7eb5ccd683acf985e6cab8025c01c4adce9c"
+    },
+    "packaging:src/packaging/version.py": {
+      "sha256": "d3cd6d9d4b20aa3e85e6a768a3fdc4c799862055d3e16ad3c544e9495e54f859"
+    }
+  },
+  "corpus_sha256": "6d6aa4da59218fbc42d9da24d42dc8d3c126f6d7e757f0f4512f3754671e53d0",
+  "documents": 316,
+  "environment": {
+    "architecture": "arm64",
+    "packages": {
+      "einops": "0.8.2",
+      "safetensors": "0.8.0",
+      "torch": "2.15.0",
+      "transformers": "4.57.6"
+    },
+    "python": "3.11.14",
+    "system": "Darwin"
+  },
+  "evaluation": {
+    "bm25": {
+      "final_test": {
+        "candidate_digest": "cd7fb36e69f9673286fe33612a5274b5b44d9dfb341ee807db025815d390bfae",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.5652281746031746
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.6318433366976705
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.4375
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.6875
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.84375
+          }
+        ],
+        "partition": "final_test",
+        "plan_digest": "b3f7e27c5e573b27b232613e3797ab2537c32437382a3865f5956ea0aaeaa03a",
+        "query_count": 32,
+        "run_digest": "b39aaa22164f5a00ded96b3710a28fbb8ccd0dc54de5f9ee5f0c44d7fcc324dc",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "1d0d1d67fca119bbac29f1eb9622497d7d1557cd7da558f7c90d8f7051e7adab",
+        "split_digest": "7450f70677ea37ed5b1cb3045d72de77a7d32441481a59377f9aaba951c10277"
+      },
+      "validation": {
+        "candidate_digest": "2c7d1ba8da02eb61fd278750fd965950c930ae76439b752149676872f9478df9",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.4010416666666667
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.48463389855382244
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.25
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.625
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.75
+          }
+        ],
+        "partition": "validation",
+        "plan_digest": "b3f7e27c5e573b27b232613e3797ab2537c32437382a3865f5956ea0aaeaa03a",
+        "query_count": 8,
+        "run_digest": "b39aaa22164f5a00ded96b3710a28fbb8ccd0dc54de5f9ee5f0c44d7fcc324dc",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "5dab385f0c77487afdb077c0bd880b6cd05390c667450807a77047ec400a474e",
+        "split_digest": "f33438be4afba72d9e97cc7e70b875bbb6e65ed43834e30dd1f88a703a3a40a6"
+      }
+    },
+    "coderankembed": {
+      "final_test": {
+        "candidate_digest": "aed587adaa68fee8868e0c48824e280a2de6faf63a5f7ffc24e66105a9c4c8e9",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.7649305555555556
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.7978508415839383
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.71875
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.8125
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.90625
+          }
+        ],
+        "partition": "final_test",
+        "plan_digest": "6869f87d30e91af78ba16082dffdc56d3c143ca5df65d97d64cfe3536a6c5dd5",
+        "query_count": 32,
+        "run_digest": "b27e78c42d2499267f5012932b6a988f823c1b9c317d1336a2a15f626368ae2a",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "96f9b143113d80ee64f3947e167d977e8e955a0c5c9f6c1021cfc4e0094d39dc",
+        "split_digest": "7450f70677ea37ed5b1cb3045d72de77a7d32441481a59377f9aaba951c10277"
+      },
+      "validation": {
+        "candidate_digest": "26a34a91db1e51f4e21f6a3c5c99eb503e2bc031d2ef06274482ea04dad659e2",
+        "diagnostics": [],
+        "metrics": [
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "mrr",
+            "state": "measured",
+            "value": 0.6875
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "ndcg",
+            "state": "measured",
+            "value": 0.7365986575892965
+          },
+          {
+            "criterion_met": null,
+            "k": 1,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.5
+          },
+          {
+            "criterion_met": null,
+            "k": 5,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.875
+          },
+          {
+            "criterion_met": null,
+            "k": 10,
+            "minimum": null,
+            "name": "recall",
+            "state": "measured",
+            "value": 0.875
+          }
+        ],
+        "partition": "validation",
+        "plan_digest": "6869f87d30e91af78ba16082dffdc56d3c143ca5df65d97d64cfe3536a6c5dd5",
+        "query_count": 8,
+        "run_digest": "b27e78c42d2499267f5012932b6a988f823c1b9c317d1336a2a15f626368ae2a",
+        "schema_version": "apizr.evaluation-report/v1",
+        "spec_digest": "ea14735a7387c9e3bd4dac35bbaa8d84862cdd01a971acc4e6db1bcbeaea07c7",
+        "split_digest": "f33438be4afba72d9e97cc7e70b875bbb6e65ed43834e30dd1f88a703a3a40a6"
+      }
+    }
+  },
+  "model": {
+    "files": {
+      "1_Pooling/config.json": {
+        "sha256": "d02ebf56344d20f773449b15d0c10ee9a86a9178f3b3c9bfecb8b87d4350ce38"
+      },
+      "config.json": {
+        "sha256": "5ff856a41d0f53ef2d74520627d464bd75c2efd8f26f381bd528654895c29b6c"
+      },
+      "config_sentence_transformers.json": {
+        "sha256": "06bc4c2dc7098e98669beb67cf21dc1373e44a77c7eecdf70aad6585d87190cf"
+      },
+      "configuration_hf_nomic_bert.py": {
+        "sha256": "8632792e922e62ab1a6feaab15baf406e223c0547a21de23ab4f520b2b36d674"
+      },
+      "model.safetensors": {
+        "sha256": "827529bcd58aef0d9082e66eeff7e7d53a02f62bd005f841a26b3d3e2fb17ebe"
+      },
+      "modeling_hf_nomic_bert.py": {
+        "sha256": "502ccfb9c2d5dac976109ac2f04dc3125d8540329e5d4af92bc587d6dc65edcd"
+      },
+      "modules.json": {
+        "sha256": "8f4b264b80206c830bebbdcae377e137925650a433b689343a63bdc9b3145460"
+      },
+      "sentence_bert_config.json": {
+        "sha256": "d8ecbf1eb946d17aec64c83e6614e5ec1b19b62498cf72a4ed4ec882c86af07e"
+      },
+      "special_tokens_map.json": {
+        "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+      },
+      "tokenizer.json": {
+        "sha256": "91f1def9b9391fdabe028cd3f3fcc4efd34e5d1f08c3bf2de513ebb5911a1854"
+      },
+      "tokenizer_config.json": {
+        "sha256": "7809f768ee3614618b3f1b91dcbfab4f6a9d4b79fb1ad5d17feb65a7c1bb5b7a"
+      },
+      "vocab.txt": {
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "repository": "nomic-ai/CodeRankEmbed",
+    "revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1"
+  },
+  "protocol_sha256": "2a540bfa2830fc7aeec2194c968ba4592d66eff5030e35664d1886fd9ace3e52",
+  "rankings_sha256": "5ca2ff22f86b83cccc6e8a903566a383d57d4756a95c43ce566a624ea887c670",
+  "repositories": {
+    "click": {
+      "files": [
+        "src/click/core.py",
+        "src/click/decorators.py",
+        "src/click/exceptions.py",
+        "src/click/formatting.py",
+        "src/click/globals.py",
+        "src/click/parser.py",
+        "src/click/shell_completion.py",
+        "src/click/termui.py",
+        "src/click/testing.py",
+        "src/click/types.py",
+        "src/click/utils.py"
+      ],
+      "repository": "https://github.com/pallets/click.git",
+      "revision": "b2e30a175449cfda909ee4fbf4a29a6a071cad53",
+      "tag": "8.4.2"
+    },
+    "packaging": {
+      "files": [
+        "src/packaging/dependency_groups.py",
+        "src/packaging/direct_url.py",
+        "src/packaging/licenses/__init__.py",
+        "src/packaging/markers.py",
+        "src/packaging/metadata.py",
+        "src/packaging/pylock.py",
+        "src/packaging/requirements.py",
+        "src/packaging/specifiers.py",
+        "src/packaging/tags.py",
+        "src/packaging/utils.py",
+        "src/packaging/version.py"
+      ],
+      "repository": "https://github.com/pypa/packaging.git",
+      "revision": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+      "tag": "26.4"
+    }
+  },
+  "source_sha256": {
+    "bm25": "af60d0a5d228cb8bb8e13f9243a8dd3b67f952d9690e21e420c1fd465d41c0ec",
+    "coderankembed": "91f2c4f5dc46c61f272d295c88006984f502d3940c146508c56c275af40ad9e4"
+  }
+}

@@ -1,0 +1,1650 @@
+{
+  "bm25": {
+    "final_test": {
+      "rankings": [
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.get_adapter",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "requests:src/requests/sessions.py:Session.mount",
+            "click:src/click/shell_completion.py:add_completion_class",
+            "httpx:httpx/_client.py:Client._transport_for_url",
+            "httpx:httpx/_client.py:AsyncClient._transport_for_url",
+            "requests:src/requests/sessions.py:Session.send",
+            "httpx:httpx/_client.py:Client",
+            "httpx:httpx/_client.py:AsyncClient",
+            "requests:src/requests/adapters.py:BaseAdapter"
+          ],
+          "query_id": "848de9f7a10e8db0ce8b6f1400e27c14985ba17ca4965c532bbf0f416e5d83db"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.get_adapter",
+            "requests:src/requests/sessions.py:Session.mount",
+            "requests:src/requests/sessions.py:Session.send",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "httpx:httpx/_client.py:Client._transport_for_url",
+            "httpx:httpx/_client.py:AsyncClient._transport_for_url",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_proxies",
+            "click:src/click/formatting.py:HelpFormatter.write_usage",
+            "click:src/click/formatting.py:join_options",
+            "requests:src/requests/adapters.py:HTTPAdapter.get_connection"
+          ],
+          "query_id": "16e651403bc1a934be5610a81e1ec992f166614776a696b7eb8f4c122b768a39"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.merge_environment_settings",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_proxies",
+            "httpx:httpx/_client.py:AsyncClient",
+            "httpx:httpx/_client.py:Client",
+            "requests:src/requests/sessions.py:Session.prepare_request",
+            "requests:src/requests/adapters.py:HTTPAdapter.get_connection",
+            "requests:src/requests/adapters.py:HTTPAdapter.get_connection_with_tls_context",
+            "packaging:src/packaging/markers.py:default_environment",
+            "requests:src/requests/utils.py:resolve_proxies",
+            "requests:src/requests/adapters.py:HTTPAdapter.proxy_headers"
+          ],
+          "query_id": "8951c1e8307f3993c29538dc2c72b33afca238b260374e1fafba41454aa620ef"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.prepare_request",
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "requests:src/requests/sessions.py:Session",
+            "requests:src/requests/models.py:PreparedRequest",
+            "requests:src/requests/models.py:Request",
+            "requests:src/requests/cookies.py:RequestsCookieJar",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "requests:src/requests/models.py:PreparedRequest.prepare_cookies",
+            "requests:src/requests/api.py:request",
+            "requests:src/requests/models.py:PreparedRequest.prepare"
+          ],
+          "query_id": "8a3e668650b4f116612d771e5023f2c99777dffe2e63d8bb50d4f48bd674b7c8"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client._send_handling_redirects",
+            "httpx:httpx/_client.py:AsyncClient._send_handling_redirects",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+            "httpx:httpx/_exceptions.py:StreamConsumed.__init__",
+            "requests:src/requests/models.py:Response.__init__",
+            "httpx:httpx/_exceptions.py:StreamConsumed",
+            "httpx:httpx/_client.py:Client._send_handling_auth",
+            "httpx:httpx/_client.py:AsyncClient._send_handling_auth",
+            "httpx:httpx/_models.py:Response.is_redirect",
+            "httpx:httpx/_models.py:Response.has_redirect_location"
+          ],
+          "query_id": "39078db63dbbfb7cd95b74c2e68596b206f25f4f88a03c5b9a05b3b5c94a116a"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.__init__",
+            "httpx:httpx/_client.py:Client",
+            "httpx:httpx/_client.py:AsyncClient",
+            "requests:src/requests/adapters.py:HTTPAdapter.get_connection",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "requests:src/requests/adapters.py:HTTPAdapter.build_connection_pool_key_attributes",
+            "requests:src/requests/adapters.py:HTTPAdapter.get_connection_with_tls_context",
+            "requests:src/requests/cookies.py:RequestsCookieJar.__setitem__",
+            "httpx:httpx/_client.py:UseClientDefault",
+            "requests:src/requests/sessions.py:Session.get_adapter"
+          ],
+          "query_id": "7c061bbe4d28bd15416c36a91ac5ab1d7680e31758c06f36c7c33ff23d3484ae"
+        },
+        {
+          "documents": [
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "httpx:httpx/_client.py:BaseClient._redirect_method",
+            "requests:src/requests/adapters.py:HTTPAdapter.build_response",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_method",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.get_redirect_target",
+            "requests:src/requests/api.py:delete",
+            "requests:src/requests/sessions.py:Session.delete",
+            "requests:src/requests/api.py:patch",
+            "requests:src/requests/api.py:put",
+            "requests:src/requests/sessions.py:Session.head"
+          ],
+          "query_id": "69c5271c7b665be73b1a1d4474f27c00e0126ecadb143447fa0f36ae16a1ddb9"
+        },
+        {
+          "documents": [
+            "requests:src/requests/models.py:Request",
+            "requests:src/requests/models.py:RequestEncodingMixin._encode_files",
+            "httpx:httpx/_models.py:Request.__init__",
+            "httpx:httpx/_models.py:Request",
+            "httpx:httpx/_api.py:request",
+            "requests:src/requests/models.py:PreparedRequest.prepare_body",
+            "httpx:httpx/_multipart.py:MultipartStream.__init__",
+            "httpx:httpx/_multipart.py:MultipartStream",
+            "httpx:httpx/_multipart.py:FileField.render_headers",
+            "requests:src/requests/sessions.py:Session.request"
+          ],
+          "query_id": "da85be520f430403c8ba82205bf85070d3013837558110e713034816f8cf5dd6"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_urls.py:QueryParams",
+            "requests:src/requests/models.py:RequestEncodingMixin.path_url",
+            "requests:src/requests/api.py:get",
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "requests:src/requests/sessions.py:Session.get",
+            "httpx:httpx/_urls.py:QueryParams.__init__",
+            "packaging:src/packaging/dependency_groups.py:DependencyGroupResolver._validate",
+            "requests:src/requests/models.py:RequestEncodingMixin",
+            "httpx:httpx/_urls.py:URL.raw_path",
+            "click:src/click/parser.py:_unpack_args"
+          ],
+          "query_id": "43cbfe929b7feb27ac66e4dbea445ee13d434392b567c9f85c60fa6320f66cb6"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:iter_slices",
+            "httpx:httpx/_auth.py:Auth.sync_auth_flow",
+            "httpx:httpx/_auth.py:Auth.async_auth_flow",
+            "requests:src/requests/api.py:patch",
+            "requests:src/requests/api.py:put",
+            "requests:src/requests/api.py:post",
+            "requests:src/requests/sessions.py:Session.post",
+            "httpx:httpx/_exceptions.py:ResponseNotRead",
+            "requests:src/requests/models.py:PreparedRequest",
+            "requests:src/requests/sessions.py:Session.patch"
+          ],
+          "query_id": "078c747d4ee6f2a20698e2bbdbd10a400db77b97f1eb1f2b8ae283ff51eb8c42"
+        },
+        {
+          "documents": [
+            "requests:src/requests/models.py:Response.ok",
+            "httpx:httpx/_models.py:Response.raise_for_status",
+            "requests:src/requests/models.py:Response.__bool__",
+            "requests:src/requests/models.py:Response.__nonzero__",
+            "requests:src/requests/models.py:Response",
+            "httpx:httpx/_auth.py:Auth.auth_flow",
+            "httpx:httpx/_exceptions.py:HTTPStatusError",
+            "requests:src/requests/adapters.py:HTTPAdapter.build_response",
+            "httpx:httpx/_client.py:Client",
+            "httpx:httpx/_client.py:AsyncClient"
+          ],
+          "query_id": "a7a123bb5a393b5a45d8fe7e6f5db03c98b3b66ddf2556df911fcfabedb24992"
+        },
+        {
+          "documents": [
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "httpx:httpx/_models.py:Cookies",
+            "httpx:httpx/_models.py:Cookies.extract_cookies",
+            "requests:src/requests/utils.py:dict_from_cookiejar",
+            "requests:src/requests/cookies.py:cookiejar_from_dict",
+            "requests:src/requests/cookies.py:merge_cookies",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "requests:src/requests/utils.py:add_dict_to_cookiejar",
+            "requests:src/requests/cookies.py:RequestsCookieJar",
+            "httpx:httpx/_models.py:Cookies.__init__"
+          ],
+          "query_id": "e2cfe069fb962758cc7ede71b4263215e664b8a40161ce874a4193e333a275df"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:dict_from_cookiejar",
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "requests:src/requests/cookies.py:RequestsCookieJar",
+            "requests:src/requests/cookies.py:cookiejar_from_dict",
+            "requests:src/requests/cookies.py:RequestsCookieJar.items",
+            "requests:src/requests/cookies.py:RequestsCookieJar.set",
+            "requests:src/requests/cookies.py:RequestsCookieJar._find_no_duplicates",
+            "requests:src/requests/cookies.py:RequestsCookieJar.iteritems",
+            "requests:src/requests/models.py:PreparedRequest",
+            "attrs:src/attr/_next_gen.py:field"
+          ],
+          "query_id": "b77bd51cf808768b85a76f67df79d37eb28ea882e0d41d87ec5ad1614f64f798"
+        },
+        {
+          "documents": [
+            "requests:src/requests/structures.py:CaseInsensitiveDict",
+            "requests:src/requests/structures.py:CaseInsensitiveDict.__eq__",
+            "packaging:src/packaging/metadata.py:parse_email",
+            "click:src/click/types.py:Choice._normalized_mapping",
+            "requests:src/requests/sessions.py:merge_setting",
+            "requests:src/requests/cookies.py:RequestsCookieJar.items",
+            "requests:src/requests/sessions.py:Session",
+            "requests:src/requests/models.py:PreparedRequest.prepare_headers",
+            "requests:src/requests/cookies.py:RequestsCookieJar.keys",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_proxies"
+          ],
+          "query_id": "bdc7fdb031922cc68ad50d851ce41c8bac45c1ffaf6a9257fa0868084fffdd7c"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:guess_json_utf",
+            "httpx:httpx/_models.py:Response.__init__",
+            "httpx:httpx/_models.py:Response",
+            "httpx:httpx/_models.py:Request.__init__",
+            "httpx:httpx/_models.py:Request",
+            "httpx:httpx/_models.py:_normalize_header_key",
+            "requests:src/requests/models.py:Response.json",
+            "httpx:httpx/_models.py:_normalize_header_value",
+            "httpx:httpx/_multipart.py:_guess_content_type",
+            "httpx:httpx/_models.py:Response.iter_raw"
+          ],
+          "query_id": "fc91af1ee499fd0394f0dcab5328923b6606b78cd9882af1309d4c0fad42e9f9"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:rewind_body",
+            "packaging:src/packaging/metadata.py:_get_payload",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "click:src/click/testing.py:_FDCapture.stop",
+            "click:src/click/testing.py:_FDCapture",
+            "requests:src/requests/exceptions.py:FileModeWarning",
+            "requests:src/requests/models.py:PreparedRequest",
+            "requests:src/requests/utils.py:super_len",
+            "requests:src/requests/models.py:PreparedRequest.prepare_body",
+            "requests:src/requests/auth.py:HTTPDigestAuth.__call__"
+          ],
+          "query_id": "bfd9f4a0bc4dae92898c73f62f0769a9ebd5897dac89113767ace30ae836a42a"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client.send",
+            "httpx:httpx/_client.py:AsyncClient.send",
+            "httpx:httpx/_client.py:Client.request",
+            "httpx:httpx/_client.py:AsyncClient.request",
+            "requests:src/requests/sessions.py:Session.send",
+            "httpx:httpx/_client.py:Client._send_handling_redirects",
+            "httpx:httpx/_client.py:AsyncClient._send_handling_redirects",
+            "httpx:httpx/_auth.py:DigestAuth.auth_flow",
+            "httpx:httpx/_client.py:Client.stream",
+            "httpx:httpx/_client.py:AsyncClient.stream"
+          ],
+          "query_id": "f2ac95034e0f8184dbb1486920e56147a6dd452a27c885646cbda230880c00b5"
+        },
+        {
+          "documents": [
+            "click:src/click/core.py:Context.with_resource",
+            "click:src/click/core.py:Context",
+            "httpx:httpx/_auth.py:Auth",
+            "httpx:httpx/_exceptions.py:RequestError",
+            "requests:src/requests/models.py:PreparedRequest.prepare_content_length",
+            "httpx:httpx/_exceptions.py:RequestError.__init__",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "requests:src/requests/api.py:patch",
+            "requests:src/requests/api.py:put",
+            "requests:src/requests/api.py:post"
+          ],
+          "query_id": "ed4c5a37e3bbb5c9fd832b1f763fd3ddfca8f7ed3a60a899d03feeb0b7fa0238"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client.request",
+            "httpx:httpx/_client.py:AsyncClient.request",
+            "httpx:httpx/_client.py:Client.delete",
+            "httpx:httpx/_client.py:Client.head",
+            "httpx:httpx/_client.py:Client.get",
+            "httpx:httpx/_client.py:AsyncClient.delete",
+            "httpx:httpx/_client.py:AsyncClient.head",
+            "httpx:httpx/_client.py:AsyncClient.get",
+            "httpx:httpx/_client.py:Client.options",
+            "httpx:httpx/_client.py:AsyncClient.options"
+          ],
+          "query_id": "09ef72690d9a4526d2b7eb0f49603943a95566d49e8ac8cf4dff74f28e88f30b"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:_same_origin",
+            "httpx:httpx/_client.py:_is_https_redirect",
+            "requests:src/requests/sessions.py:SessionRedirectMixin",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.should_strip_auth",
+            "requests:src/requests/utils.py:should_bypass_proxies",
+            "httpx:httpx/_urls.py:URL",
+            "httpx:httpx/_urls.py:URL.is_absolute_url",
+            "requests:src/requests/utils.py:prepend_scheme_if_needed",
+            "httpx:httpx/_urls.py:URL.raw",
+            "httpx:httpx/_urls.py:URL.__repr__"
+          ],
+          "query_id": "838c5d889e0636b46c2634db4b404a45f7548bfc8969b022d270e5b8e7d24ed7"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client._transport_for_url",
+            "httpx:httpx/_client.py:AsyncClient._transport_for_url",
+            "httpx:httpx/_client.py:Client.close",
+            "httpx:httpx/_client.py:Client.__init__",
+            "httpx:httpx/_client.py:AsyncClient.__init__",
+            "httpx:httpx/_client.py:Client.__exit__",
+            "httpx:httpx/_client.py:AsyncClient.aclose",
+            "httpx:httpx/_client.py:Client.__enter__",
+            "httpx:httpx/_client.py:AsyncClient.__aexit__",
+            "httpx:httpx/_client.py:AsyncClient.__aenter__"
+          ],
+          "query_id": "d13d70b7c40fa282b8db850ad9ee656710fa3314704a85e28d7c7f2dce4269bc"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_exceptions.py:PoolTimeout",
+            "httpx:httpx/_config.py:Timeout.__eq__",
+            "httpx:httpx/_config.py:Timeout.__repr__",
+            "httpx:httpx/_config.py:Timeout.__init__",
+            "httpx:httpx/_config.py:Timeout.as_dict",
+            "httpx:httpx/_config.py:Timeout",
+            "httpx:httpx/_transports/default.py:_load_httpcore_exceptions",
+            "httpx:httpx/_exceptions.py:ReadError",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "requests:src/requests/adapters.py:HTTPAdapter.init_poolmanager"
+          ],
+          "query_id": "220a40d663f1fc828dc2dccbc0e9348e931e714dc23a142716bc6ca83984c51c"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_config.py:Limits",
+            "httpx:httpx/_config.py:Limits.__eq__",
+            "requests:src/requests/adapters.py:HTTPAdapter.init_poolmanager",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "httpx:httpx/_config.py:Limits.__init__",
+            "requests:src/requests/adapters.py:HTTPAdapter.close",
+            "httpx:httpx/_config.py:Limits.__repr__",
+            "httpx:httpx/_transports/default.py:HTTPTransport.__init__",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.__init__",
+            "httpx:httpx/_transports/default.py:HTTPTransport"
+          ],
+          "query_id": "cb5b9451facec7ea2fef18f7832ea14b3f5b252f95c0293987544024a197390c"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_models.py:Headers.get_list",
+            "httpx:httpx/_urls.py:QueryParams.values",
+            "requests:src/requests/cookies.py:MockRequest.get_full_url",
+            "httpx:httpx/_auth.py:DigestAuth.auth_flow",
+            "httpx:httpx/_models.py:Response.links",
+            "httpx:httpx/_auth.py:DigestAuth._parse_challenge",
+            "requests:src/requests/cookies.py:MockRequest",
+            "packaging:src/packaging/specifiers.py:SpecifierSet.__str__",
+            "packaging:src/packaging/metadata.py:parse_email",
+            "requests:src/requests/models.py:Response.links"
+          ],
+          "query_id": "ead37f22cffb57677fafd3772302c64c4adf6bf376c709ea390488613bd593c1"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_exceptions.py:HTTPError",
+            "httpx:httpx/_models.py:Response.is_success",
+            "httpx:httpx/_models.py:Response.raise_for_status",
+            "click:src/click/types.py:IntRange",
+            "click:src/click/types.py:FloatRange",
+            "requests:src/requests/models.py:Response.ok",
+            "httpx:httpx/_models.py:Response.is_redirect",
+            "httpx:httpx/_exceptions.py:HTTPStatusError",
+            "requests:src/requests/models.py:Response.content",
+            "httpx:httpx/_transports/default.py:map_httpcore_exceptions"
+          ],
+          "query_id": "7616624783b838ee9562bbd524cd5247b654a8b205bc50c7f39c61bdd8b8ceb7"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_auth.py:Auth.async_auth_flow",
+            "httpx:httpx/_models.py:Response.iter_bytes",
+            "httpx:httpx/_models.py:Response.aiter_bytes",
+            "httpx:httpx/_multipart.py:MultipartStream.__iter__",
+            "httpx:httpx/_multipart.py:MultipartStream.__aiter__",
+            "requests:src/requests/api.py:patch",
+            "requests:src/requests/api.py:put",
+            "requests:src/requests/api.py:post",
+            "requests:src/requests/sessions.py:Session.post",
+            "httpx:httpx/_multipart.py:MultipartStream.iter_chunks"
+          ],
+          "query_id": "81f6c8a964aa39d4c4f42267af3e287c1c97e9d331b6fe1f370969cc2968999c"
+        },
+        {
+          "documents": [
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "httpx:httpx/_client.py:BaseClient._redirect_headers",
+            "httpx:httpx/_models.py:Cookies",
+            "requests:src/requests/cookies.py:merge_cookies",
+            "requests:src/requests/cookies.py:RequestsCookieJar.update",
+            "requests:src/requests/structures.py:CaseInsensitiveDict",
+            "httpx:httpx/_models.py:Cookies.extract_cookies",
+            "httpx:httpx/_exceptions.py:HTTPError",
+            "requests:src/requests/models.py:PreparedRequest.prepare_auth",
+            "requests:src/requests/cookies.py:create_cookie"
+          ],
+          "query_id": "c0a718a3e90ea6b1b875c91f30a607e8de73177ab25db546daf45887fce3db33"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:unquote_unreserved",
+            "httpx:httpx/_models.py:Response.iter_bytes",
+            "httpx:httpx/_models.py:Response.aiter_bytes",
+            "httpx:httpx/_multipart.py:MultipartStream",
+            "httpx:httpx/_multipart.py:MultipartStream.get_content_length",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "click:src/click/core.py:Command._main_shell_completion",
+            "httpx:httpx/_exceptions.py:RemoteProtocolError",
+            "httpx:httpx/_multipart.py:FileField.render_headers",
+            "click:src/click/parser.py:_OptionParser._match_short_opt"
+          ],
+          "query_id": "e767465d5b112ea12badb261ca36320a5fdbe0fd9255df7c68759c09e0d2b159"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_urls.py:URL.copy_with",
+            "httpx:httpx/_urls.py:URL.__init__",
+            "httpx:httpx/_urls.py:QueryParams.merge",
+            "httpx:httpx/_urls.py:URL.copy_merge_params",
+            "requests:src/requests/cookies.py:_copy_cookie_jar",
+            "httpx:httpx/_urls.py:URL.query",
+            "httpx:httpx/_urls.py:URL.join",
+            "httpx:httpx/_urls.py:QueryParams.remove",
+            "attrs:src/attr/_make.py:_ClassBuilder._create_slots_class",
+            "httpx:httpx/_urls.py:QueryParams.set"
+          ],
+          "query_id": "b75762d402cd693b9e1bebe75deb53e62638f11ab54b3cb276d98e8e7cdc5e23"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:BaseClient._merge_url",
+            "httpx:httpx/_client.py:BaseClient._redirect_url",
+            "httpx:httpx/_urls.py:URL.is_relative_url",
+            "httpx:httpx/_transports/default.py:HTTPTransport",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport",
+            "httpx:httpx/_urls.py:URL.join",
+            "httpx:httpx/_urls.py:URL.host",
+            "httpx:httpx/_urls.py:URL",
+            "attrs:src/attr/_make.py:_has_frozen_base_class",
+            "httpx:httpx/_client.py:Client.__init__"
+          ],
+          "query_id": "e5a880cfbf3ddfb62688549ac87198223b277d300acafe09a1cd2a4ee0592f99"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client._send_single_request",
+            "httpx:httpx/_client.py:AsyncClient._send_single_request",
+            "httpx:httpx/_exceptions.py:WriteError",
+            "httpx:httpx/_auth.py:Auth.async_auth_flow",
+            "httpx:httpx/_client.py:Client.send",
+            "httpx:httpx/_client.py:AsyncClient.send",
+            "requests:src/requests/sessions.py:Session.send",
+            "requests:src/requests/adapters.py:BaseAdapter",
+            "httpx:httpx/_client.py:Client.stream",
+            "httpx:httpx/_client.py:AsyncClient.stream"
+          ],
+          "query_id": "d5037431331611173fd778d9a89742de36ca3d27619455003c11862ba33bfb26"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_auth.py:DigestAuth._parse_challenge",
+            "httpx:httpx/_auth.py:DigestAuth._build_auth_header",
+            "httpx:httpx/_auth.py:DigestAuth",
+            "httpx:httpx/_auth.py:DigestAuth.auth_flow",
+            "requests:src/requests/auth.py:HTTPDigestAuth.__call__",
+            "httpx:httpx/_auth.py:DigestAuth.__init__",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "httpx:httpx/_auth.py:_DigestAuthChallenge",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "httpx:httpx/_client.py:Client._send_single_request"
+          ],
+          "query_id": "635f7e5d91e1caea31ff8c814ebf4ee01bd84d3a28f65220626c7d55d2bcbff1"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:_ClassBuilder._create_slots_class",
+            "attrs:src/attr/_next_gen.py:inspect",
+            "attrs:src/attr/_make.py:Factory",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "click:src/click/exceptions.py:Exit",
+            "attrs:src/attr/_make.py:_ClassBuilder._make_getstate_setstate",
+            "attrs:src/attr/_make.py:_is_slot_attr",
+            "attrs:src/attr/_make.py:_make_attr_tuple_class",
+            "attrs:src/attr/_make.py:_ClassBuilder.build_class",
+            "attrs:src/attr/_make.py:Attribute.from_counting_attr"
+          ],
+          "query_id": "13e55a522e10c882e4038eb04770a20c993f244653a934c7f4c26aab386a4574"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:astuple",
+            "attrs:src/attr/_next_gen.py:asdict",
+            "packaging:src/packaging/direct_url.py:DirectUrl.to_dict",
+            "attrs:src/attr/_make.py:make_class",
+            "attrs:src/attr/_make.py:fields",
+            "attrs:src/attr/_next_gen.py:field",
+            "packaging:src/packaging/pylock.py:Pylock.to_dict",
+            "attrs:src/attr/_make.py:evolve",
+            "attrs:src/attr/validators.py:instance_of",
+            "click:src/click/utils.py:_expand_args"
+          ],
+          "query_id": "67a8416658db2d76679e5db4a2441153c58691b287206e7554e2007812aeffe3"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:fields",
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/exceptions.py:NotAnAttrsClassError",
+            "attrs:src/attr/_make.py:Converter",
+            "attrs:src/attr/_make.py:make_class",
+            "attrs:src/attr/_make.py:_ClassBuilder.add_match_args",
+            "attrs:src/attr/_make.py:evolve",
+            "attrs:src/attr/validators.py:instance_of",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "packaging:src/packaging/metadata.py:Metadata.from_raw"
+          ],
+          "query_id": "366263ed6093316080d8a39fceed87c5fdccb4df45ef9291c4cd65e7104b6ad7"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:make_class",
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/filters.py:include",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "packaging:src/packaging/specifiers.py:Specifier.__replace__",
+            "packaging:src/packaging/specifiers.py:SpecifierSet.__replace__",
+            "packaging:src/packaging/metadata.py:_Validator.__get__",
+            "attrs:src/attr/_make.py:Factory",
+            "attrs:src/attr/_next_gen.py:define"
+          ],
+          "query_id": "07cfbf2410884faa02b345ad44b06c0bc0b18ff77bb43c33723bad65cb8d53ec"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/filters.py:include",
+            "attrs:src/attr/filters.py:exclude",
+            "attrs:src/attr/_make.py:make_class",
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_make.py:evolve",
+            "attrs:src/attr/_make.py:_ClassBuilder._make_getstate_setstate",
+            "attrs:src/attr/_make.py:_ClassBuilder._create_slots_class",
+            "attrs:src/attr/_make.py:fields_dict",
+            "attrs:src/attr/_make.py:_make_eq_script",
+            "packaging:src/packaging/metadata.py:Metadata.from_raw"
+          ],
+          "query_id": "ace8b47eb8236d5878a04ad2f9532c262c046d18ed1463032d610ce87dcc544f"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:_ClassBuilder._create_slots_class",
+            "attrs:src/attr/_make.py:_transform_attrs",
+            "attrs:src/attr/_make.py:fields",
+            "click:src/click/shell_completion.py:get_completion_class",
+            "attrs:src/attr/_make.py:_collect_base_attrs_broken",
+            "attrs:src/attr/_make.py:_ClassBuilder._make_getstate_setstate",
+            "attrs:src/attr/_make.py:_ClassBuilder",
+            "attrs:src/attr/_make.py:_collect_base_attrs",
+            "attrs:src/attr/filters.py:include",
+            "attrs:src/attr/filters.py:exclude"
+          ],
+          "query_id": "5aa7dce176001c4c98977b3ec17cc2fac61cbdeb2319624dc05af6f446b58e56"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_make.py:Factory",
+            "attrs:src/attr/converters.py:default_if_none",
+            "attrs:src/attr/_make.py:attrib",
+            "packaging:src/packaging/direct_url.py:DirectUrl.to_dict",
+            "attrs:src/attr/_make.py:Converter",
+            "packaging:src/packaging/pylock.py:Pylock.to_dict",
+            "attrs:src/attr/_make.py:Attribute",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "attrs:src/attr/_make.py:_CountingAttr.default"
+          ],
+          "query_id": "b4f7292de51966205cb293e40ebccedae0be12cf43b07042970e2afb37f71faa"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:validate",
+            "attrs:src/attr/validators.py:set_disabled",
+            "attrs:src/attr/setters.py:validate",
+            "attrs:src/attr/validators.py:disabled",
+            "attrs:src/attr/setters.py:pipe",
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_make.py:_ClassBuilder._create_slots_class",
+            "attrs:src/attr/validators.py:or_",
+            "attrs:src/attr/validators.py:get_disabled",
+            "packaging:src/packaging/metadata.py:Metadata.from_raw"
+          ],
+          "query_id": "7e4d17d3d8c8ce574e7b44cae10607b362bbf1f32ad37bdc0e44d7f1c942893b"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/converters.py:default_if_none",
+            "attrs:src/attr/_make.py:Factory",
+            "click:src/click/core.py:Parameter.type_cast_value",
+            "click:src/click/testing.py:Result",
+            "click:src/click/testing.py:Result.__init__",
+            "attrs:src/attr/_make.py:Attribute",
+            "click:src/click/utils.py:echo",
+            "packaging:src/packaging/direct_url.py:_json_dict_factory",
+            "packaging:src/packaging/pylock.py:_toml_dict_factory"
+          ],
+          "query_id": "4d6b38053af9e1f4ddf1a3386ce66930de38b011644fe28fb13a2df5ffb79cc3"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:BoolParamType",
+            "click:src/click/core.py:Option.get_default",
+            "attrs:src/attr/_make.py:_determine_attrib_eq_order",
+            "attrs:src/attr/_make.py:attrs",
+            "httpx:httpx/_client.py:AsyncClient",
+            "httpx:httpx/_client.py:Client",
+            "click:src/click/core.py:Option.value_from_envvar",
+            "packaging:src/packaging/version.py:_parse_letter_version",
+            "attrs:src/attr/converters.py:to_bool",
+            "requests:src/requests/adapters.py:BaseAdapter.send"
+          ],
+          "query_id": "ace076b9f28080bd1f597607fbe92b8b91e31eee52cd1fb623c61f0ae517130b"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/pylock.py:Pylock.select",
+            "attrs:src/attr/_next_gen.py:define",
+            "packaging:src/packaging/metadata.py:Metadata",
+            "packaging:src/packaging/metadata.py:Metadata.from_raw",
+            "packaging:src/packaging/metadata.py:parse_email",
+            "attrs:src/attr/_make.py:ClassProps",
+            "attrs:src/attr/filters.py:include",
+            "httpx:httpx/_multipart.py:MultipartStream",
+            "attrs:src/attr/filters.py:exclude",
+            "attrs:src/attr/_make.py:fields"
+          ],
+          "query_id": "1d157c86da238a37d8955f570c543865afa4a8210815311d2f0409f484260228"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/setters.py:frozen",
+            "attrs:src/attr/_make.py:_determine_setters",
+            "attrs:src/attr/exceptions.py:FrozenAttributeError",
+            "attrs:src/attr/exceptions.py:FrozenError",
+            "attrs:src/attr/_make.py:fields_dict",
+            "requests:src/requests/models.py:Response.ok",
+            "attrs:src/attr/_make.py:_frozen_delattrs",
+            "attrs:src/attr/exceptions.py:FrozenInstanceError",
+            "requests:src/requests/models.py:Response.__bool__",
+            "requests:src/requests/models.py:Response.__nonzero__"
+          ],
+          "query_id": "fc15f43d188f449dece9b0636356b63ce5399a7e083c527e90ba249eb5d78c28"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:Tag.__init__",
+            "packaging:src/packaging/metadata.py:_Validator._process_name",
+            "packaging:src/packaging/direct_url.py:DirectUrl.to_dict",
+            "httpx:httpx/_multipart.py:FileField",
+            "packaging:src/packaging/tags.py:Tag",
+            "packaging:src/packaging/metadata.py:Metadata.from_email",
+            "packaging:src/packaging/metadata.py:RawMetadata",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "packaging:src/packaging/metadata.py:Metadata.from_raw",
+            "requests:src/requests/utils.py:parse_dict_header"
+          ],
+          "query_id": "6bceba1883c19001a0e17f07c7c39c783a5e41e7cdb80f8d1f517db827a80306"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:deep_mapping",
+            "packaging:src/packaging/pylock.py:_get_required_sequence_of_objects",
+            "packaging:src/packaging/pylock.py:_get_object",
+            "packaging:src/packaging/direct_url.py:_get_object",
+            "packaging:src/packaging/pylock.py:_get_required",
+            "packaging:src/packaging/direct_url.py:_get_required",
+            "packaging:src/packaging/pylock.py:_get_sequence_of_objects",
+            "packaging:src/packaging/pylock.py:_get",
+            "packaging:src/packaging/direct_url.py:_get",
+            "requests:src/requests/sessions.py:Session.__init__"
+          ],
+          "query_id": "b4629df70c4d83af5fd12d82cc78f0f9ebe03ba92078ef38b939b49a800e51e3"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:deep_mapping",
+            "attrs:src/attr/validators.py:deep_iterable",
+            "attrs:src/attr/validators.py:not_",
+            "packaging:src/packaging/direct_url.py:ArchiveInfo._from_dict",
+            "packaging:src/packaging/direct_url.py:ArchiveInfo",
+            "packaging:src/packaging/metadata.py:Metadata.from_email",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "attrs:src/attr/validators.py:optional",
+            "packaging:src/packaging/metadata.py:Metadata.from_raw",
+            "attrs:src/attr/_make.py:attrib"
+          ],
+          "query_id": "d58aa44a37fbe74f8b79959ed29018fd64d64bf39c8804d3d94dbdacbe668cd7"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:or_",
+            "attrs:src/attr/_make.py:and_",
+            "requests:src/requests/models.py:RequestEncodingMixin._encode_files",
+            "httpx:httpx/_multipart.py:MultipartStream.get_content_length",
+            "packaging:src/packaging/pylock.py:_get_as",
+            "requests:src/requests/models.py:PreparedRequest.prepare_url",
+            "attrs:src/attr/validators.py:optional",
+            "packaging:src/packaging/specifiers.py:SpecifierSet.__init__",
+            "click:src/click/exceptions.py:BadArgumentUsage",
+            "httpx:httpx/_urls.py:URL.copy_with"
+          ],
+          "query_id": "a77cb11dd092ec00eb2fcc4909b464270561c64aa3c192498fc54c391353f01a"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "deb24eff8b952ccc4bf6bb0e8e2028e387219b563a0c3818b75047a4f16f2570"
+    },
+    "validation": {
+      "rankings": [
+        {
+          "documents": [
+            "httpx:httpx/_auth.py:NetRCAuth",
+            "httpx:httpx/_auth.py:NetRCAuth.auth_flow",
+            "requests:src/requests/models.py:Request",
+            "requests:src/requests/sessions.py:Session.__init__",
+            "requests:src/requests/exceptions.py:UnrewindableBodyError",
+            "httpx:httpx/_auth.py:BasicAuth",
+            "httpx:httpx/_exceptions.py:request_context",
+            "httpx:httpx/_client.py:BaseClient._merge_headers",
+            "requests:src/requests/adapters.py:HTTPAdapter.proxy_headers",
+            "requests:src/requests/auth.py:HTTPProxyAuth"
+          ],
+          "query_id": "0e8afc4f7390a48bb62829b784dff4ae6c3ae6fc91d45826dadf791238b862a9"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:requote_uri",
+            "requests:src/requests/utils.py:unquote_header_value",
+            "requests:src/requests/models.py:PreparedRequest.prepare_url",
+            "httpx:httpx/_exceptions.py:LocalProtocolError",
+            "click:src/click/termui.py:getchar",
+            "requests:src/requests/adapters.py:HTTPAdapter.request_url",
+            "requests:src/requests/utils.py:urldefragauth",
+            "httpx:httpx/_urls.py:URL.copy_remove_param",
+            "requests:src/requests/utils.py:get_unicode_from_response",
+            "requests:src/requests/models.py:RequestHooksMixin"
+          ],
+          "query_id": "b5cadc53a53f2a2a68a64f7b7579568308d4787aa10e88fd042a9c879bebfc65"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_urls.py:QueryParams.values",
+            "httpx:httpx/_urls.py:URL.query",
+            "requests:src/requests/models.py:RequestEncodingMixin",
+            "httpx:httpx/_urls.py:QueryParams.get_list",
+            "packaging:src/packaging/pylock.py:_validate_hashes",
+            "httpx:httpx/_urls.py:QueryParams",
+            "httpx:httpx/_urls.py:URL.__init__",
+            "packaging:src/packaging/direct_url.py:ArchiveInfo._from_dict",
+            "requests:src/requests/models.py:RequestEncodingMixin.path_url",
+            "packaging:src/packaging/direct_url.py:ArchiveInfo"
+          ],
+          "query_id": "d64eb8dd0307cceb76604a425b729a1e7462d819a13e6a26c436221cd8092a08"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:AsyncClient.aclose",
+            "httpx:httpx/_client.py:Client.close",
+            "httpx:httpx/_client.py:AsyncClient",
+            "httpx:httpx/_client.py:AsyncClient._send_single_request",
+            "httpx:httpx/_exceptions.py:TransportError",
+            "httpx:httpx/_client.py:AsyncClient.__aenter__",
+            "httpx:httpx/_client.py:AsyncClient._init_transport",
+            "httpx:httpx/_client.py:AsyncClient.request",
+            "httpx:httpx/_models.py:Response.aclose",
+            "httpx:httpx/_auth.py:Auth"
+          ],
+          "query_id": "24364546307d2ac57e6f5068c44c108470bc1f71d5c2a301d6d6cbbae6c80360"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/validators.py:in_",
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/filters.py:include",
+            "click:src/click/core.py:Context.lookup_default",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "attrs:src/attr/_make.py:_ClassBuilder.add_match_args",
+            "packaging:src/packaging/pylock.py:_get_sequence_of_objects",
+            "click:src/click/core.py:Argument",
+            "attrs:src/attr/_next_gen.py:define"
+          ],
+          "query_id": "6dd2703d58a68cf0f905099fc0a5e1e07e71962f552e59c49a2182ea603dd1a8"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression",
+            "packaging:src/packaging/licenses/__init__.py:_validate_expression_syntax",
+            "click:src/click/termui.py:edit",
+            "packaging:src/packaging/licenses/__init__.py:InvalidLicenseExpression",
+            "attrs:src/attr/_next_gen.py:field",
+            "requests:src/requests/models.py:RequestEncodingMixin._encode_files",
+            "packaging:src/packaging/metadata.py:_Validator._process_license_expression",
+            "attrs:src/attr/_make.py:Converter",
+            "httpx:httpx/_multipart.py:FileField",
+            "packaging:src/packaging/markers.py:Marker"
+          ],
+          "query_id": "a7a7f7aae01e6ccbe804b7d6f3095ddedfe8ddf035386793f041b2164d8ba772"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "f89b324e00c9fe2913c6bde22a4087af85dd6d40bdb9d77566711b9ecf66be8d"
+    }
+  },
+  "coderankembed": {
+    "final_test": {
+      "rankings": [
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.mount",
+            "requests:src/requests/adapters.py:BaseAdapter",
+            "requests:src/requests/sessions.py:Session.get_adapter",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "httpx:httpx/_exceptions.py:TransportError",
+            "httpx:httpx/_client.py:Client.__init__",
+            "httpx:httpx/_client.py:Client._transport_for_url",
+            "httpx:httpx/_client.py:AsyncClient._transport_for_url",
+            "httpx:httpx/_models.py:Request.__init__",
+            "requests:src/requests/models.py:RequestEncodingMixin"
+          ],
+          "query_id": "848de9f7a10e8db0ce8b6f1400e27c14985ba17ca4965c532bbf0f416e5d83db"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.get_adapter",
+            "requests:src/requests/sessions.py:Session.mount",
+            "httpx:httpx/_client.py:Client._transport_for_url",
+            "httpx:httpx/_client.py:AsyncClient._transport_for_url",
+            "requests:src/requests/adapters.py:HTTPAdapter",
+            "requests:src/requests/adapters.py:BaseAdapter",
+            "requests:src/requests/utils.py:select_proxy",
+            "httpx:httpx/_client.py:_port_or_default",
+            "requests:src/requests/adapters.py:HTTPAdapter.request_url",
+            "requests:src/requests/auth.py:AuthBase"
+          ],
+          "query_id": "16e651403bc1a934be5610a81e1ec992f166614776a696b7eb8f4c122b768a39"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.merge_environment_settings",
+            "requests:src/requests/utils.py:resolve_proxies",
+            "httpx:httpx/_transports/default.py:HTTPTransport.__init__",
+            "requests:src/requests/adapters.py:_urllib3_request_context",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.__init__",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_proxies",
+            "requests:src/requests/auth.py:HTTPProxyAuth.__call__",
+            "requests:src/requests/sessions.py:Session.__init__",
+            "httpx:httpx/_client.py:BaseClient._get_proxy_map",
+            "httpx:httpx/_client.py:AsyncClient._init_proxy_transport"
+          ],
+          "query_id": "8951c1e8307f3993c29538dc2c72b33afca238b260374e1fafba41454aa620ef"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:Session.prepare_request",
+            "requests:src/requests/models.py:PreparedRequest.prepare",
+            "requests:src/requests/cookies.py:RequestsCookieJar",
+            "requests:src/requests/models.py:Request",
+            "requests:src/requests/sessions.py:Session.send",
+            "requests:src/requests/sessions.py:SessionRedirectMixin",
+            "requests:src/requests/models.py:Request.__init__",
+            "requests:src/requests/models.py:PreparedRequest",
+            "requests:src/requests/models.py:PreparedRequest.__init__",
+            "requests:src/requests/auth.py:HTTPDigestAuth.__call__"
+          ],
+          "query_id": "8a3e668650b4f116612d771e5023f2c99777dffe2e63d8bb50d4f48bd674b7c8"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client._send_handling_redirects",
+            "httpx:httpx/_client.py:AsyncClient._send_handling_redirects",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+            "httpx:httpx/_client.py:AsyncClient._send_handling_auth",
+            "httpx:httpx/_client.py:Client._send_handling_auth",
+            "requests:src/requests/sessions.py:SessionRedirectMixin",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_redirect",
+            "httpx:httpx/_client.py:BaseClient._redirect_stream",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_method",
+            "requests:src/requests/sessions.py:Session"
+          ],
+          "query_id": "39078db63dbbfb7cd95b74c2e68596b206f25f4f88a03c5b9a05b3b5c94a116a"
+        },
+        {
+          "documents": [
+            "requests:src/requests/adapters.py:HTTPAdapter.cert_verify",
+            "requests:src/requests/adapters.py:_urllib3_request_context",
+            "requests:src/requests/adapters.py:HTTPAdapter.build_connection_pool_key_attributes",
+            "requests:src/requests/adapters.py:HTTPAdapter.get_connection_with_tls_context",
+            "requests:src/requests/adapters.py:HTTPAdapter.send",
+            "httpx:httpx/_transports/default.py:HTTPTransport.__init__",
+            "httpx:httpx/_client.py:AsyncClient.__init__",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.__init__",
+            "requests:src/requests/adapters.py:BaseAdapter.send",
+            "httpx:httpx/_client.py:Client.__init__"
+          ],
+          "query_id": "7c061bbe4d28bd15416c36a91ac5ab1d7680e31758c06f36c7c33ff23d3484ae"
+        },
+        {
+          "documents": [
+            "requests:src/requests/adapters.py:HTTPAdapter.build_response",
+            "httpx:httpx/_models.py:Response.raise_for_status",
+            "requests:src/requests/models.py:Response.__repr__",
+            "httpx:httpx/_transports/default.py:HTTPTransport.handle_request",
+            "requests:src/requests/cookies.py:MockResponse",
+            "requests:src/requests/adapters.py:_urllib3_request_context",
+            "httpx:httpx/_models.py:Response.__repr__",
+            "requests:src/requests/models.py:Response.content",
+            "requests:src/requests/cookies.py:MockRequest.get_full_url",
+            "requests:src/requests/cookies.py:MockRequest"
+          ],
+          "query_id": "69c5271c7b665be73b1a1d4474f27c00e0126ecadb143447fa0f36ae16a1ddb9"
+        },
+        {
+          "documents": [
+            "requests:src/requests/models.py:RequestEncodingMixin._encode_files",
+            "requests:src/requests/models.py:RequestEncodingMixin",
+            "httpx:httpx/_models.py:Request.__init__",
+            "httpx:httpx/_multipart.py:FileField.render_headers",
+            "requests:src/requests/models.py:PreparedRequest.prepare_body",
+            "httpx:httpx/_multipart.py:MultipartStream.__init__",
+            "httpx:httpx/_multipart.py:DataField.render_headers",
+            "requests:src/requests/sessions.py:Session.request",
+            "httpx:httpx/_models.py:Request",
+            "httpx:httpx/_api.py:request"
+          ],
+          "query_id": "da85be520f430403c8ba82205bf85070d3013837558110e713034816f8cf5dd6"
+        },
+        {
+          "documents": [
+            "requests:src/requests/models.py:RequestEncodingMixin",
+            "httpx:httpx/_urls.py:QueryParams.__init__",
+            "httpx:httpx/_urls.py:URL.query",
+            "requests:src/requests/auth.py:HTTPProxyAuth.__call__",
+            "httpx:httpx/_models.py:Request.__init__",
+            "httpx:httpx/_urls.py:URL.raw_path",
+            "requests:src/requests/adapters.py:_urllib3_request_context",
+            "httpx:httpx/_client.py:Client.__init__",
+            "httpx:httpx/_client.py:BaseClient.__init__",
+            "requests:src/requests/adapters.py:HTTPAdapter.request_url"
+          ],
+          "query_id": "43cbfe929b7feb27ac66e4dbea445ee13d434392b567c9f85c60fa6320f66cb6"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client.stream",
+            "httpx:httpx/_models.py:Response.iter_raw",
+            "httpx:httpx/_client.py:BoundSyncStream.__iter__",
+            "httpx:httpx/_transports/default.py:ResponseStream.__iter__",
+            "httpx:httpx/_models.py:Response.aiter_raw",
+            "httpx:httpx/_api.py:stream",
+            "requests:src/requests/models.py:Response.__iter__",
+            "httpx:httpx/_transports/default.py:AsyncResponseStream.__aiter__",
+            "httpx:httpx/_client.py:AsyncClient.stream",
+            "httpx:httpx/_models.py:Response.iter_bytes"
+          ],
+          "query_id": "078c747d4ee6f2a20698e2bbdbd10a400db77b97f1eb1f2b8ae283ff51eb8c42"
+        },
+        {
+          "documents": [
+            "requests:src/requests/models.py:Response.raise_for_status",
+            "httpx:httpx/_models.py:Response.raise_for_status",
+            "httpx:httpx/_exceptions.py:HTTPStatusError",
+            "requests:src/requests/exceptions.py:RetryError",
+            "requests:src/requests/exceptions.py:RequestException",
+            "requests:src/requests/models.py:Response.ok",
+            "httpx:httpx/_exceptions.py:HTTPError",
+            "httpx:httpx/_exceptions.py:RequestError",
+            "requests:src/requests/exceptions.py:RequestException.__init__",
+            "httpx:httpx/_exceptions.py:TransportError"
+          ],
+          "query_id": "a7a123bb5a393b5a45d8fe7e6f5db03c98b3b66ddf2556df911fcfabedb24992"
+        },
+        {
+          "documents": [
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "httpx:httpx/_models.py:Cookies.extract_cookies",
+            "requests:src/requests/cookies.py:RequestsCookieJar",
+            "httpx:httpx/_models.py:Response.cookies",
+            "requests:src/requests/cookies.py:_copy_cookie_jar",
+            "httpx:httpx/_models.py:Cookies.__init__",
+            "requests:src/requests/cookies.py:RequestsCookieJar.__iter__",
+            "requests:src/requests/models.py:PreparedRequest.prepare_cookies",
+            "requests:src/requests/cookies.py:cookiejar_from_dict",
+            "httpx:httpx/_models.py:Cookies.update"
+          ],
+          "query_id": "e2cfe069fb962758cc7ede71b4263215e664b8a40161ce874a4193e333a275df"
+        },
+        {
+          "documents": [
+            "requests:src/requests/cookies.py:create_cookie",
+            "httpx:httpx/_multipart.py:FileField.__init__",
+            "requests:src/requests/cookies.py:RequestsCookieJar.set",
+            "httpx:httpx/_models.py:Cookies.set",
+            "httpx:httpx/_multipart.py:DataField.__init__",
+            "httpx:httpx/_models.py:Cookies.get",
+            "requests:src/requests/cookies.py:RequestsCookieJar",
+            "requests:src/requests/cookies.py:RequestsCookieJar.get",
+            "httpx:httpx/_urls.py:QueryParams.__init__",
+            "requests:src/requests/models.py:Request.__init__"
+          ],
+          "query_id": "b77bd51cf808768b85a76f67df79d37eb28ea882e0d41d87ec5ad1614f64f798"
+        },
+        {
+          "documents": [
+            "requests:src/requests/structures.py:CaseInsensitiveDict",
+            "requests:src/requests/utils.py:default_headers",
+            "httpx:httpx/_models.py:Headers",
+            "requests:src/requests/models.py:PreparedRequest.prepare_headers",
+            "requests:src/requests/structures.py:CaseInsensitiveDict.__eq__",
+            "httpx:httpx/_models.py:Headers.__contains__",
+            "httpx:httpx/_models.py:_normalize_header_key",
+            "requests:src/requests/utils.py:get_encoding_from_headers",
+            "httpx:httpx/_models.py:_obfuscate_sensitive_headers",
+            "packaging:src/packaging/markers.py:_normalize"
+          ],
+          "query_id": "bdc7fdb031922cc68ad50d851ce41c8bac45c1ffaf6a9257fa0868084fffdd7c"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:guess_json_utf",
+            "httpx:httpx/_multipart.py:_guess_content_type",
+            "requests:src/requests/utils.py:guess_filename",
+            "requests:src/requests/utils.py:get_encoding_from_headers",
+            "click:src/click/testing.py:make_input_stream",
+            "requests:src/requests/models.py:Response.apparent_encoding",
+            "httpx:httpx/_auth.py:DigestAuth._resolve_qop",
+            "httpx:httpx/_models.py:Response.charset_encoding",
+            "httpx:httpx/_models.py:_normalize_header_key",
+            "httpx:httpx/_models.py:_normalize_header_value"
+          ],
+          "query_id": "fc91af1ee499fd0394f0dcab5328923b6606b78cd9882af1309d4c0fad42e9f9"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:rewind_body",
+            "httpx:httpx/_client.py:BaseClient._redirect_stream",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_method",
+            "requests:src/requests/exceptions.py:UnrewindableBodyError",
+            "requests:src/requests/auth.py:HTTPDigestAuth.__call__",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "requests:src/requests/utils.py:super_len",
+            "httpx:httpx/_exceptions.py:RequestNotRead.__init__",
+            "httpx:httpx/_models.py:Request.aread",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.send"
+          ],
+          "query_id": "bfd9f4a0bc4dae92898c73f62f0769a9ebd5897dac89113767ace30ae836a42a"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:AsyncClient.request",
+            "httpx:httpx/_client.py:Client.request",
+            "httpx:httpx/_client.py:AsyncClient.stream",
+            "httpx:httpx/_client.py:AsyncClient.get",
+            "httpx:httpx/_client.py:AsyncClient.send",
+            "httpx:httpx/_client.py:AsyncClient.__init__",
+            "httpx:httpx/_client.py:AsyncClient.post",
+            "httpx:httpx/_client.py:AsyncClient._send_single_request",
+            "httpx:httpx/_client.py:AsyncClient.put",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.handle_async_request"
+          ],
+          "query_id": "f2ac95034e0f8184dbb1486920e56147a6dd452a27c885646cbda230880c00b5"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_transports/default.py:ResponseStream",
+            "httpx:httpx/_transports/default.py:AsyncResponseStream.__aiter__",
+            "requests:src/requests/models.py:Response.__iter__",
+            "httpx:httpx/_client.py:Client.stream",
+            "httpx:httpx/_client.py:AsyncClient.stream",
+            "httpx:httpx/_transports/default.py:AsyncResponseStream",
+            "httpx:httpx/_api.py:stream",
+            "httpx:httpx/_transports/default.py:ResponseStream.__iter__",
+            "httpx:httpx/_models.py:Response.read",
+            "httpx:httpx/_exceptions.py:ResponseNotRead"
+          ],
+          "query_id": "ed4c5a37e3bbb5c9fd832b1f763fd3ddfca8f7ed3a60a899d03feeb0b7fa0238"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client.request",
+            "httpx:httpx/_client.py:BaseClient.build_request",
+            "httpx:httpx/_models.py:Request.__init__",
+            "httpx:httpx/_models.py:Request",
+            "httpx:httpx/_client.py:AsyncClient.request",
+            "httpx:httpx/_client.py:Client.__init__",
+            "requests:src/requests/models.py:Request",
+            "httpx:httpx/_client.py:AsyncClient.__init__",
+            "requests:src/requests/sessions.py:Session.request",
+            "httpx:httpx/_client.py:Client.get"
+          ],
+          "query_id": "09ef72690d9a4526d2b7eb0f49603943a95566d49e8ac8cf4dff74f28e88f30b"
+        },
+        {
+          "documents": [
+            "requests:src/requests/sessions.py:SessionRedirectMixin.should_strip_auth",
+            "httpx:httpx/_client.py:_same_origin",
+            "httpx:httpx/_client.py:_is_https_redirect",
+            "httpx:httpx/_urls.py:URL.is_absolute_url",
+            "httpx:httpx/_urls.py:URL.__eq__",
+            "httpx:httpx/_client.py:_port_or_default",
+            "requests:src/requests/utils.py:prepend_scheme_if_needed",
+            "httpx:httpx/_client.py:BaseClient._redirect_headers",
+            "httpx:httpx/_urls.py:URL",
+            "requests:src/requests/exceptions.py:InvalidSchema"
+          ],
+          "query_id": "838c5d889e0636b46c2634db4b404a45f7548bfc8969b022d270e5b8e7d24ed7"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:Client._transport_for_url",
+            "httpx:httpx/_client.py:AsyncClient._transport_for_url",
+            "httpx:httpx/_client.py:Client._init_transport",
+            "httpx:httpx/_client.py:Client.__init__",
+            "httpx:httpx/_client.py:AsyncClient.__init__",
+            "httpx:httpx/_client.py:AsyncClient._init_transport",
+            "httpx:httpx/_client.py:Client._init_proxy_transport",
+            "httpx:httpx/_transports/default.py:HTTPTransport",
+            "httpx:httpx/_client.py:AsyncClient._init_proxy_transport",
+            "httpx:httpx/_client.py:Client.__enter__"
+          ],
+          "query_id": "d13d70b7c40fa282b8db850ad9ee656710fa3314704a85e28d7c7f2dce4269bc"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_config.py:Timeout.__repr__",
+            "httpx:httpx/_exceptions.py:PoolTimeout",
+            "httpx:httpx/_config.py:Timeout",
+            "httpx:httpx/_config.py:Limits",
+            "httpx:httpx/_config.py:Timeout.__init__",
+            "httpx:httpx/_config.py:Limits.__repr__",
+            "httpx:httpx/_config.py:Timeout.as_dict",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.__init__",
+            "httpx:httpx/_config.py:Limits.__init__",
+            "requests:src/requests/adapters.py:HTTPAdapter.__init__"
+          ],
+          "query_id": "220a40d663f1fc828dc2dccbc0e9348e931e714dc23a142716bc6ca83984c51c"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_config.py:Limits.__init__",
+            "httpx:httpx/_config.py:Limits",
+            "requests:src/requests/adapters.py:HTTPAdapter.__init__",
+            "requests:src/requests/adapters.py:HTTPAdapter.__setstate__",
+            "requests:src/requests/adapters.py:HTTPAdapter.init_poolmanager",
+            "httpx:httpx/_config.py:Limits.__repr__",
+            "httpx:httpx/_transports/default.py:HTTPTransport.__init__",
+            "httpx:httpx/_config.py:Limits.__eq__",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.__init__",
+            "httpx:httpx/_exceptions.py:PoolTimeout"
+          ],
+          "query_id": "cb5b9451facec7ea2fef18f7832ea14b3f5b252f95c0293987544024a197390c"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_models.py:Headers.multi_items",
+            "httpx:httpx/_models.py:Headers.__getitem__",
+            "httpx:httpx/_models.py:Headers.items",
+            "httpx:httpx/_models.py:Headers.get",
+            "httpx:httpx/_models.py:Headers.get_list",
+            "httpx:httpx/_auth.py:DigestAuth._get_header_value",
+            "httpx:httpx/_urls.py:QueryParams.multi_items",
+            "httpx:httpx/_models.py:Headers.raw",
+            "requests:src/requests/cookies.py:MockResponse.getheaders",
+            "httpx:httpx/_urls.py:QueryParams.values"
+          ],
+          "query_id": "ead37f22cffb57677fafd3772302c64c4adf6bf376c709ea390488613bd593c1"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_models.py:Response.raise_for_status",
+            "requests:src/requests/models.py:Response.raise_for_status",
+            "httpx:httpx/_exceptions.py:HTTPStatusError",
+            "requests:src/requests/models.py:Response.ok",
+            "httpx:httpx/_exceptions.py:HTTPError",
+            "requests:src/requests/models.py:Response.__nonzero__",
+            "httpx:httpx/_models.py:Response.is_success",
+            "requests:src/requests/exceptions.py:ContentDecodingError",
+            "requests:src/requests/exceptions.py:TooManyRedirects",
+            "requests:src/requests/models.py:Response.__repr__"
+          ],
+          "query_id": "7616624783b838ee9562bbd524cd5247b654a8b205bc50c7f39c61bdd8b8ceb7"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_models.py:Response.aiter_bytes",
+            "httpx:httpx/_transports/default.py:AsyncResponseStream.__aiter__",
+            "httpx:httpx/_multipart.py:MultipartStream.__aiter__",
+            "httpx:httpx/_models.py:Response.iter_bytes",
+            "httpx:httpx/_models.py:Response.aiter_raw",
+            "requests:src/requests/models.py:Response.__iter__",
+            "httpx:httpx/_models.py:Response.aiter_text",
+            "httpx:httpx/_client.py:BoundAsyncStream.__aiter__",
+            "httpx:httpx/_transports/default.py:AsyncResponseStream",
+            "httpx:httpx/_models.py:Response.iter_raw"
+          ],
+          "query_id": "81f6c8a964aa39d4c4f42267af3e287c1c97e9d331b6fe1f370969cc2968999c"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_models.py:Cookies.extract_cookies",
+            "httpx:httpx/_models.py:Cookies.update",
+            "requests:src/requests/cookies.py:extract_cookies_to_jar",
+            "httpx:httpx/_models.py:Cookies.set_cookie_header",
+            "requests:src/requests/adapters.py:HTTPAdapter.build_response",
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "requests:src/requests/cookies.py:RequestsCookieJar.__setstate__",
+            "requests:src/requests/models.py:Response.__init__",
+            "requests:src/requests/cookies.py:RequestsCookieJar.update",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.rebuild_method"
+          ],
+          "query_id": "c0a718a3e90ea6b1b875c91f30a607e8de73177ab25db546daf45887fce3db33"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_multipart.py:MultipartStream.get_content_length",
+            "httpx:httpx/_multipart.py:FileField.get_length",
+            "requests:src/requests/utils.py:super_len",
+            "httpx:httpx/_multipart.py:DataField.get_length",
+            "requests:src/requests/models.py:Response.apparent_encoding",
+            "httpx:httpx/_models.py:Request.aread",
+            "httpx:httpx/_multipart.py:MultipartStream",
+            "httpx:httpx/_multipart.py:FileField.render_headers",
+            "httpx:httpx/_multipart.py:_format_form_param",
+            "requests:src/requests/utils.py:guess_json_utf"
+          ],
+          "query_id": "e767465d5b112ea12badb261ca36320a5fdbe0fd9255df7c68759c09e0d2b159"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_urls.py:URL.copy_with",
+            "httpx:httpx/_urls.py:URL.copy_merge_params",
+            "httpx:httpx/_urls.py:URL.copy_add_param",
+            "httpx:httpx/_urls.py:URL.copy_set_param",
+            "httpx:httpx/_urls.py:QueryParams.merge",
+            "httpx:httpx/_client.py:BaseClient._merge_url",
+            "httpx:httpx/_api.py:put",
+            "httpx:httpx/_urls.py:URL.__init__",
+            "httpx:httpx/_urls.py:URL.copy_remove_param",
+            "httpx:httpx/_api.py:patch"
+          ],
+          "query_id": "b75762d402cd693b9e1bebe75deb53e62638f11ab54b3cb276d98e8e7cdc5e23"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:BaseClient._merge_url",
+            "httpx:httpx/_urls.py:URL.join",
+            "httpx:httpx/_client.py:Client",
+            "httpx:httpx/_urls.py:URL",
+            "httpx:httpx/_client.py:BaseClient._redirect_url",
+            "httpx:httpx/_client.py:BaseClient.base_url",
+            "requests:src/requests/sessions.py:Session.get_adapter",
+            "httpx:httpx/_urls.py:URL.__init__",
+            "requests:src/requests/sessions.py:SessionRedirectMixin.resolve_redirects",
+            "httpx:httpx/_client.py:Client.__init__"
+          ],
+          "query_id": "e5a880cfbf3ddfb62688549ac87198223b277d300acafe09a1cd2a4ee0592f99"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:AsyncClient.stream",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.handle_async_request",
+            "httpx:httpx/_client.py:AsyncClient.send",
+            "httpx:httpx/_client.py:AsyncClient._send_single_request",
+            "httpx:httpx/_client.py:Client.send",
+            "httpx:httpx/_client.py:Client.stream",
+            "httpx:httpx/_client.py:Client._send_single_request",
+            "httpx:httpx/_transports/default.py:HTTPTransport.handle_request",
+            "httpx:httpx/_client.py:AsyncClient.get",
+            "httpx:httpx/_client.py:AsyncClient.post"
+          ],
+          "query_id": "d5037431331611173fd778d9a89742de36ca3d27619455003c11862ba33bfb26"
+        },
+        {
+          "documents": [
+            "requests:src/requests/auth.py:HTTPDigestAuth.handle_401",
+            "httpx:httpx/_auth.py:DigestAuth._parse_challenge",
+            "httpx:httpx/_auth.py:_DigestAuthChallenge",
+            "requests:src/requests/auth.py:HTTPDigestAuth.__call__",
+            "httpx:httpx/_auth.py:DigestAuth",
+            "httpx:httpx/_auth.py:DigestAuth.auth_flow",
+            "requests:src/requests/auth.py:HTTPDigestAuth",
+            "httpx:httpx/_auth.py:DigestAuth._build_auth_header",
+            "httpx:httpx/_auth.py:DigestAuth.__init__",
+            "httpx:httpx/_client.py:Client._send_handling_auth"
+          ],
+          "query_id": "635f7e5d91e1caea31ff8c814ebf4ee01bd84d3a28f65220626c7d55d2bcbff1"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:define",
+            "attrs:src/attr/_make.py:_ClassBuilder.build_class",
+            "attrs:src/attr/_make.py:attrs",
+            "attrs:src/attr/_make.py:_make_init_script",
+            "attrs:src/attr/_make.py:_ClassBuilder.__init__",
+            "attrs:src/attr/_make.py:_ClassBuilder._create_slots_class",
+            "attrs:src/attr/_make.py:_ClassBuilder",
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/_make.py:ClassProps.__init__",
+            "attrs:src/attr/_next_gen.py:inspect"
+          ],
+          "query_id": "13e55a522e10c882e4038eb04770a20c993f244653a934c7f4c26aab386a4574"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:asdict",
+            "attrs:src/attr/_next_gen.py:astuple",
+            "attrs:src/attr/_make.py:_collect_base_attrs",
+            "attrs:src/attr/_make.py:_transform_attrs",
+            "attrs:src/attr/_make.py:_attrs_to_init_script",
+            "attrs:src/attr/_make.py:_collect_base_attrs_broken",
+            "attrs:src/attr/_make.py:_ClassBuilder.__init__",
+            "attrs:src/attr/_make.py:attrs",
+            "attrs:src/attr/_make.py:_Attributes",
+            "attrs:src/attr/validators.py:_DeepMapping"
+          ],
+          "query_id": "67a8416658db2d76679e5db4a2441153c58691b287206e7554e2007812aeffe3"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:astuple",
+            "attrs:src/attr/_make.py:fields",
+            "packaging:src/packaging/metadata.py:InvalidMetadata.__reduce__",
+            "attrs:src/attr/_make.py:Factory.__getstate__",
+            "attrs:src/attr/_make.py:Attribute.__getstate__",
+            "attrs:src/attr/_make.py:_make_attr_tuple_class",
+            "attrs:src/attr/_make.py:_transform_attrs",
+            "requests:src/requests/adapters.py:HTTPAdapter.__getstate__",
+            "requests:src/requests/sessions.py:Session.__getstate__",
+            "packaging:src/packaging/version.py:Version.__getstate__"
+          ],
+          "query_id": "366263ed6093316080d8a39fceed87c5fdccb4df45ef9291c4cd65e7104b6ad7"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:Attribute.evolve",
+            "packaging:src/packaging/requirements.py:Requirement.__replace__",
+            "attrs:src/attr/_make.py:evolve",
+            "attrs:src/attr/_make.py:_transform_attrs",
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/_make.py:fields",
+            "attrs:src/attr/_make.py:attrs",
+            "attrs:src/attr/setters.py:pipe",
+            "attrs:src/attr/_next_gen.py:asdict",
+            "attrs:src/attr/_make.py:fields_dict"
+          ],
+          "query_id": "07cfbf2410884faa02b345ad44b06c0bc0b18ff77bb43c33723bad65cb8d53ec"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:make_class",
+            "attrs:src/attr/_make.py:_make_attr_tuple_class",
+            "attrs:src/attr/_make.py:attrs",
+            "attrs:src/attr/_make.py:_ClassBuilder.__init__",
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/_make.py:fields",
+            "attrs:src/attr/_make.py:fields_dict",
+            "attrs:src/attr/_make.py:_Attributes",
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_next_gen.py:define"
+          ],
+          "query_id": "ace8b47eb8236d5878a04ad2f9532c262c046d18ed1463032d610ce87dcc544f"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:fields_dict",
+            "attrs:src/attr/_make.py:fields",
+            "attrs:src/attr/_make.py:attrs",
+            "attrs:src/attr/_make.py:_collect_base_attrs",
+            "requests:src/requests/adapters.py:HTTPAdapter.__getstate__",
+            "attrs:src/attr/_make.py:_collect_base_attrs_broken",
+            "requests:src/requests/sessions.py:Session.__getstate__",
+            "attrs:src/attr/_next_gen.py:inspect",
+            "attrs:src/attr/exceptions.py:AttrsAttributeNotFoundError",
+            "attrs:src/attr/_make.py:_ClassBuilder.add_match_args"
+          ],
+          "query_id": "5aa7dce176001c4c98977b3ec17cc2fac61cbdeb2319624dc05af6f446b58e56"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_make.py:Factory",
+            "attrs:src/attr/converters.py:default_if_none",
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/_make.py:_CountingAttr.default",
+            "attrs:src/attr/exceptions.py:DefaultAlreadySetError",
+            "attrs:src/attr/_next_gen.py:define",
+            "attrs:src/attr/_make.py:Factory.__init__",
+            "attrs:src/attr/_make.py:_CountingAttr.__init__",
+            "attrs:src/attr/_make.py:Attribute.__init__"
+          ],
+          "query_id": "b4f7292de51966205cb293e40ebccedae0be12cf43b07042970e2afb37f71faa"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:validate",
+            "attrs:src/attr/_make.py:_AndValidator.__call__",
+            "attrs:src/attr/validators.py:_OrValidator.__call__",
+            "attrs:src/attr/_make.py:_AndValidator",
+            "attrs:src/attr/setters.py:validate",
+            "attrs:src/attr/validators.py:_DeepMapping.__call__",
+            "attrs:src/attr/validators.py:_DeepIterable.__call__",
+            "attrs:src/attr/validators.py:_NotValidator.__call__",
+            "attrs:src/attr/validators.py:_OrValidator",
+            "attrs:src/attr/validators.py:_OptionalValidator.__call__"
+          ],
+          "query_id": "7e4d17d3d8c8ce574e7b44cae10607b362bbf1f32ad37bdc0e44d7f1c942893b"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:ParamType.__call__",
+            "attrs:src/attr/converters.py:default_if_none",
+            "attrs:src/attr/_make.py:_assign_with_converter",
+            "click:src/click/types.py:StringParamType.convert",
+            "attrs:src/attr/validators.py:_OptionalValidator.__call__",
+            "click:src/click/types.py:FuncParamType.convert",
+            "attrs:src/attr/setters.py:convert",
+            "attrs:src/attr/converters.py:optional",
+            "click:src/click/types.py:UnprocessedParamType.convert",
+            "click:src/click/types.py:ParamType.convert"
+          ],
+          "query_id": "4d6b38053af9e1f4ddf1a3386ce66930de38b011644fe28fb13a2df5ffb79cc3"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/converters.py:to_bool",
+            "click:src/click/types.py:BoolParamType",
+            "click:src/click/types.py:BoolParamType.__repr__",
+            "packaging:src/packaging/markers.py:_evaluate_markers",
+            "packaging:src/packaging/markers.py:_eval_op",
+            "packaging:src/packaging/tags.py:_compute_32_bit_interpreter",
+            "click:src/click/types.py:BoolParamType.convert",
+            "packaging:src/packaging/tags.py:_abi3t_applies",
+            "attrs:src/attr/_make.py:_Nothing.__bool__",
+            "packaging:src/packaging/tags.py:_abi3_applies"
+          ],
+          "query_id": "ace076b9f28080bd1f597607fbe92b8b91e31eee52cd1fb623c61f0ae517130b"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/filters.py:exclude",
+            "attrs:src/attr/filters.py:include",
+            "packaging:src/packaging/metadata.py:InvalidMetadata.__reduce__",
+            "packaging:src/packaging/specifiers.py:_validate_pre",
+            "packaging:src/packaging/metadata.py:_Validator",
+            "httpx:httpx/_models.py:Response.__getstate__",
+            "httpx:httpx/_models.py:Request.__getstate__",
+            "packaging:src/packaging/requirements.py:Requirement.__getstate__",
+            "attrs:src/attr/validators.py:_DeepMapping",
+            "packaging:src/packaging/metadata.py:InvalidMetadata"
+          ],
+          "query_id": "1d157c86da238a37d8955f570c543865afa4a8210815311d2f0409f484260228"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/setters.py:frozen",
+            "attrs:src/attr/_make.py:Attribute.__setattr__",
+            "attrs:src/attr/exceptions.py:FrozenAttributeError",
+            "attrs:src/attr/exceptions.py:FrozenError",
+            "attrs:src/attr/_make.py:_frozen_setattrs",
+            "attrs:src/attr/exceptions.py:FrozenInstanceError",
+            "attrs:src/attr/_make.py:_frozen_delattrs",
+            "attrs:src/attr/exceptions.py:FrozenError.__init__",
+            "attrs:src/attr/exceptions.py:PythonTooOldError",
+            "attrs:src/attr/_make.py:_has_frozen_base_class"
+          ],
+          "query_id": "fc15f43d188f449dece9b0636356b63ce5399a7e083c527e90ba249eb5d78c28"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:_DeepIterable.__call__",
+            "attrs:src/attr/_make.py:_AndValidator.__call__",
+            "attrs:src/attr/validators.py:_OrValidator.__call__",
+            "attrs:src/attr/validators.py:_DeepMapping.__call__",
+            "attrs:src/attr/_make.py:and_",
+            "attrs:src/attr/_make.py:_AndValidator",
+            "packaging:src/packaging/pylock.py:_validate_hashes",
+            "attrs:src/attr/validators.py:deep_iterable",
+            "attrs:src/attr/_make.py:validate",
+            "attrs:src/attr/validators.py:_DeepIterable"
+          ],
+          "query_id": "6bceba1883c19001a0e17f07c7c39c783a5e41e7cdb80f8d1f517db827a80306"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:deep_mapping",
+            "attrs:src/attr/validators.py:_DeepMapping.__call__",
+            "attrs:src/attr/validators.py:_DeepMapping",
+            "requests:src/requests/structures.py:CaseInsensitiveDict.__eq__",
+            "packaging:src/packaging/pylock.py:_get",
+            "requests:src/requests/structures.py:LookupDict",
+            "packaging:src/packaging/pylock.py:_validate_hashes",
+            "requests:src/requests/utils.py:from_key_val_list",
+            "requests:src/requests/structures.py:CaseInsensitiveDict.__init__",
+            "packaging:src/packaging/pylock.py:Package._from_dict"
+          ],
+          "query_id": "b4629df70c4d83af5fd12d82cc78f0f9ebe03ba92078ef38b939b49a800e51e3"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:_OptionalValidator.__call__",
+            "attrs:src/attr/_make.py:_AndValidator.__call__",
+            "attrs:src/attr/validators.py:_OrValidator.__call__",
+            "attrs:src/attr/validators.py:_OptionalValidator",
+            "attrs:src/attr/validators.py:_DeepMapping.__call__",
+            "attrs:src/attr/setters.py:validate",
+            "attrs:src/attr/validators.py:optional",
+            "attrs:src/attr/_make.py:_AndValidator",
+            "attrs:src/attr/validators.py:_DeepIterable.__call__",
+            "attrs:src/attr/validators.py:_NotValidator.__call__"
+          ],
+          "query_id": "d58aa44a37fbe74f8b79959ed29018fd64d64bf39c8804d3d94dbdacbe668cd7"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:or_",
+            "attrs:src/attr/validators.py:_OrValidator.__call__",
+            "attrs:src/attr/_make.py:and_",
+            "attrs:src/attr/_make.py:_AndValidator.__call__",
+            "attrs:src/attr/validators.py:_OrValidator",
+            "attrs:src/attr/validators.py:optional",
+            "attrs:src/attr/validators.py:_OrValidator.__repr__",
+            "attrs:src/attr/validators.py:_DeepIterable.__call__",
+            "attrs:src/attr/_make.py:_AndValidator",
+            "attrs:src/attr/validators.py:_DeepMapping.__call__"
+          ],
+          "query_id": "a77cb11dd092ec00eb2fcc4909b464270561c64aa3c192498fc54c391353f01a"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "deb24eff8b952ccc4bf6bb0e8e2028e387219b563a0c3818b75047a4f16f2570"
+    },
+    "validation": {
+      "rankings": [
+        {
+          "documents": [
+            "requests:src/requests/auth.py:HTTPBasicAuth.__call__",
+            "requests:src/requests/auth.py:HTTPProxyAuth.__call__",
+            "requests:src/requests/auth.py:HTTPProxyAuth",
+            "requests:src/requests/auth.py:HTTPBasicAuth",
+            "httpx:httpx/_auth.py:BasicAuth",
+            "httpx:httpx/_client.py:BaseClient._build_request_auth",
+            "httpx:httpx/_auth.py:NetRCAuth.auth_flow",
+            "requests:src/requests/auth.py:_basic_auth_str",
+            "httpx:httpx/_auth.py:NetRCAuth",
+            "httpx:httpx/_auth.py:BasicAuth.auth_flow"
+          ],
+          "query_id": "0e8afc4f7390a48bb62829b784dff4ae6c3ae6fc91d45826dadf791238b862a9"
+        },
+        {
+          "documents": [
+            "requests:src/requests/utils.py:requote_uri",
+            "requests:src/requests/utils.py:unquote_unreserved",
+            "packaging:src/packaging/direct_url.py:_strip_url",
+            "requests:src/requests/utils.py:urldefragauth",
+            "packaging:src/packaging/pylock.py:_url_name",
+            "requests:src/requests/models.py:PreparedRequest.prepare_url",
+            "httpx:httpx/_urls.py:URL.password",
+            "httpx:httpx/_urls.py:URL.path",
+            "requests:src/requests/utils.py:prepend_scheme_if_needed",
+            "httpx:httpx/_urls.py:URL.__repr__"
+          ],
+          "query_id": "b5cadc53a53f2a2a68a64f7b7579568308d4787aa10e88fd042a9c879bebfc65"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_urls.py:QueryParams.get_list",
+            "httpx:httpx/_urls.py:QueryParams.values",
+            "httpx:httpx/_urls.py:QueryParams.multi_items",
+            "httpx:httpx/_urls.py:QueryParams.items",
+            "httpx:httpx/_urls.py:QueryParams.get",
+            "httpx:httpx/_urls.py:QueryParams",
+            "httpx:httpx/_urls.py:URL.params",
+            "httpx:httpx/_urls.py:URL.copy_merge_params",
+            "httpx:httpx/_urls.py:URL.copy_set_param",
+            "httpx:httpx/_urls.py:QueryParams.__init__"
+          ],
+          "query_id": "d64eb8dd0307cceb76604a425b729a1e7462d819a13e6a26c436221cd8092a08"
+        },
+        {
+          "documents": [
+            "httpx:httpx/_client.py:AsyncClient.aclose",
+            "httpx:httpx/_client.py:Client.close",
+            "httpx:httpx/_transports/default.py:AsyncHTTPTransport.aclose",
+            "httpx:httpx/_client.py:AsyncClient.__aexit__",
+            "requests:src/requests/adapters.py:HTTPAdapter.close",
+            "httpx:httpx/_models.py:Response.aclose",
+            "httpx:httpx/_transports/default.py:HTTPTransport.close",
+            "httpx:httpx/_client.py:Client.__exit__",
+            "httpx:httpx/_models.py:Response.close",
+            "httpx:httpx/_client.py:AsyncClient.__aenter__"
+          ],
+          "query_id": "24364546307d2ac57e6f5068c44c108470bc1f71d5c2a301d6d6cbbae6c80360"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/_make.py:attrib",
+            "attrs:src/attr/_next_gen.py:field",
+            "attrs:src/attr/_make.py:_CountingAttr.__init__",
+            "attrs:src/attr/_make.py:Attribute.__init__",
+            "attrs:src/attr/_make.py:attrs",
+            "attrs:src/attr/_make.py:ClassProps.__init__",
+            "attrs:src/attr/_next_gen.py:define",
+            "attrs:src/attr/_make.py:_ClassBuilder.__init__",
+            "attrs:src/attr/_make.py:_Attributes",
+            "attrs:src/attr/_make.py:fields_dict"
+          ],
+          "query_id": "6dd2703d58a68cf0f905099fc0a5e1e07e71962f552e59c49a2182ea603dd1a8"
+        },
+        {
+          "documents": [
+            "attrs:src/attr/validators.py:_MatchesReValidator.__call__",
+            "attrs:src/attr/validators.py:_MatchesReValidator",
+            "attrs:src/attr/validators.py:matches_re",
+            "packaging:src/packaging/metadata.py:_Validator._process_requires_python",
+            "attrs:src/attr/validators.py:_MatchesReValidator.__repr__",
+            "packaging:src/packaging/requirements.py:Requirement.__replace__",
+            "packaging:src/packaging/metadata.py:_Validator._process_summary",
+            "packaging:src/packaging/metadata.py:InvalidMetadata.__init__",
+            "packaging:src/packaging/metadata.py:_Validator._process_name",
+            "packaging:src/packaging/requirements.py:Requirement.__init__"
+          ],
+          "query_id": "a7a7f7aae01e6ccbe804b7d6f3095ddedfe8ddf035386793f041b2164d8ba772"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "f89b324e00c9fe2913c6bde22a4087af85dd6d40bdb9d77566711b9ecf66be8d"
+    }
+  }
+}

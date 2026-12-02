@@ -1,0 +1,1230 @@
+{
+  "bm25": {
+    "final_test": {
+      "rankings": [
+        {
+          "documents": [
+            "click:src/click/testing.py:CliRunner",
+            "click:src/click/testing.py:Result",
+            "click:src/click/exceptions.py:Exit",
+            "click:src/click/shell_completion.py:shell_complete",
+            "click:src/click/core.py:CommandCollection",
+            "click:src/click/core.py:Command",
+            "click:src/click/exceptions.py:UsageError",
+            "click:src/click/core.py:Group",
+            "click:src/click/termui.py:pause",
+            "click:src/click/decorators.py:help_option"
+          ],
+          "query_id": "030728e3aeaf8129d34e7e9707fc24f0517907fb0a7c4d2a56f1075f0823eab4"
+        },
+        {
+          "documents": [
+            "click:src/click/formatting.py:HelpFormatter",
+            "click:src/click/core.py:Command",
+            "click:src/click/formatting.py:wrap_text",
+            "click:src/click/shell_completion.py:FishComplete",
+            "click:src/click/exceptions.py:UsageError",
+            "click:src/click/utils.py:PacifyFlushWrapper",
+            "click:src/click/core.py:Group",
+            "click:src/click/utils.py:make_default_short_help",
+            "click:src/click/shell_completion.py:ZshComplete",
+            "click:src/click/shell_completion.py:CompletionItem"
+          ],
+          "query_id": "a0b0db20b9a117edcf2030e5aa2eec6526bc8c2be897a56ef855667a98858608"
+        },
+        {
+          "documents": [
+            "click:src/click/utils.py:echo",
+            "click:src/click/types.py:DateTime",
+            "click:src/click/termui.py:style",
+            "click:src/click/utils.py:format_filename",
+            "click:src/click/termui.py:unstyle",
+            "click:src/click/core.py:Parameter",
+            "click:src/click/termui.py:get_pager_file",
+            "packaging:src/packaging/metadata.py:parse_email",
+            "packaging:src/packaging/specifiers.py:_pep440_filter_prereleases",
+            "click:src/click/termui.py:echo_via_pager"
+          ],
+          "query_id": "1faaf644198e946f83091731fdf12c72f0e722385dc809d5ed565c446e0bdfb3"
+        },
+        {
+          "documents": [
+            "click:src/click/core.py:Option",
+            "click:src/click/termui.py:prompt",
+            "click:src/click/types.py:Tuple",
+            "click:src/click/termui.py:confirm",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "click:src/click/decorators.py:password_option",
+            "click:src/click/core.py:ParameterSource",
+            "click:src/click/types.py:ParamType",
+            "click:src/click/types.py:_NumberRangeBase",
+            "click:src/click/termui.py:_readline_prompt"
+          ],
+          "query_id": "a13fdb5ec501475eb603bc27c81cbebb09bb0917fd5f60d8a0f3f51b3482083c"
+        },
+        {
+          "documents": [
+            "click:src/click/decorators.py:pass_meta_key",
+            "click:src/click/core.py:Group",
+            "click:src/click/decorators.py:make_pass_decorator",
+            "click:src/click/globals.py:get_current_context",
+            "click:src/click/shell_completion.py:_is_incomplete_argument",
+            "click:src/click/decorators.py:pass_context",
+            "click:src/click/core.py:Command",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "click:src/click/core.py:iter_params_for_processing",
+            "click:src/click/decorators.py:argument"
+          ],
+          "query_id": "ec6626f17d0bf8af674b913d6bc67a2788a991bd99e4f00384056466528e6f75"
+        },
+        {
+          "documents": [
+            "click:src/click/termui.py:get_pager_file",
+            "click:src/click/termui.py:echo_via_pager",
+            "click:src/click/testing.py:CliRunner",
+            "click:src/click/utils.py:echo",
+            "click:src/click/termui.py:_readline_prompt",
+            "click:src/click/testing.py:Result",
+            "packaging:src/packaging/metadata.py:_get_payload",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "click:src/click/termui.py:pause",
+            "click:src/click/types.py:File"
+          ],
+          "query_id": "6a561dd414973ea17ae58f4fc644f48f2191e22f66ce38be179753551fd1a753"
+        },
+        {
+          "documents": [
+            "click:src/click/utils.py:_detect_program_name",
+            "click:src/click/types.py:Path",
+            "click:src/click/termui.py:edit",
+            "click:src/click/utils.py:format_filename",
+            "click:src/click/utils.py:open_file",
+            "packaging:src/packaging/pylock.py:is_valid_pylock_path",
+            "packaging:src/packaging/specifiers.py:_fast_match",
+            "packaging:src/packaging/direct_url.py:DirectUrl",
+            "click:src/click/utils.py:LazyFile",
+            "click:src/click/types.py:File"
+          ],
+          "query_id": "ad508533a99ce9a1f0a709e7f506397da360e101f38ebae9be3b787e1aacfec3"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:Choice",
+            "packaging:src/packaging/licenses/__init__.py:_validate_expression_syntax",
+            "packaging:src/packaging/metadata.py:parse_email",
+            "click:src/click/types.py:Tuple",
+            "click:src/click/termui.py:_mask_hidden_input",
+            "click:src/click/types.py:BoolParamType",
+            "packaging:src/packaging/metadata.py:_parse_project_urls",
+            "click:src/click/shell_completion.py:split_arg_string",
+            "click:src/click/types.py:DateTime",
+            "click:src/click/core.py:Parameter"
+          ],
+          "query_id": "e8ed8253285ae2705e128d67eb420a05a742b9d5e91fb555cc9d795698e004b2"
+        },
+        {
+          "documents": [
+            "click:src/click/utils.py:_expand_args",
+            "click:src/click/termui.py:edit",
+            "click:src/click/types.py:ParamType",
+            "click:src/click/utils.py:_detect_program_name",
+            "click:src/click/termui.py:getchar",
+            "click:src/click/core.py:Command",
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "click:src/click/core.py:Option",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "packaging:src/packaging/licenses/__init__.py:_validate_expression_syntax"
+          ],
+          "query_id": "6e399d93962d346df9032d6ab7f09c4a67b1ec1ef4e701063fd11e6a8307fc3b"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:IntRange",
+            "click:src/click/types.py:FloatRange",
+            "packaging:src/packaging/utils.py:is_normalized_name",
+            "click:src/click/shell_completion.py:_is_incomplete_argument",
+            "click:src/click/types.py:ParamType",
+            "click:src/click/types.py:_NumberRangeBase",
+            "click:src/click/types.py:DateTime",
+            "click:src/click/core.py:Option",
+            "packaging:src/packaging/specifiers.py:BaseSpecifier",
+            "click:src/click/core.py:_check_iter"
+          ],
+          "query_id": "a17f8b7faece66b9165735333e4075b18368aacd50823fb566617b82cb558a6a"
+        },
+        {
+          "documents": [
+            "click:src/click/shell_completion.py:FishComplete",
+            "click:src/click/shell_completion.py:CompletionItem",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "click:src/click/core.py:Parameter",
+            "click:src/click/shell_completion.py:add_completion_class",
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "click:src/click/shell_completion.py:shell_complete",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "click:src/click/shell_completion.py:ShellComplete",
+            "click:src/click/shell_completion.py:get_completion_class"
+          ],
+          "query_id": "87e348ba0e5fb48f45ccf75c735e94d6b86dddf4680ffc36157ba6b9a54ea4d4"
+        },
+        {
+          "documents": [
+            "click:src/click/core.py:CommandCollection",
+            "click:src/click/core.py:Group",
+            "click:src/click/shell_completion.py:get_completion_class",
+            "click:src/click/utils.py:_detect_program_name",
+            "click:src/click/shell_completion.py:add_completion_class",
+            "packaging:src/packaging/pylock.py:Pylock",
+            "click:src/click/decorators.py:version_option",
+            "click:src/click/core.py:Command",
+            "packaging:src/packaging/dependency_groups.py:resolve_dependency_groups",
+            "click:src/click/termui.py:getchar"
+          ],
+          "query_id": "267e86705308c607e923cc80cfc73dd24ed649c476cfc83984c8b76dec16ef2b"
+        },
+        {
+          "documents": [
+            "click:src/click/parser.py:_OptionParser",
+            "click:src/click/decorators.py:option",
+            "click:src/click/exceptions.py:UsageError",
+            "click:src/click/utils.py:get_binary_stream",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "click:src/click/exceptions.py:NoSuchOption",
+            "click:src/click/exceptions.py:BadOptionUsage",
+            "click:src/click/decorators.py:help_option",
+            "click:src/click/decorators.py:version_option",
+            "click:src/click/utils.py:get_text_stream"
+          ],
+          "query_id": "e9d51721df78ecb2237ef19eda48901f644aea173865e72f17b0f322bb2b0455"
+        },
+        {
+          "documents": [
+            "click:src/click/utils.py:get_app_dir",
+            "packaging:src/packaging/markers.py:default_environment",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/markers.py:_cached_default_environment",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "click:src/click/types.py:File",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "click:src/click/termui.py:launch",
+            "packaging:src/packaging/markers.py:Environment"
+          ],
+          "query_id": "8a474e3f7d35377dc7594361c4386cca9cc89e0529147ef7127c75652c558528"
+        },
+        {
+          "documents": [
+            "click:src/click/core.py:Command",
+            "click:src/click/exceptions.py:BadParameter",
+            "click:src/click/decorators.py:command",
+            "click:src/click/core.py:CommandCollection",
+            "click:src/click/core.py:iter_params_for_processing",
+            "click:src/click/core.py:Parameter",
+            "click:src/click/decorators.py:group",
+            "click:src/click/core.py:Group",
+            "click:src/click/core.py:Option",
+            "click:src/click/decorators.py:confirmation_option"
+          ],
+          "query_id": "fe3371422eba5bdd62a581544acc6c886dd74d22d69e02a96a664a2d39fbb1ad"
+        },
+        {
+          "documents": [
+            "click:src/click/formatting.py:HelpFormatter",
+            "click:src/click/formatting.py:measure_table",
+            "click:src/click/formatting.py:wrap_text",
+            "click:src/click/core.py:Context",
+            "click:src/click/core.py:Command",
+            "click:src/click/shell_completion.py:FishComplete",
+            "packaging:src/packaging/dependency_groups.py:resolve_dependency_groups",
+            "click:src/click/utils.py:make_default_short_help",
+            "click:src/click/shell_completion.py:CompletionItem",
+            "click:src/click/core.py:Option"
+          ],
+          "query_id": "11806858cf228fafd47ee034a7a358510687313d81571de9c87db5464ec8c988"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/markers.py:_normalize_extras",
+            "packaging:src/packaging/pylock.py:Pylock",
+            "packaging:src/packaging/markers.py:_eval_extra_set",
+            "packaging:src/packaging/metadata.py:RFC822Policy",
+            "packaging:src/packaging/markers.py:default_environment",
+            "packaging:src/packaging/markers.py:_evaluate_markers",
+            "packaging:src/packaging/markers.py:InvalidMarker",
+            "packaging:src/packaging/specifiers.py:Specifier"
+          ],
+          "query_id": "09a0d5ecedddc7d58ad8931dc95bfeb32c8e26cd0ee7b5b0ebd4bace6c9736c3"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:create_compatible_tags_selector",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/tags.py:Tag",
+            "packaging:src/packaging/pylock.py:PackageWheel",
+            "packaging:src/packaging/tags.py:pure_python_tags",
+            "packaging:src/packaging/pylock.py:PackageSdist"
+          ],
+          "query_id": "fb1b767742f052f905952c7709fbad2c8ea93db0b043c18464a4e58426068a39"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression",
+            "packaging:src/packaging/utils.py:canonicalize_version",
+            "packaging:src/packaging/markers.py:_normalize",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/metadata.py:parse_email",
+            "packaging:src/packaging/markers.py:_prepare_extra",
+            "click:src/click/testing.py:_NamedTextIOWrapper",
+            "packaging:src/packaging/utils.py:is_normalized_name",
+            "click:src/click/decorators.py:version_option"
+          ],
+          "query_id": "6e9833107c62957f320f150bae4c98d99bbb4b7ad9853db6ffc153807085444a"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "click:src/click/utils.py:format_filename",
+            "packaging:src/packaging/pylock.py:Package",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/metadata.py:_get_payload",
+            "packaging:src/packaging/version.py:Version",
+            "click:src/click/shell_completion.py:BashComplete",
+            "packaging:src/packaging/markers.py:_cached_default_environment",
+            "packaging:src/packaging/pylock.py:PackageSdist",
+            "click:src/click/core.py:CommandCollection"
+          ],
+          "query_id": "cfddb359af44029ad6c6a62f20eab6b99e1f133e19ee26fa164e22426d9de518"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/version.py:_cmpkey",
+            "packaging:src/packaging/specifiers.py:_fast_match",
+            "packaging:src/packaging/version.py:_Version",
+            "packaging:src/packaging/version.py:Version",
+            "packaging:src/packaging/markers.py:_pep440_python_full_version",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "packaging:src/packaging/specifiers.py:_apply_prereleases_filter",
+            "packaging:src/packaging/version.py:normalize_pre",
+            "packaging:src/packaging/version.py:_validate_epoch",
+            "packaging:src/packaging/version.py:_parse_letter_version"
+          ],
+          "query_id": "cd35d50478c835e3805cda37d8024aaa21304a9bbcc0c60d903bc6ec72808e38"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/specifiers.py:BaseSpecifier",
+            "packaging:src/packaging/specifiers.py:_fast_match",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "packaging:src/packaging/tags.py:_is_threaded_cpython",
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "click:src/click/decorators.py:version_option",
+            "packaging:src/packaging/version.py:Version",
+            "click:src/click/types.py:BoolParamType",
+            "packaging:src/packaging/tags.py:ios_platforms",
+            "click:src/click/shell_completion.py:BashComplete"
+          ],
+          "query_id": "5c0ab5e837d4d20f6f25b78856b21b10fd120b0ddd95b5633333ea1ddb82a08d"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/markers.py:Environment",
+            "packaging:src/packaging/pylock.py:Pylock",
+            "packaging:src/packaging/markers.py:UndefinedComparison",
+            "packaging:src/packaging/markers.py:UndefinedEnvironmentName",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/markers.py:_cached_default_environment",
+            "packaging:src/packaging/markers.py:Marker",
+            "click:src/click/utils.py:get_app_dir",
+            "click:src/click/utils.py:format_filename",
+            "packaging:src/packaging/tags.py:android_platforms"
+          ],
+          "query_id": "913727fecf8444d682521aaf09f39c7cfeb72ba7c7a15f4ac2d97f3d04362795"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/markers.py:default_environment",
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "packaging:src/packaging/markers.py:_eval_extra_set",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/markers.py:UndefinedEnvironmentName",
+            "packaging:src/packaging/markers.py:_evaluate_markers",
+            "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression",
+            "packaging:src/packaging/licenses/__init__.py:InvalidLicenseExpression",
+            "packaging:src/packaging/licenses/__init__.py:_validate_expression_syntax",
+            "packaging:src/packaging/markers.py:_cached_default_environment"
+          ],
+          "query_id": "71905e959a5c82832fc0839e5a65648c218f01876570ea908ae887abe08e711c"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:interpreter_abi",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "packaging:src/packaging/tags.py:platform_tags",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/tags.py:pure_python_tags",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:Tag"
+          ],
+          "query_id": "8818cafc1360ca8fb9c50a8df5b6544486c180a9792ad6792c6f5a31c6a571ea"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "packaging:src/packaging/tags.py:TooManyTagsError",
+            "packaging:src/packaging/tags.py:create_compatible_tags_selector",
+            "packaging:src/packaging/tags.py:Tag",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "click:src/click/utils.py:_expand_args",
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "packaging:src/packaging/pylock.py:PackageWheel",
+            "packaging:src/packaging/specifiers.py:SpecifierSet"
+          ],
+          "query_id": "d9fbcb1ef453e47d4c6eecbc91ae9275f31e8cc763442b1d8cb915fec59e7163"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "packaging:src/packaging/tags.py:ios_platforms",
+            "packaging:src/packaging/tags.py:platform_tags",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/markers.py:_cached_default_environment",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/tags.py:pure_python_tags",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "click:src/click/utils.py:get_app_dir"
+          ],
+          "query_id": "7c4dfd2df9f5351b9ad01d0eb6f90e248f09ed1d3fd8c3b2bcc6a6881299c9f0"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/metadata.py:parse_email",
+            "packaging:src/packaging/metadata.py:Metadata",
+            "click:src/click/decorators.py:version_option",
+            "packaging:src/packaging/metadata.py:RFC822Message",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "click:src/click/parser.py:_OptionParser",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "click:src/click/termui.py:_interpret_color",
+            "click:src/click/shell_completion.py:CompletionItem",
+            "packaging:src/packaging/metadata.py:RawMetadata"
+          ],
+          "query_id": "fff3942edc552a78eb4f2fcf0ad0492d158e1a1b7a15e7d6199ec518247a653a"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression",
+            "packaging:src/packaging/licenses/__init__.py:_validate_expression_syntax",
+            "packaging:src/packaging/licenses/__init__.py:InvalidLicenseExpression",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "packaging:src/packaging/dependency_groups.py:_normalize_group_names",
+            "packaging:src/packaging/markers.py:_prepare_extra",
+            "packaging:src/packaging/markers.py:_normalize",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "packaging:src/packaging/utils.py:is_normalized_name"
+          ],
+          "query_id": "88373af6a1bed16ef8d21e0b1c362bc3dfa5288033e06604ace9a0ef4648bd84"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/pylock.py:Package",
+            "packaging:src/packaging/direct_url.py:DirectUrl",
+            "packaging:src/packaging/pylock.py:PackageArchive",
+            "packaging:src/packaging/pylock.py:PackageVcs",
+            "packaging:src/packaging/direct_url.py:VcsInfo",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/direct_url.py:DirInfo",
+            "packaging:src/packaging/pylock.py:PackageSdist",
+            "packaging:src/packaging/direct_url.py:ArchiveInfo",
+            "packaging:src/packaging/direct_url.py:_strip_url"
+          ],
+          "query_id": "930f52d4150fb37244bf219260e80c121c8db7429568340c38f39bee80362329"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/pylock.py:is_valid_pylock_path",
+            "packaging:src/packaging/pylock.py:PackageWheel",
+            "packaging:src/packaging/pylock.py:PackageSdist",
+            "click:src/click/utils.py:format_filename",
+            "packaging:src/packaging/pylock.py:Pylock",
+            "click:src/click/termui.py:edit",
+            "click:src/click/termui.py:launch",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/version.py:_adapt_possessive",
+            "packaging:src/packaging/pylock.py:_get"
+          ],
+          "query_id": "d126ef5390e6ab648091a9289a48cad606c8599a1d5e391ae5324ed9ea5569ff"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/pylock.py:Pylock",
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "click:src/click/utils.py:open_file",
+            "click:src/click/utils.py:echo",
+            "click:src/click/types.py:_is_file_like",
+            "click:src/click/termui.py:secho",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "click:src/click/testing.py:_FDCapture",
+            "click:src/click/termui.py:getchar",
+            "click:src/click/types.py:File"
+          ],
+          "query_id": "3257eda2e1c4c223f1135e2d64c87a61c53059f25227a393d35d6ba0fac51400"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "7450f70677ea37ed5b1cb3045d72de77a7d32441481a59377f9aaba951c10277"
+    },
+    "validation": {
+      "rankings": [
+        {
+          "documents": [
+            "click:src/click/termui.py:confirm",
+            "click:src/click/decorators.py:confirmation_option",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "click:src/click/core.py:Command",
+            "packaging:src/packaging/version.py:_cmpkey",
+            "click:src/click/core.py:Group",
+            "click:src/click/termui.py:pause",
+            "packaging:src/packaging/metadata.py:_parse_project_urls",
+            "click:src/click/shell_completion.py:_resolve_context",
+            "click:src/click/core.py:Parameter"
+          ],
+          "query_id": "56675dda0cfababa1e0612a883a659dbab98b0d60f58f4e3c0fb5513e57b64c4"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/version.py:Version",
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:pure_python_tags",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "packaging:src/packaging/tags.py:Tag",
+            "packaging:src/packaging/requirements.py:Requirement",
+            "packaging:src/packaging/tags.py:interpreter_abi"
+          ],
+          "query_id": "fca2d4d28b7356f0124f74288417879ec741f4ff37ccbf80d775a23e279dadf9"
+        },
+        {
+          "documents": [
+            "click:src/click/globals.py:get_current_context",
+            "click:src/click/globals.py:push_context",
+            "click:src/click/globals.py:pop_context",
+            "click:src/click/shell_completion.py:_resolve_incomplete",
+            "click:src/click/parser.py:_Option",
+            "click:src/click/exceptions.py:UsageError",
+            "click:src/click/core.py:Command",
+            "click:src/click/core.py:_complete_visible_commands",
+            "packaging:src/packaging/metadata.py:RFC822Policy",
+            "click:src/click/core.py:Context"
+          ],
+          "query_id": "b19d87db459edbe6c139118679f05e430a5bb8cfef7b7f86a456298d58864bbc"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/dependency_groups.py:DependencyGroupResolver",
+            "packaging:src/packaging/dependency_groups.py:DependencyGroupInclude",
+            "packaging:src/packaging/dependency_groups.py:CyclicDependencyGroup",
+            "packaging:src/packaging/dependency_groups.py:resolve_dependency_groups",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/dependency_groups.py:InvalidDependencyGroupObject",
+            "packaging:src/packaging/dependency_groups.py:_normalize_group_names",
+            "click:src/click/core.py:CommandCollection",
+            "packaging:src/packaging/dependency_groups.py:DuplicateGroupNames",
+            "click:src/click/parser.py:_unpack_args"
+          ],
+          "query_id": "95e766c9feaeddcb36a44de6bdc5cc629dd0091a4597538a7783c1d4e225a754"
+        },
+        {
+          "documents": [
+            "click:src/click/termui.py:clear",
+            "click:src/click/utils.py:echo",
+            "click:src/click/termui.py:unstyle",
+            "click:src/click/termui.py:get_pager_file",
+            "click:src/click/testing.py:Result",
+            "click:src/click/formatting.py:wrap_text",
+            "click:src/click/termui.py:raw_terminal",
+            "click:src/click/termui.py:getchar",
+            "click:src/click/testing.py:StreamMixer",
+            "click:src/click/shell_completion.py:FishComplete"
+          ],
+          "query_id": "e5740f25b0003a1b0a30d8564504bd2b185bbfe55baf5fef4d275ee091acf5c8"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "click:src/click/decorators.py:version_option",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "packaging:src/packaging/specifiers.py:SpecifierSet",
+            "packaging:src/packaging/requirements.py:Requirement",
+            "packaging:src/packaging/metadata.py:Metadata",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "click:src/click/types.py:DateTime"
+          ],
+          "query_id": "f9023045e779b9a0ea6a8cffeb538d2c141cb7e9949e055d7a92b9b9c29c3bc9"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:android_platforms",
+            "click:src/click/termui.py:prompt",
+            "click:src/click/core.py:Parameter",
+            "click:src/click/decorators.py:command",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "click:src/click/exceptions.py:BadArgumentUsage",
+            "packaging:src/packaging/utils.py:canonicalize_version",
+            "click:src/click/core.py:Group",
+            "packaging:src/packaging/version.py:_validate_local"
+          ],
+          "query_id": "c9f6acfa31ac8d18a6da8e391f631c19a9d646a0f4534f656084e0d5328e809e"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/direct_url.py:ArchiveInfo",
+            "packaging:src/packaging/pylock.py:PackageArchive",
+            "packaging:src/packaging/direct_url.py:DirectUrl",
+            "packaging:src/packaging/direct_url.py:DirInfo",
+            "packaging:src/packaging/pylock.py:Package",
+            "packaging:src/packaging/pylock.py:PackageWheel",
+            "packaging:src/packaging/pylock.py:PackageSdist",
+            "packaging:src/packaging/direct_url.py:VcsInfo",
+            "packaging:src/packaging/metadata.py:_parse_project_urls",
+            "packaging:src/packaging/direct_url.py:_DirectUrlRequiredKeyError"
+          ],
+          "query_id": "0245ac6ad34e59da5ae341d5386eb096c5d06d8e81599be2daff4e0c8804b346"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "f33438be4afba72d9e97cc7e70b875bbb6e65ed43834e30dd1f88a703a3a40a6"
+    }
+  },
+  "coderankembed": {
+    "final_test": {
+      "rankings": [
+        {
+          "documents": [
+            "click:src/click/testing.py:CliRunner",
+            "click:src/click/testing.py:Result",
+            "click:src/click/testing.py:EchoingStdin",
+            "click:src/click/core.py:Context",
+            "click:src/click/shell_completion.py:shell_complete",
+            "click:src/click/testing.py:_FDCapture",
+            "click:src/click/termui.py:pause",
+            "click:src/click/core.py:_BaseCommand",
+            "click:src/click/core.py:_MultiCommand",
+            "click:src/click/core.py:Group"
+          ],
+          "query_id": "030728e3aeaf8129d34e7e9707fc24f0517907fb0a7c4d2a56f1075f0823eab4"
+        },
+        {
+          "documents": [
+            "click:src/click/formatting.py:HelpFormatter",
+            "click:src/click/utils.py:make_default_short_help",
+            "click:src/click/exceptions.py:NoArgsIsHelpError",
+            "click:src/click/decorators.py:help_option",
+            "click:src/click/formatting.py:wrap_text",
+            "click:src/click/core.py:Command",
+            "click:src/click/types.py:OptionHelpExtra",
+            "click:src/click/core.py:Context",
+            "click:src/click/decorators.py:option",
+            "click:src/click/decorators.py:argument"
+          ],
+          "query_id": "a0b0db20b9a117edcf2030e5aa2eec6526bc8c2be897a56ef855667a98858608"
+        },
+        {
+          "documents": [
+            "click:src/click/termui.py:style",
+            "click:src/click/termui.py:_interpret_color",
+            "click:src/click/termui.py:clear",
+            "click:src/click/utils.py:echo",
+            "click:src/click/termui.py:echo_via_pager",
+            "click:src/click/testing.py:EchoingStdin",
+            "click:src/click/termui.py:secho",
+            "click:src/click/termui.py:pause",
+            "click:src/click/formatting.py:HelpFormatter",
+            "click:src/click/termui.py:getchar"
+          ],
+          "query_id": "1faaf644198e946f83091731fdf12c72f0e722385dc809d5ed565c446e0bdfb3"
+        },
+        {
+          "documents": [
+            "click:src/click/termui.py:hidden_prompt_func",
+            "click:src/click/termui.py:_mask_hidden_input",
+            "click:src/click/termui.py:prompt",
+            "click:src/click/termui.py:_readline_prompt",
+            "click:src/click/decorators.py:password_option",
+            "packaging:src/packaging/pylock.py:_toml_value",
+            "click:src/click/termui.py:_build_prompt",
+            "packaging:src/packaging/tags.py:_get_config_var",
+            "click:src/click/decorators.py:confirmation_option",
+            "packaging:src/packaging/version.py:_validate_dev"
+          ],
+          "query_id": "a13fdb5ec501475eb603bc27c81cbebb09bb0917fd5f60d8a0f3f51b3482083c"
+        },
+        {
+          "documents": [
+            "click:src/click/decorators.py:pass_context",
+            "click:src/click/decorators.py:pass_obj",
+            "click:src/click/decorators.py:make_pass_decorator",
+            "click:src/click/decorators.py:pass_meta_key",
+            "click:src/click/decorators.py:argument",
+            "click:src/click/decorators.py:option",
+            "click:src/click/decorators.py:command",
+            "click:src/click/decorators.py:group",
+            "click:src/click/globals.py:push_context",
+            "click:src/click/utils.py:KeepOpenFile"
+          ],
+          "query_id": "ec6626f17d0bf8af674b913d6bc67a2788a991bd99e4f00384056466528e6f75"
+        },
+        {
+          "documents": [
+            "click:src/click/termui.py:echo_via_pager",
+            "click:src/click/termui.py:get_pager_file",
+            "click:src/click/shell_completion.py:_resolve_context",
+            "click:src/click/formatting.py:HelpFormatter",
+            "click:src/click/exceptions.py:NoSuchCommand",
+            "click:src/click/shell_completion.py:shell_complete",
+            "click:src/click/termui.py:progressbar",
+            "click:src/click/exceptions.py:UsageError",
+            "click:src/click/termui.py:raw_terminal",
+            "click:src/click/termui.py:pause"
+          ],
+          "query_id": "6a561dd414973ea17ae58f4fc644f48f2191e22f66ce38be179753551fd1a753"
+        },
+        {
+          "documents": [
+            "click:src/click/utils.py:LazyFile",
+            "click:src/click/types.py:File",
+            "click:src/click/utils.py:KeepOpenFile",
+            "click:src/click/utils.py:open_file",
+            "click:src/click/types.py:Path",
+            "click:src/click/exceptions.py:FileError",
+            "click:src/click/exceptions.py:NoArgsIsHelpError",
+            "click:src/click/testing.py:_FDCapture",
+            "click:src/click/types.py:FileInfoDict",
+            "click:src/click/utils.py:PacifyFlushWrapper"
+          ],
+          "query_id": "ad508533a99ce9a1f0a709e7f506397da360e101f38ebae9be3b787e1aacfec3"
+        },
+        {
+          "documents": [
+            "click:src/click/parser.py:_normalize_opt",
+            "packaging:src/packaging/markers.py:_normalize",
+            "packaging:src/packaging/markers.py:_prepare_extra",
+            "packaging:src/packaging/pylock.py:_toml_value",
+            "click:src/click/parser.py:_split_opt",
+            "click:src/click/utils.py:_posixify",
+            "packaging:src/packaging/markers.py:_format_marker",
+            "packaging:src/packaging/version.py:normalize_pre",
+            "packaging:src/packaging/dependency_groups.py:_normalize_name",
+            "packaging:src/packaging/specifiers.py:_fast_match"
+          ],
+          "query_id": "e8ed8253285ae2705e128d67eb420a05a742b9d5e91fb555cc9d795698e004b2"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:Path",
+            "packaging:src/packaging/pylock.py:_validate_path_url",
+            "click:src/click/types.py:PathInfoDict",
+            "packaging:src/packaging/pylock.py:is_valid_pylock_path",
+            "click:src/click/types.py:File",
+            "packaging:src/packaging/version.py:_validate_dev",
+            "packaging:src/packaging/version.py:_validate_pre",
+            "click:src/click/shell_completion.py:_is_incomplete_argument",
+            "packaging:src/packaging/specifiers.py:_validate_spec",
+            "click:src/click/exceptions.py:NoArgsIsHelpError"
+          ],
+          "query_id": "6e399d93962d346df9032d6ab7f09c4a67b1ec1ef4e701063fd11e6a8307fc3b"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:IntRange",
+            "packaging:src/packaging/version.py:_validate_epoch",
+            "packaging:src/packaging/version.py:_validate_post",
+            "packaging:src/packaging/version.py:_validate_dev",
+            "packaging:src/packaging/version.py:_validate_release",
+            "click:src/click/types.py:_NumberRangeBase",
+            "packaging:src/packaging/version.py:_validate_pre",
+            "click:src/click/types.py:IntParamType",
+            "click:src/click/types.py:_NumberParamTypeBase",
+            "click:src/click/types.py:FloatRange"
+          ],
+          "query_id": "a17f8b7faece66b9165735333e4075b18368aacd50823fb566617b82cb558a6a"
+        },
+        {
+          "documents": [
+            "click:src/click/shell_completion.py:FishComplete",
+            "click:src/click/shell_completion.py:BashComplete",
+            "click:src/click/shell_completion.py:ShellComplete",
+            "click:src/click/shell_completion.py:ZshComplete",
+            "click:src/click/shell_completion.py:shell_complete",
+            "click:src/click/shell_completion.py:get_completion_class",
+            "click:src/click/shell_completion.py:add_completion_class",
+            "click:src/click/shell_completion.py:CompletionItem",
+            "click:src/click/core.py:_complete_visible_commands",
+            "click:src/click/shell_completion.py:_SourceVarsDict"
+          ],
+          "query_id": "87e348ba0e5fb48f45ccf75c735e94d6b86dddf4680ffc36157ba6b9a54ea4d4"
+        },
+        {
+          "documents": [
+            "click:src/click/core.py:_MultiCommand",
+            "click:src/click/core.py:CommandCollection",
+            "click:src/click/shell_completion.py:_resolve_context",
+            "click:src/click/core.py:Group",
+            "click:src/click/core.py:_check_nested_chain",
+            "click:src/click/core.py:_complete_visible_commands",
+            "packaging:src/packaging/dependency_groups.py:resolve_dependency_groups",
+            "click:src/click/core.py:Command",
+            "click:src/click/decorators.py:group",
+            "click:src/click/core.py:__getattr__"
+          ],
+          "query_id": "267e86705308c607e923cc80cfc73dd24ed649c476cfc83984c8b76dec16ef2b"
+        },
+        {
+          "documents": [
+            "click:src/click/exceptions.py:NoSuchOption",
+            "click:src/click/exceptions.py:BadOptionUsage",
+            "click:src/click/types.py:OptionHelpExtra",
+            "click:src/click/parser.py:_split_opt",
+            "click:src/click/parser.py:__getattr__",
+            "click:src/click/exceptions.py:NoSuchCommand",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "click:src/click/parser.py:_normalize_opt",
+            "packaging:src/packaging/utils.py:InvalidSdistFilename",
+            "click:src/click/shell_completion.py:_resolve_incomplete"
+          ],
+          "query_id": "e9d51721df78ecb2237ef19eda48901f644aea173865e72f17b0f322bb2b0455"
+        },
+        {
+          "documents": [
+            "click:src/click/utils.py:get_app_dir",
+            "packaging:src/packaging/tags.py:_generic_platforms",
+            "packaging:src/packaging/tags.py:_mac_binary_formats",
+            "packaging:src/packaging/tags.py:_emscripten_platforms",
+            "packaging:src/packaging/tags.py:platform_tags",
+            "packaging:src/packaging/tags.py:_mac_arch",
+            "packaging:src/packaging/direct_url.py:_strip_auth_from_netloc",
+            "packaging:src/packaging/markers.py:_cached_default_environment",
+            "packaging:src/packaging/tags.py:ios_platforms",
+            "packaging:src/packaging/markers.py:Environment"
+          ],
+          "query_id": "8a474e3f7d35377dc7594361c4386cca9cc89e0529147ef7127c75652c558528"
+        },
+        {
+          "documents": [
+            "click:src/click/decorators.py:option",
+            "click:src/click/decorators.py:argument",
+            "click:src/click/decorators.py:_param_memo",
+            "click:src/click/core.py:Parameter",
+            "click:src/click/types.py:FuncParamType",
+            "click:src/click/decorators.py:command",
+            "click:src/click/core.py:Command",
+            "click:src/click/decorators.py:help_option",
+            "click:src/click/decorators.py:version_option",
+            "click:src/click/decorators.py:confirmation_option"
+          ],
+          "query_id": "fe3371422eba5bdd62a581544acc6c886dd74d22d69e02a96a664a2d39fbb1ad"
+        },
+        {
+          "documents": [
+            "click:src/click/formatting.py:measure_table",
+            "click:src/click/formatting.py:HelpFormatter",
+            "click:src/click/utils.py:make_default_short_help",
+            "click:src/click/types.py:OptionHelpExtra",
+            "click:src/click/formatting.py:iter_rows",
+            "click:src/click/exceptions.py:NoArgsIsHelpError",
+            "click:src/click/types.py:PathInfoDict",
+            "click:src/click/decorators.py:help_option",
+            "click:src/click/utils.py:_detect_program_name",
+            "click:src/click/formatting.py:wrap_text"
+          ],
+          "query_id": "11806858cf228fafd47ee034a7a358510687313d81571de9c87db5464ec8c988"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/markers.py:_normalize_extras",
+            "packaging:src/packaging/markers.py:_eval_extra_set",
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "packaging:src/packaging/requirements.py:Requirement",
+            "packaging:src/packaging/markers.py:_evaluate_markers",
+            "click:src/click/types.py:OptionHelpExtra",
+            "packaging:src/packaging/markers.py:_normalize",
+            "packaging:src/packaging/version.py:parse"
+          ],
+          "query_id": "09a0d5ecedddc7d58ad8931dc95bfeb32c8e26cd0ee7b5b0ebd4bace6c9736c3"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:platform_tags",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "packaging:src/packaging/tags.py:Tag",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/utils.py:InvalidSdistFilename",
+            "packaging:src/packaging/version.py:_parse_letter_version"
+          ],
+          "query_id": "fb1b767742f052f905952c7709fbad2c8ea93db0b043c18464a4e58426068a39"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "click:src/click/utils.py:_posixify",
+            "packaging:src/packaging/dependency_groups.py:_normalize_name",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression",
+            "packaging:src/packaging/utils.py:canonicalize_version",
+            "packaging:src/packaging/markers.py:_normalize",
+            "packaging:src/packaging/utils.py:is_normalized_name",
+            "packaging:src/packaging/version.py:normalize_pre",
+            "packaging:src/packaging/dependency_groups.py:_normalize_group_names"
+          ],
+          "query_id": "6e9833107c62957f320f150bae4c98d99bbb4b7ad9853db6ffc153807085444a"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/version.py:_parse_letter_version",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/utils.py:InvalidSdistFilename",
+            "packaging:src/packaging/version.py:_Version",
+            "packaging:src/packaging/version.py:Version",
+            "packaging:src/packaging/version.py:normalize_pre",
+            "packaging:src/packaging/pylock.py:_url_name",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "packaging:src/packaging/specifiers.py:Specifier"
+          ],
+          "query_id": "cfddb359af44029ad6c6a62f20eab6b99e1f133e19ee26fa164e22426d9de518"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/version.py:_Version",
+            "packaging:src/packaging/markers.py:_pep440_python_full_version",
+            "packaging:src/packaging/version.py:Version",
+            "packaging:src/packaging/version.py:_cmpkey",
+            "packaging:src/packaging/markers.py:_repair_python_full_version",
+            "packaging:src/packaging/markers.py:_format_full_version",
+            "packaging:src/packaging/specifiers.py:_pep440_filter_prereleases",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "click:src/click/decorators.py:version_option",
+            "packaging:src/packaging/tags.py:Tag"
+          ],
+          "query_id": "cd35d50478c835e3805cda37d8024aaa21304a9bbcc0c60d903bc6ec72808e38"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/specifiers.py:_fast_match",
+            "packaging:src/packaging/version.py:_cmpkey",
+            "packaging:src/packaging/markers.py:_eval_op",
+            "packaging:src/packaging/version.py:Version",
+            "click:src/click/decorators.py:version_option",
+            "packaging:src/packaging/specifiers.py:_apply_prereleases_filter",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/markers.py:_evaluate_markers",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "packaging:src/packaging/tags.py:_abi3t_applies"
+          ],
+          "query_id": "5c0ab5e837d4d20f6f25b78856b21b10fd120b0ddd95b5633333ea1ddb82a08d"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:_cpython_abis",
+            "packaging:src/packaging/markers.py:Environment",
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "packaging:src/packaging/markers.py:_repair_python_full_version",
+            "click:src/click/parser.py:__getattr__",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/markers.py:_cached_default_environment",
+            "packaging:src/packaging/markers.py:_eval_op",
+            "packaging:src/packaging/version.py:_adapt_possessive",
+            "packaging:src/packaging/tags.py:interpreter_abi"
+          ],
+          "query_id": "913727fecf8444d682521aaf09f39c7cfeb72ba7c7a15f4ac2d97f3d04362795"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/markers.py:_eval_op",
+            "packaging:src/packaging/markers.py:_eval_extra_set",
+            "packaging:src/packaging/markers.py:_evaluate_markers",
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "click:src/click/shell_completion.py:shell_complete",
+            "packaging:src/packaging/markers.py:Marker",
+            "packaging:src/packaging/markers.py:_lookup_environment",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/tags.py:interpreter_abi",
+            "packaging:src/packaging/markers.py:UndefinedEnvironmentName"
+          ],
+          "query_id": "71905e959a5c82832fc0839e5a65648c218f01876570ea908ae887abe08e711c"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:_cpython_abis",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "packaging:src/packaging/tags.py:interpreter_abi",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/tags.py:platform_tags",
+            "packaging:src/packaging/tags.py:_py_interpreter_range",
+            "packaging:src/packaging/tags.py:pure_python_tags",
+            "packaging:src/packaging/tags.py:_generic_abi"
+          ],
+          "query_id": "8818cafc1360ca8fb9c50a8df5b6544486c180a9792ad6792c6f5a31c6a571ea"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:Tag",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "packaging:src/packaging/tags.py:TooManyTagsError",
+            "packaging:src/packaging/utils.py:parse_wheel_filename",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:create_compatible_tags_selector",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/tags.py:generic_tags",
+            "packaging:src/packaging/tags.py:parse_tag",
+            "packaging:src/packaging/tags.py:_abi3t_applies"
+          ],
+          "query_id": "d9fbcb1ef453e47d4c6eecbc91ae9275f31e8cc763442b1d8cb915fec59e7163"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:mac_platforms",
+            "packaging:src/packaging/tags.py:platform_tags",
+            "packaging:src/packaging/tags.py:ios_platforms",
+            "packaging:src/packaging/tags.py:_mac_binary_formats",
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/tags.py:_linux_platforms",
+            "packaging:src/packaging/tags.py:_generic_platforms",
+            "packaging:src/packaging/tags.py:android_platforms",
+            "packaging:src/packaging/tags.py:sys_tags",
+            "packaging:src/packaging/tags.py:cpython_tags"
+          ],
+          "query_id": "7c4dfd2df9f5351b9ad01d0eb6f90e248f09ed1d3fd8c3b2bcc6a6881299c9f0"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/metadata.py:parse_email",
+            "packaging:src/packaging/metadata.py:RFC822Policy",
+            "packaging:src/packaging/metadata.py:Metadata",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "packaging:src/packaging/metadata.py:RFC822Message",
+            "packaging:src/packaging/utils.py:InvalidSdistFilename",
+            "packaging:src/packaging/metadata.py:InvalidMetadata",
+            "packaging:src/packaging/metadata.py:_parse_project_urls",
+            "packaging:src/packaging/metadata.py:RawMetadata"
+          ],
+          "query_id": "fff3942edc552a78eb4f2fcf0ad0492d158e1a1b7a15e7d6199ec518247a653a"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/licenses/__init__.py:canonicalize_license_expression",
+            "packaging:src/packaging/licenses/__init__.py:_validate_expression_syntax",
+            "packaging:src/packaging/licenses/__init__.py:InvalidLicenseExpression",
+            "packaging:src/packaging/markers.py:_normalize",
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "packaging:src/packaging/markers.py:_normalize_extras",
+            "click:src/click/parser.py:_normalize_opt",
+            "packaging:src/packaging/version.py:_validate_pre",
+            "packaging:src/packaging/dependency_groups.py:_normalize_group_names",
+            "packaging:src/packaging/utils.py:parse_sdist_filename"
+          ],
+          "query_id": "88373af6a1bed16ef8d21e0b1c362bc3dfa5288033e06604ace9a0ef4648bd84"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/direct_url.py:DirectUrl",
+            "packaging:src/packaging/direct_url.py:VcsInfo",
+            "packaging:src/packaging/pylock.py:PackageVcs",
+            "packaging:src/packaging/pylock.py:PackageArchive",
+            "click:src/click/shell_completion.py:_SourceVarsDict",
+            "packaging:src/packaging/direct_url.py:ArchiveInfo",
+            "packaging:src/packaging/direct_url.py:DirInfo",
+            "click:src/click/core.py:ParameterSource",
+            "packaging:src/packaging/direct_url.py:DirectUrlValidationError",
+            "click:src/click/shell_completion.py:ShellComplete"
+          ],
+          "query_id": "930f52d4150fb37244bf219260e80c121c8db7429568340c38f39bee80362329"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/pylock.py:is_valid_pylock_path",
+            "packaging:src/packaging/pylock.py:_validate_path_url",
+            "packaging:src/packaging/pylock.py:Pylock",
+            "packaging:src/packaging/pylock.py:_toml_key",
+            "click:src/click/shell_completion.py:_start_of_option",
+            "packaging:src/packaging/pylock.py:_validate_normalized_name",
+            "packaging:src/packaging/utils.py:is_normalized_name",
+            "click:src/click/types.py:_is_file_like",
+            "packaging:src/packaging/direct_url.py:_file_url_has_absolute_path",
+            "packaging:src/packaging/pylock.py:PylockUnsupportedVersionError"
+          ],
+          "query_id": "d126ef5390e6ab648091a9289a48cad606c8599a1d5e391ae5324ed9ea5569ff"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/pylock.py:Pylock",
+            "packaging:src/packaging/pylock.py:Package",
+            "packaging:src/packaging/markers.py:Environment",
+            "packaging:src/packaging/markers.py:prepare_environment",
+            "packaging:src/packaging/markers.py:_repair_python_full_version",
+            "packaging:src/packaging/pylock.py:PackageSdist",
+            "click:src/click/types.py:OptionHelpExtra",
+            "packaging:src/packaging/pylock.py:PylockSelectError",
+            "packaging:src/packaging/pylock.py:PackageWheel",
+            "packaging:src/packaging/markers.py:Marker"
+          ],
+          "query_id": "3257eda2e1c4c223f1135e2d64c87a61c53059f25227a393d35d6ba0fac51400"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "7450f70677ea37ed5b1cb3045d72de77a7d32441481a59377f9aaba951c10277"
+    },
+    "validation": {
+      "rankings": [
+        {
+          "documents": [
+            "click:src/click/decorators.py:confirmation_option",
+            "click:src/click/termui.py:confirm",
+            "click:src/click/termui.py:pause",
+            "click:src/click/exceptions.py:NoSuchCommand",
+            "click:src/click/exceptions.py:NoArgsIsHelpError",
+            "click:src/click/testing.py:_pause_echo",
+            "click:src/click/exceptions.py:NoSuchOption",
+            "click:src/click/testing.py:EchoingStdin",
+            "click:src/click/termui.py:hidden_prompt_func",
+            "click:src/click/core.py:__getattr__"
+          ],
+          "query_id": "56675dda0cfababa1e0612a883a659dbab98b0d60f58f4e3c0fb5513e57b64c4"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/tags.py:compatible_tags",
+            "packaging:src/packaging/specifiers.py:Specifier",
+            "packaging:src/packaging/version.py:Version",
+            "packaging:src/packaging/version.py:_Version",
+            "packaging:src/packaging/tags.py:_abi3t_applies",
+            "packaging:src/packaging/tags.py:_cpython_abis",
+            "packaging:src/packaging/markers.py:_repair_python_full_version",
+            "packaging:src/packaging/tags.py:cpython_tags",
+            "packaging:src/packaging/markers.py:_pep440_python_full_version",
+            "packaging:src/packaging/tags.py:pure_python_tags"
+          ],
+          "query_id": "fca2d4d28b7356f0124f74288417879ec741f4ff37ccbf80d775a23e279dadf9"
+        },
+        {
+          "documents": [
+            "click:src/click/globals.py:push_context",
+            "click:src/click/shell_completion.py:_resolve_context",
+            "click:src/click/core.py:Context",
+            "click:src/click/globals.py:pop_context",
+            "click:src/click/globals.py:get_current_context",
+            "click:src/click/decorators.py:pass_context",
+            "click:src/click/decorators.py:_param_memo",
+            "click:src/click/decorators.py:pass_obj",
+            "click:src/click/core.py:Parameter",
+            "packaging:src/packaging/markers.py:prepare_environment"
+          ],
+          "query_id": "b19d87db459edbe6c139118679f05e430a5bb8cfef7b7f86a456298d58864bbc"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/dependency_groups.py:resolve_dependency_groups",
+            "packaging:src/packaging/dependency_groups.py:DependencyGroupInclude",
+            "packaging:src/packaging/dependency_groups.py:CyclicDependencyGroup",
+            "click:src/click/utils.py:_expand_args",
+            "packaging:src/packaging/dependency_groups.py:DependencyGroupResolver",
+            "packaging:src/packaging/dependency_groups.py:_normalize_group_names",
+            "click:src/click/core.py:_complete_visible_commands",
+            "packaging:src/packaging/markers.py:_normalize_extras",
+            "packaging:src/packaging/dependency_groups.py:DuplicateGroupNames",
+            "packaging:src/packaging/markers.py:_prepare_extra"
+          ],
+          "query_id": "95e766c9feaeddcb36a44de6bdc5cc629dd0091a4597538a7783c1d4e225a754"
+        },
+        {
+          "documents": [
+            "click:src/click/termui.py:clear",
+            "click:src/click/termui.py:unstyle",
+            "click:src/click/termui.py:raw_terminal",
+            "click:src/click/testing.py:_pause_echo",
+            "click:src/click/termui.py:style",
+            "click:src/click/testing.py:EchoingStdin",
+            "packaging:src/packaging/direct_url.py:_strip_auth_from_netloc",
+            "packaging:src/packaging/tags.py:_version_nodot",
+            "click:src/click/termui.py:pause",
+            "packaging:src/packaging/tags.py:_emscripten_platforms"
+          ],
+          "query_id": "e5740f25b0003a1b0a30d8564504bd2b185bbfe55baf5fef4d275ee091acf5c8"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/markers.py:_format_full_version",
+            "packaging:src/packaging/utils.py:canonicalize_version",
+            "packaging:src/packaging/utils.py:canonicalize_name",
+            "packaging:src/packaging/tags.py:_version_nodot",
+            "packaging:src/packaging/version.py:normalize_pre",
+            "packaging:src/packaging/utils.py:parse_sdist_filename",
+            "packaging:src/packaging/utils.py:InvalidName",
+            "packaging:src/packaging/markers.py:_pep440_python_full_version",
+            "packaging:src/packaging/version.py:_parse_letter_version",
+            "click:src/click/core.py:_format_deprecated_label"
+          ],
+          "query_id": "f9023045e779b9a0ea6a8cffeb538d2c141cb7e9949e055d7a92b9b9c29c3bc9"
+        },
+        {
+          "documents": [
+            "click:src/click/types.py:FuncParamType",
+            "packaging:src/packaging/pylock.py:_get_as",
+            "click:src/click/types.py:convert_type",
+            "click:src/click/types.py:_NumberParamTypeBase",
+            "packaging:src/packaging/version.py:_parse_letter_version",
+            "packaging:src/packaging/version.py:_parse_local_version",
+            "click:src/click/shell_completion.py:_SourceVarsDict",
+            "click:src/click/types.py:_guess_type",
+            "packaging:src/packaging/version.py:parse",
+            "packaging:src/packaging/pylock.py:_get_required_as"
+          ],
+          "query_id": "c9f6acfa31ac8d18a6da8e391f631c19a9d646a0f4534f656084e0d5328e809e"
+        },
+        {
+          "documents": [
+            "packaging:src/packaging/direct_url.py:ArchiveInfo",
+            "packaging:src/packaging/direct_url.py:DirectUrl",
+            "packaging:src/packaging/pylock.py:PackageArchive",
+            "packaging:src/packaging/direct_url.py:VcsInfo",
+            "packaging:src/packaging/direct_url.py:DirInfo",
+            "click:src/click/types.py:FileInfoDict",
+            "packaging:src/packaging/pylock.py:_url_name",
+            "packaging:src/packaging/direct_url.py:_DirectUrlRequiredKeyError",
+            "packaging:src/packaging/direct_url.py:_file_url_has_absolute_path",
+            "packaging:src/packaging/pylock.py:PackageSdist"
+          ],
+          "query_id": "0245ac6ad34e59da5ae341d5386eb096c5d06d8e81599be2daff4e0c8804b346"
+        }
+      ],
+      "schema_version": "apizr.ranked-predictions/v1",
+      "split_digest": "f33438be4afba72d9e97cc7e70b875bbb6e65ed43834e30dd1f88a703a3a40a6"
+    }
+  }
+}

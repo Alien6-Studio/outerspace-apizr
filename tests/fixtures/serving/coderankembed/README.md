@@ -38,6 +38,9 @@ first-rank and graded ranking metrics favor BM25 on this partition.
 `rankings.json` retains the individual results. Repeated evaluations
 produced byte-identical rankings.
 
+See the [cross-repository benchmark](retrieval.md) for additional evaluation
+on Click, Packaging, Requests, HTTPX and attrs.
+
 The transport trial generates the standard direct REST and MCP adapters from
 the exact evaluated source. The experiments run in a separate Python
 environment. Each resident process verifies and loads the local model on its

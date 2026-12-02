@@ -257,7 +257,11 @@ def evaluate(snapshot, work, *, protocol_path=HERE / "protocol.json", collect=_c
             if key in protocol
         },
         "corpus_sha256": _sha(corpus_bytes),
-        "corpus_files": corpus_files,
+        "corpus_files": (
+            {name: {"sha256": digest} for name, digest in corpus_files.items()}
+            if "repositories" in protocol
+            else corpus_files
+        ),
         "documents": len(documents),
         "model": model,
         "source_sha256": sources,
