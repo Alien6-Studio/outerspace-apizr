@@ -325,7 +325,7 @@ the type of every connection. It writes the generated `workflow.py`, REST
 and MCP bundles, the admitted wheels and their provenance. The generated
 services run the reviewed packages with the host process's rights. Use the
 exact emitted wheels and a trusted runtime dependency closure.
-[Plan and bindings example](tests/fixtures/composition/README.md)
+[Plan and bindings example](https://github.com/Alien6-Studio/outerspace-apizr/blob/cac46db89e7b3b0aba9a61e9adbec65b899c109b/tests/fixtures/composition/README.md)
 
 ## Go further
 
