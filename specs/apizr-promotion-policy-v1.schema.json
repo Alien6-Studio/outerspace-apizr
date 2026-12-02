@@ -92,12 +92,6 @@
   },
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": "apizr.promotion-policy/v1",
-      "default": "apizr.promotion-policy/v1",
-      "title": "Schema Version",
-      "type": "string"
-    },
     "target": {
       "maxLength": 128,
       "minLength": 1,
@@ -108,11 +102,6 @@
       "maxLength": 128,
       "minLength": 1,
       "title": "Operator",
-      "type": "string"
-    },
-    "training_plan_digest": {
-      "pattern": "^[0-9a-f]{64}$",
-      "title": "Training Plan Digest",
       "type": "string"
     },
     "evaluation_source_sha256": {
@@ -150,16 +139,6 @@
       "title": "Evaluation Inputs",
       "type": "array"
     },
-    "holdout_inputs": {
-      "default": [],
-      "items": {
-        "pattern": "^[0-9a-f]{64}$",
-        "type": "string"
-      },
-      "maxItems": 256,
-      "title": "Holdout Inputs",
-      "type": "array"
-    },
     "metrics": {
       "items": {
         "$ref": "#/$defs/RankingMetric"
@@ -178,6 +157,27 @@
       "title": "Resources",
       "type": "array"
     },
+    "schema_version": {
+      "const": "apizr.promotion-policy/v1",
+      "default": "apizr.promotion-policy/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "training_plan_digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Training Plan Digest",
+      "type": "string"
+    },
+    "holdout_inputs": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 256,
+      "title": "Holdout Inputs",
+      "type": "array"
+    },
     "require_approval": {
       "default": true,
       "title": "Require Approval",
@@ -187,10 +187,10 @@
   "required": [
     "target",
     "operator",
-    "training_plan_digest",
     "evaluation_source_sha256",
     "splits_digest",
-    "metrics"
+    "metrics",
+    "training_plan_digest"
   ],
   "title": "PromotionPolicy",
   "type": "object"

@@ -12,7 +12,7 @@ import pytest
 from governed.helpers import http_server
 from jsonschema import Draft202012Validator
 from mcp import Client, StdioServerParameters
-from promotion.test_promotion import _approval, _policy
+from promotion.test_promotion import _approval, _policy, _pretrained
 from promotion.test_promotion import study as study
 
 from apizr.promotion import promotion_digest
@@ -34,8 +34,10 @@ uvicorn.run(app, host="127.0.0.1", port=int(sys.argv[3]), log_level="error")
 
 
 @pytest.fixture(scope="module")
-def serving_case(study, tmp_path_factory):
+def serving_case(study, tmp_path_factory, request):
     root, _, _, specs, _, _, policy, proposal = study
+    if getattr(request, "param", "trained") == "pretrained":
+        policy, proposal = _pretrained(study)
     work = tmp_path_factory.mktemp("serving-decision")
     scope = load_scope(root / "apizr.toml", _policy(root))
     spec = specs["validation"]
@@ -126,6 +128,7 @@ async def _verify_mcp(root, case, *, bad_result=False):
             assert warm.structured_content == result.structured_content
 
 
+@pytest.mark.parametrize("serving_case", ("trained", "pretrained"), indirect=True)
 def test_real_rest_mcp_use_promoted_snapshot(serving_case, tmp_path):
     case = serving_case
     rest = build(tmp_path / "rest", "rest", case)

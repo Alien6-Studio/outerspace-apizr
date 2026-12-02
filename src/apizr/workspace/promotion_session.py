@@ -9,13 +9,21 @@ from apizr.experiments.history import select_runs
 from apizr.promotion import (
     PromotionApproval,
     PromotionDecision,
-    PromotionPolicy,
     PromotionProposal,
     PromotionRefused,
     PromotionReview,
     review_promotion,
 )
-from apizr.promotion.engine import check_proposal, model_output
+from apizr.promotion.engine import (
+    check_proposal,
+    model_output,
+    pretrained_model_reference,
+)
+from apizr.promotion.model import (
+    PROMOTION_POLICY,
+    PretrainedModelCandidate,
+    SelectionPolicy,
+)
 from apizr.promotion.store import _record_promotion
 from apizr.workspace.analysis_session import Scope, check_scope
 from apizr.workspace.editor_session import DEFAULT_STORE_REFERENCE
@@ -32,7 +40,7 @@ MAX_MODEL_BYTES = 1024**4
 def review_history(
     scope: Scope,
     proposal: PromotionProposal,
-    policy: PromotionPolicy,
+    policy: SelectionPolicy,
     spec: EvaluationSpec,
     *,
     store: str = DEFAULT_STORE_REFERENCE,
@@ -40,7 +48,7 @@ def review_history(
 ) -> PromotionReview:
     """Dry-run admission from retained Runs and fresh observations of their files."""
     proposal = PromotionProposal.model_validate(proposal)
-    policy = PromotionPolicy.model_validate(policy)
+    policy = PROMOTION_POLICY.validate_python(policy)
     spec = EvaluationSpec.model_validate(spec)
     access = decide_history(scope.operator_policy, LocalTarget(root=scope.root), store)
     if not access.allowed:
@@ -51,14 +59,22 @@ def review_history(
     root = absolute_path(Path(scope.root))
     if sealed_labels is not None and absolute_path(sealed_labels).is_relative_to(root):
         raise PromotionRefused("promotion_final_labels_in_project")
-    training, evaluation = select_runs(
-        root / store, (proposal.candidate.run_digest, spec.candidate.run_digest)
-    )
-    artifact = model_output(proposal.candidate, training)
-    if artifact.reference is None:
+    candidate = proposal.candidate
+    if isinstance(candidate, PretrainedModelCandidate):
+        (evaluation,) = select_runs(root / store, (spec.candidate.run_digest,))
+        training = None
+        reference = pretrained_model_reference(
+            candidate, evaluation, policy.model_input
+        )
+    else:
+        training, evaluation = select_runs(
+            root / store, (candidate.run_digest, spec.candidate.run_digest)
+        )
+        reference = model_output(candidate, training).reference
+    if reference is None:
         raise PromotionRefused("promotion_model_artifact_unavailable")
     try:
-        observed_model = fingerprint_file(root, artifact.reference, MAX_MODEL_BYTES)
+        observed_model = fingerprint_file(root, reference, MAX_MODEL_BYTES)
     except (OSError, FileFailure):
         raise PromotionRefused("promotion_model_artifact_unavailable") from None
     judgments, predictions = read_evaluation_inputs(
@@ -81,7 +97,7 @@ def review_history(
 def record_history_promotion(
     scope: Scope,
     proposal: PromotionProposal,
-    policy: PromotionPolicy,
+    policy: SelectionPolicy,
     spec: EvaluationSpec,
     *,
     decisions: Path,

@@ -4,7 +4,7 @@ import json
 from hashlib import sha256
 from typing import Annotated, Literal, Self, TypeVar
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, TypeAdapter, field_validator, model_validator
 
 from apizr.contracts.distribution import Digest
 from apizr.contracts.json import encode
@@ -18,7 +18,11 @@ from apizr.evaluation.model import (
 )
 from apizr.experiments.model import ExperimentValue, Name, Size, ordered_evidence
 from apizr.extension_runtime.protocol import unique_object
-from apizr.external_models import ExternalModelVersionReference
+from apizr.external_models import (
+    ExternalArtifactReference,
+    ExternalModelVersionReference,
+    ExternalSource,
+)
 
 MAX_DOCUMENT_BYTES = 256 * 1024
 Resource = Literal["latency_p95_ms", "peak_memory_bytes", "cpu_seconds", "gpu_count"]
@@ -51,13 +55,54 @@ class ModelCandidate(ExperimentValue):
         return self
 
 
+class PinnedHuggingFaceVersion(ExperimentValue):
+    schema_version: Literal["apizr.external-reference/v1"] = (
+        "apizr.external-reference/v1"
+    )
+    kind: Literal["model-version"] = "model-version"
+    source: ExternalSource
+    model_name: Annotated[
+        str,
+        Field(
+            max_length=255,
+            pattern=r"^[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+        ),
+    ]
+    version: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
+    run: None = None
+    artifact: ExternalArtifactReference
+
+    @model_validator(mode="after")
+    def pinned_file(self) -> Self:
+        if (
+            self.source.system != "huggingface"
+            or self.source.origin != "https://huggingface.co"
+            or self.artifact.asserted_sha256 is None
+            or self.artifact.source_path
+            != f"{self.model_name}/resolve/{self.version}/{self.artifact.path}"
+        ):
+            raise ValueError("promotion_pretrained_reference_unpinned")
+        return self
+
+
+class PretrainedModelCandidate(ExperimentValue):
+    schema_version: Literal["apizr.pretrained-model-candidate/v1"] = (
+        "apizr.pretrained-model-candidate/v1"
+    )
+    external: PinnedHuggingFaceVersion
+
+    @property
+    def sha256(self) -> str:
+        return self.external.artifact.observed_sha256
+
+
 class PromotionProposal(ExperimentValue):
     schema_version: Literal["apizr.promotion-proposal/v1"] = (
         "apizr.promotion-proposal/v1"
     )
     target: Name
     proposer: Name
-    candidate: ModelCandidate
+    candidate: ModelCandidate | PretrainedModelCandidate
     evaluation_spec_digest: Digest
     supersedes: Digest | None = None
 
@@ -77,11 +122,9 @@ class ResourceMeasurement(ExperimentValue):
     value: ResourceValue
 
 
-class PromotionPolicy(ExperimentValue):
-    schema_version: Literal["apizr.promotion-policy/v1"] = "apizr.promotion-policy/v1"
+class _EvaluationPolicy(ExperimentValue):
     target: Name
     operator: Name
-    training_plan_digest: Digest
     evaluation_source_sha256: Digest
     splits_digest: Digest
     partition: ScoringRole = "final_test"
@@ -89,12 +132,10 @@ class PromotionPolicy(ExperimentValue):
     evaluation_inputs: Annotated[
         tuple[EvaluationInput, ...], Field(max_length=255)
     ] = ()
-    holdout_inputs: Annotated[tuple[Digest, ...], Field(max_length=256)] = ()
     metrics: Annotated[
         tuple[RankingMetric, ...], Field(min_length=1, max_length=MAX_METRICS)
     ]
     resources: Annotated[tuple[ResourceLimit, ...], Field(max_length=4)] = ()
-    require_approval: bool = True
 
     @field_validator("evaluation_inputs")
     @classmethod
@@ -102,11 +143,6 @@ class PromotionPolicy(ExperimentValue):
         cls, items: tuple[EvaluationInput, ...]
     ) -> tuple[EvaluationInput, ...]:
         return ordered_evidence(items, lambda item: item.name)
-
-    @field_validator("holdout_inputs")
-    @classmethod
-    def unique_holdouts(cls, items: tuple[str, ...]) -> tuple[str, ...]:
-        return ordered_evidence(items, lambda item: item)
 
     @field_validator("metrics")
     @classmethod
@@ -129,10 +165,48 @@ class PromotionPolicy(ExperimentValue):
         return self
 
 
+class PromotionPolicy(_EvaluationPolicy):
+    schema_version: Literal["apizr.promotion-policy/v1"] = "apizr.promotion-policy/v1"
+    training_plan_digest: Digest
+    holdout_inputs: Annotated[tuple[Digest, ...], Field(max_length=256)] = ()
+    require_approval: bool = True
+
+    @field_validator("holdout_inputs")
+    @classmethod
+    def unique_holdouts(cls, items: tuple[str, ...]) -> tuple[str, ...]:
+        return ordered_evidence(items, lambda item: item)
+
+
+class PretrainedPromotionPolicy(_EvaluationPolicy):
+    schema_version: Literal["apizr.pretrained-promotion-policy/v1"] = (
+        "apizr.pretrained-promotion-policy/v1"
+    )
+    model: PinnedHuggingFaceVersion
+    require_approval: Literal[True] = True
+
+
+SelectionPolicy = PromotionPolicy | PretrainedPromotionPolicy
+PROMOTION_POLICY: TypeAdapter[SelectionPolicy] = TypeAdapter(SelectionPolicy)
+
+
+def check_candidate_policy(
+    proposal: PromotionProposal, policy: SelectionPolicy
+) -> None:
+    candidate = proposal.candidate
+    if isinstance(candidate, PretrainedModelCandidate):
+        if (
+            not isinstance(policy, PretrainedPromotionPolicy)
+            or candidate.external != policy.model
+        ):
+            raise PromotionRefused("promotion_pretrained_policy_mismatch")
+    elif not isinstance(policy, PromotionPolicy):
+        raise PromotionRefused("promotion_pretrained_policy_mismatch")
+
+
 class PromotionReview(ExperimentValue):
     schema_version: Literal["apizr.promotion-review/v1"] = "apizr.promotion-review/v1"
     proposal: PromotionProposal
-    policy: PromotionPolicy
+    policy: SelectionPolicy
     model_size: Size
     evaluation: EvaluationReport
     resources: Annotated[tuple[ResourceMeasurement, ...], Field(max_length=4)] = ()
@@ -140,10 +214,15 @@ class PromotionReview(ExperimentValue):
 
     @model_validator(mode="after")
     def bound_results(self) -> Self:
+        check_candidate_policy(self.proposal, self.policy)
+        candidate = self.proposal.candidate
         if (
             self.proposal.target != self.policy.target
             or self.evaluation.spec_digest != self.proposal.evaluation_spec_digest
-            or self.evaluation.run_digest == self.proposal.candidate.run_digest
+            or (
+                isinstance(candidate, ModelCandidate)
+                and self.evaluation.run_digest == candidate.run_digest
+            )
             or self.evaluation.partition != self.policy.partition
         ):
             raise ValueError("promotion_review_binding_mismatch")
@@ -185,7 +264,7 @@ class PromotionDecision(ExperimentValue):
 
 
 def thresholds_met(
-    policy: PromotionPolicy,
+    policy: SelectionPolicy,
     evaluation: EvaluationReport,
     resources: tuple[ResourceMeasurement, ...],
 ) -> bool:
@@ -247,7 +326,7 @@ def splits_digest(splits: tuple[DatasetSplit, ...]) -> str:
     return sha256(encode(data, MAX_DOCUMENT_BYTES)).hexdigest()
 
 
-def read_promotion_document(data: bytes, model: type[T]) -> T:
+def read_promotion_document(data: bytes, model: type[T] | TypeAdapter[T]) -> T:
     try:
         raw = preflight_json(
             data, max_bytes=MAX_DOCUMENT_BYTES, max_nodes=14000, max_depth=16
@@ -255,6 +334,8 @@ def read_promotion_document(data: bytes, model: type[T]) -> T:
         decoded = json.loads(raw, object_pairs_hook=unique_object)
         if not isinstance(decoded, dict) or "schema_version" not in decoded:
             raise ValueError
+        if isinstance(model, TypeAdapter):
+            return model.validate_json(raw)
         return model.model_validate_json(raw)
     except (ValueError, RecursionError):
         raise PromotionRefused("promotion_document_invalid") from None

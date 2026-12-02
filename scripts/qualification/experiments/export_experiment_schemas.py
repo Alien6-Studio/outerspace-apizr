@@ -38,6 +38,8 @@ from apizr.experiments.store import RunRecord, RunRecordV2
 from apizr.external_models import EXTERNAL_REFERENCE
 from apizr.promotion import (
     ModelCandidate,
+    PretrainedModelCandidate,
+    PretrainedPromotionPolicy,
     PromotionApproval,
     PromotionDecision,
     PromotionPolicy,
@@ -61,8 +63,10 @@ def main() -> None:
     for name, model in (
         ("serving", ServingDeclaration),
         ("model-candidate", ModelCandidate),
+        ("pretrained-model-candidate", PretrainedModelCandidate),
         ("promotion-proposal", PromotionProposal),
         ("promotion-policy", PromotionPolicy),
+        ("pretrained-promotion-policy", PretrainedPromotionPolicy),
         ("promotion-approval", PromotionApproval),
         ("promotion-review", PromotionReview),
         ("promotion-decision", PromotionDecision),

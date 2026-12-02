@@ -29,6 +29,9 @@ from apizr.external_models import (
 )
 from apizr.promotion import (
     ModelCandidate,
+    PinnedHuggingFaceVersion,
+    PretrainedModelCandidate,
+    PretrainedPromotionPolicy,
     PromotionApproval,
     PromotionDecision,
     PromotionPolicy,
@@ -229,6 +232,36 @@ def _approval(review, **changes):
         "decision": "granted",
     }
     return PromotionApproval(**(fields | changes))
+
+
+def _pretrained(study):
+    root, _, _, _, _, _, policy, proposal = study
+    name = "example-org/retriever"
+    revision = "a" * 40
+    digest = proposal.candidate.sha256
+    external = PinnedHuggingFaceVersion(
+        source=ExternalSource(system="huggingface", origin="https://huggingface.co"),
+        model_name=name,
+        version=revision,
+        artifact=ExternalArtifactReference(
+            path="weights.json",
+            source_path=f"{name}/resolve/{revision}/weights.json",
+            observed_sha256=digest,
+            observed_size=(root / "weights.json").stat().st_size,
+            asserted_sha256=digest,
+        ),
+    )
+    return (
+        PretrainedPromotionPolicy(
+            **policy.model_dump(
+                exclude={"schema_version", "training_plan_digest", "holdout_inputs"}
+            ),
+            model=external,
+        ),
+        proposal.model_copy(
+            update={"candidate": PretrainedModelCandidate(external=external)}
+        ),
+    )
 
 
 def _preview(study, **changes):
@@ -673,8 +706,28 @@ def test_append_only_history_and_conflicting_concurrent_replacements(study, tmp_
         show_promotion(path, promotion_digest(selected))
 
 
-def test_cli_dry_run_approval_record_and_historic_show(study, tmp_path):
-    root, _, _, specs, _, _, policy, proposal = study
+@pytest.mark.parametrize("pretrained", (False, True), ids=("trained", "pretrained"))
+def test_cli_dry_run_approval_record_and_historic_show(study, tmp_path, pretrained):
+    root, _, evaluation, specs, _, _, policy, proposal = study
+    if pretrained:
+        policy, proposal = _pretrained(study)
+        original = root
+        root = tmp_path / "pretrained-project"
+        root.mkdir()
+        for name in (
+            "apizr.toml",
+            "validation-labels.json",
+            "validation-rankings.json",
+            "weights.json",
+        ):
+            shutil.copyfile(original / name, root / name)
+        for kind, digest in (
+            ("plans", evaluation.plan_digest),
+            ("runs", evaluation.run_digest),
+        ):
+            path = Path(DEFAULT_STORE_REFERENCE) / kind / f"{digest}.json"
+            (root / path.parent).mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(original / path, root / path)
     (tmp_path / "operator.json").write_text(_policy(root).model_dump_json())
     (tmp_path / "policy.json").write_bytes(promotion_bytes(policy))
     (tmp_path / "proposal.json").write_bytes(promotion_bytes(proposal))
@@ -714,6 +767,24 @@ def test_cli_dry_run_approval_record_and_historic_show(study, tmp_path):
     raw = command("dry-run", *args)
     review = read_promotion_document(raw, PromotionReview)
     assert _digest(raw) == promotion_digest(review) and review.meets_policy
+    if pretrained:
+        assert (
+            review.proposal.candidate == proposal.candidate and review.policy == policy
+        )
+        for value, key in (
+            (proposal.candidate, "model-candidate"),
+            (policy, "promotion-policy"),
+        ):
+            schema = json.loads(
+                (ROOT / f"specs/apizr-pretrained-{key}-v1.schema.json").read_bytes()
+            )
+            assert schema == type(value).model_json_schema()
+            Draft202012Validator(schema).validate(json.loads(promotion_bytes(value)))
+        weights = root / "weights.json"
+        original_weights = weights.read_bytes()
+        weights.write_bytes(bytes(len(original_weights)))
+        assert command("dry-run", *args, code=2) == "promotion_model_artifact_mismatch"
+        weights.write_bytes(original_weights)
     assert (
         command("decide", *args, "--decisions", "decisions", code=2)
         == "promotion_approval_required"
@@ -729,6 +800,68 @@ def test_cli_dry_run_approval_record_and_historic_show(study, tmp_path):
         command("show", "latest", "--decisions", "decisions", code=2)
         == "promotion_decision_id_invalid"
     )
+
+
+def test_pretrained_policy_binds_exact_reference_and_runtime_evidence(study):
+    policy, proposal = _pretrained(study)
+    assert _preview(study, policy=policy, proposal=proposal, training=None).meets_policy
+    for changed in (
+        policy.model_copy(
+            update={
+                "model": policy.model.model_copy(
+                    update={
+                        "version": "b" * 40,
+                        "artifact": policy.model.artifact.model_copy(
+                            update={
+                                "source_path": policy.model.artifact.source_path.replace(
+                                    "a" * 40, "b" * 40
+                                )
+                            }
+                        ),
+                    }
+                )
+            }
+        ),
+        study[-2],
+    ):
+        with pytest.raises(
+            PromotionRefused, match="promotion_pretrained_policy_mismatch"
+        ):
+            _preview(study, policy=changed, proposal=proposal, training=None)
+    with pytest.raises(PromotionRefused, match="promotion_pretrained_policy_mismatch"):
+        _preview(study, policy=policy, proposal=proposal)
+    with pytest.raises(
+        ValidationError, match="promotion_pretrained_reference_unpinned"
+    ):
+        PinnedHuggingFaceVersion.model_validate(
+            policy.model.model_copy(
+                update={
+                    "artifact": policy.model.artifact.model_copy(
+                        update={"asserted_sha256": None}
+                    )
+                }
+            )
+        )
+    with pytest.raises(ValidationError):
+        PretrainedPromotionPolicy.model_validate(
+            policy.model_copy(update={"require_approval": False})
+        )
+    missing_input = _rebound(
+        study[2],
+        observed_inputs=tuple(
+            item
+            for item in study[2].run.observed_inputs
+            if item.name != policy.model_input
+        ),
+    )
+    with pytest.raises(PromotionRefused, match="promotion_pretrained_input_mismatch"):
+        _preview(
+            study,
+            policy=policy,
+            proposal=proposal,
+            training=None,
+            evaluation=missing_input,
+        )
 
 
 def test_decision_store_refuses_unsafe_directory_and_orphan(study, tmp_path):

@@ -381,6 +381,167 @@
       "title": "ModelCandidate",
       "type": "object"
     },
+    "PinnedHuggingFaceVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.external-reference/v1",
+          "default": "apizr.external-reference/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "model-version",
+          "default": "model-version",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/ExternalSource"
+        },
+        "model_name": {
+          "maxLength": 255,
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "run": {
+          "default": null,
+          "title": "Run",
+          "type": "null"
+        },
+        "artifact": {
+          "$ref": "#/$defs/ExternalArtifactReference"
+        }
+      },
+      "required": [
+        "source",
+        "model_name",
+        "version",
+        "artifact"
+      ],
+      "title": "PinnedHuggingFaceVersion",
+      "type": "object"
+    },
+    "PretrainedModelCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.pretrained-model-candidate/v1",
+          "default": "apizr.pretrained-model-candidate/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "external": {
+          "$ref": "#/$defs/PinnedHuggingFaceVersion"
+        }
+      },
+      "required": [
+        "external"
+      ],
+      "title": "PretrainedModelCandidate",
+      "type": "object"
+    },
+    "PretrainedPromotionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Target",
+          "type": "string"
+        },
+        "operator": {
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Operator",
+          "type": "string"
+        },
+        "evaluation_source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evaluation Source Sha256",
+          "type": "string"
+        },
+        "splits_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Splits Digest",
+          "type": "string"
+        },
+        "partition": {
+          "default": "final_test",
+          "enum": [
+            "validation",
+            "final_test"
+          ],
+          "title": "Partition",
+          "type": "string"
+        },
+        "model_input": {
+          "default": "model",
+          "maxLength": 128,
+          "minLength": 1,
+          "title": "Model Input",
+          "type": "string"
+        },
+        "evaluation_inputs": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/EvaluationInput"
+          },
+          "maxItems": 255,
+          "title": "Evaluation Inputs",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/RankingMetric"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "title": "Metrics",
+          "type": "array"
+        },
+        "resources": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ResourceLimit"
+          },
+          "maxItems": 4,
+          "title": "Resources",
+          "type": "array"
+        },
+        "schema_version": {
+          "const": "apizr.pretrained-promotion-policy/v1",
+          "default": "apizr.pretrained-promotion-policy/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "model": {
+          "$ref": "#/$defs/PinnedHuggingFaceVersion"
+        },
+        "require_approval": {
+          "const": true,
+          "default": true,
+          "title": "Require Approval",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target",
+        "operator",
+        "evaluation_source_sha256",
+        "splits_digest",
+        "metrics",
+        "model"
+      ],
+      "title": "PretrainedPromotionPolicy",
+      "type": "object"
+    },
     "PromotionApproval": {
       "additionalProperties": false,
       "properties": {
@@ -421,12 +582,6 @@
     "PromotionPolicy": {
       "additionalProperties": false,
       "properties": {
-        "schema_version": {
-          "const": "apizr.promotion-policy/v1",
-          "default": "apizr.promotion-policy/v1",
-          "title": "Schema Version",
-          "type": "string"
-        },
         "target": {
           "maxLength": 128,
           "minLength": 1,
@@ -437,11 +592,6 @@
           "maxLength": 128,
           "minLength": 1,
           "title": "Operator",
-          "type": "string"
-        },
-        "training_plan_digest": {
-          "pattern": "^[0-9a-f]{64}$",
-          "title": "Training Plan Digest",
           "type": "string"
         },
         "evaluation_source_sha256": {
@@ -479,16 +629,6 @@
           "title": "Evaluation Inputs",
           "type": "array"
         },
-        "holdout_inputs": {
-          "default": [],
-          "items": {
-            "pattern": "^[0-9a-f]{64}$",
-            "type": "string"
-          },
-          "maxItems": 256,
-          "title": "Holdout Inputs",
-          "type": "array"
-        },
         "metrics": {
           "items": {
             "$ref": "#/$defs/RankingMetric"
@@ -507,6 +647,27 @@
           "title": "Resources",
           "type": "array"
         },
+        "schema_version": {
+          "const": "apizr.promotion-policy/v1",
+          "default": "apizr.promotion-policy/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "training_plan_digest": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Training Plan Digest",
+          "type": "string"
+        },
+        "holdout_inputs": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Holdout Inputs",
+          "type": "array"
+        },
         "require_approval": {
           "default": true,
           "title": "Require Approval",
@@ -516,10 +677,10 @@
       "required": [
         "target",
         "operator",
-        "training_plan_digest",
         "evaluation_source_sha256",
         "splits_digest",
-        "metrics"
+        "metrics",
+        "training_plan_digest"
       ],
       "title": "PromotionPolicy",
       "type": "object"
@@ -546,7 +707,15 @@
           "type": "string"
         },
         "candidate": {
-          "$ref": "#/$defs/ModelCandidate"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelCandidate"
+            },
+            {
+              "$ref": "#/$defs/PretrainedModelCandidate"
+            }
+          ],
+          "title": "Candidate"
         },
         "evaluation_spec_digest": {
           "pattern": "^[0-9a-f]{64}$",
@@ -589,7 +758,15 @@
           "$ref": "#/$defs/PromotionProposal"
         },
         "policy": {
-          "$ref": "#/$defs/PromotionPolicy"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PromotionPolicy"
+            },
+            {
+              "$ref": "#/$defs/PretrainedPromotionPolicy"
+            }
+          ],
+          "title": "Policy"
         },
         "model_size": {
           "maximum": 9223372036854775807,

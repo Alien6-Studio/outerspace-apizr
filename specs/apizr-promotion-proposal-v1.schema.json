@@ -202,6 +202,72 @@
       ],
       "title": "ModelCandidate",
       "type": "object"
+    },
+    "PinnedHuggingFaceVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.external-reference/v1",
+          "default": "apizr.external-reference/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "model-version",
+          "default": "model-version",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/ExternalSource"
+        },
+        "model_name": {
+          "maxLength": 255,
+          "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*/[A-Za-z0-9_][A-Za-z0-9_.-]*$",
+          "title": "Model Name",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9a-f]{40}$",
+          "title": "Version",
+          "type": "string"
+        },
+        "run": {
+          "default": null,
+          "title": "Run",
+          "type": "null"
+        },
+        "artifact": {
+          "$ref": "#/$defs/ExternalArtifactReference"
+        }
+      },
+      "required": [
+        "source",
+        "model_name",
+        "version",
+        "artifact"
+      ],
+      "title": "PinnedHuggingFaceVersion",
+      "type": "object"
+    },
+    "PretrainedModelCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "apizr.pretrained-model-candidate/v1",
+          "default": "apizr.pretrained-model-candidate/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "external": {
+          "$ref": "#/$defs/PinnedHuggingFaceVersion"
+        }
+      },
+      "required": [
+        "external"
+      ],
+      "title": "PretrainedModelCandidate",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -225,7 +291,15 @@
       "type": "string"
     },
     "candidate": {
-      "$ref": "#/$defs/ModelCandidate"
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelCandidate"
+        },
+        {
+          "$ref": "#/$defs/PretrainedModelCandidate"
+        }
+      ],
+      "title": "Candidate"
     },
     "evaluation_spec_digest": {
       "pattern": "^[0-9a-f]{64}$",

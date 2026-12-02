@@ -178,6 +178,16 @@ in `supersedes`. Every decision remains available by its original digest.
 The Python history API provides `review_history` and
 `record_history_promotion` in `apizr.workspace.promotion_session`.
 
+For a pretrained Hugging Face model, use an
+`apizr.pretrained-model-candidate/v1` candidate and an
+`apizr.pretrained-promotion-policy/v1` operator policy with the same model
+reference. Pin the owner and repository, the full commit SHA, the artifact
+path, the independently obtained SHA-256 and the byte count. Stage the
+weights locally and include them as the evaluation Run's `model_input`.
+The review checks the recorded input and rehashes the staged file. The
+pretrained policy requires separate operator approval and records the
+external version without claiming local training provenance.
+
 ### Serve selected model weights
 
 The optional direct serving profile takes a local promotion decision, a

@@ -8,7 +8,9 @@ from apizr.experiments.model import EvidenceOrigin, OutputArtifact
 from apizr.experiments.store import Record, record_source, validate_record
 
 from .model import (
+    PROMOTION_POLICY,
     ModelCandidate,
+    PretrainedModelCandidate,
     PromotionApproval,
     PromotionDecision,
     PromotionPolicy,
@@ -17,6 +19,8 @@ from .model import (
     PromotionReview,
     Resource,
     ResourceMeasurement,
+    SelectionPolicy,
+    check_candidate_policy,
     decision_outcome,
     splits_digest,
     thresholds_met,
@@ -39,6 +43,22 @@ def model_output(candidate: ModelCandidate, record: Record) -> OutputArtifact:
                 raise PromotionRefused("promotion_model_artifact_mismatch")
             return output
     raise PromotionRefused("promotion_model_artifact_missing")
+
+
+def pretrained_model_reference(
+    candidate: PretrainedModelCandidate, evaluation: Record, name: str
+) -> str:
+    artifact = candidate.external.artifact
+    for item in evaluation.run.observed_inputs:
+        if item.name == name and (
+            item.origin == EvidenceOrigin.RUNTIME
+            and item.content_origin in (None, EvidenceOrigin.RUNTIME)
+            and item.digest == artifact.observed_sha256
+            and item.size == artifact.observed_size
+            and item.reference is not None
+        ):
+            return item.reference
+    raise PromotionRefused("promotion_pretrained_input_mismatch")
 
 
 def _verified_inputs(
@@ -73,7 +93,7 @@ def _verified_inputs(
 
 
 def _resources(
-    policy: PromotionPolicy, evaluation: Record
+    policy: SelectionPolicy, evaluation: Record
 ) -> tuple[ResourceMeasurement, ...]:
     measurements = {metric.name: metric for metric in evaluation.run.metrics}
     result = []
@@ -97,9 +117,10 @@ def _resources(
 
 
 def check_proposal(
-    proposal: PromotionProposal, policy: PromotionPolicy, spec: EvaluationSpec
+    proposal: PromotionProposal, policy: SelectionPolicy, spec: EvaluationSpec
 ) -> None:
     """Bind the selected spec and holdout design before resolving any data files."""
+    check_candidate_policy(proposal, policy)
     if (
         proposal.target != policy.target
         or proposal.evaluation_spec_digest != sha256(evaluation_bytes(spec)).hexdigest()
@@ -111,9 +132,9 @@ def check_proposal(
 
 def review_promotion(
     proposal: PromotionProposal,
-    policy: PromotionPolicy,
+    policy: SelectionPolicy,
     spec: EvaluationSpec,
-    training: Record,
+    training: Record | None,
     evaluation: Record,
     *,
     observed_model: tuple[str, int],
@@ -122,39 +143,37 @@ def review_promotion(
 ) -> PromotionReview:
     """Recompute a review from canonical Runs, retained bytes and a trusted file observation."""
     proposal = PromotionProposal.model_validate(proposal)
-    policy = PromotionPolicy.model_validate(policy)
+    policy = PROMOTION_POLICY.validate_python(policy)
     spec = EvaluationSpec.model_validate(spec)
     check_proposal(proposal, policy, spec)
-    training, evaluation = validate_record(training), validate_record(evaluation)
+    evaluation = validate_record(evaluation)
     source = record_source(evaluation)
-    if (
-        source is None
-        or source.digest != policy.evaluation_source_sha256
-        or training.run_digest == evaluation.run_digest
-    ):
+    if source is None or source.digest != policy.evaluation_source_sha256:
         raise PromotionRefused("promotion_policy_binding_mismatch")
-    artifact = model_output(proposal.candidate, training)
-    if observed_model != (artifact.digest, artifact.size):
-        raise PromotionRefused("promotion_model_artifact_mismatch")
-    external = proposal.candidate.external
-    if external is not None and (
-        external.artifact is None
-        or external.artifact.observed_size != observed_model[1]
-    ):
-        raise PromotionRefused("promotion_external_artifact_mismatch")
-
-    training_inputs = _verified_inputs(
-        training, spec, additional_holdouts=policy.holdout_inputs
-    )
+    candidate = proposal.candidate
+    if isinstance(candidate, PretrainedModelCandidate):
+        if training is not None:
+            raise PromotionRefused("promotion_pretrained_policy_mismatch")
+        pretrained_model_reference(candidate, evaluation, policy.model_input)
+        if observed_model != (
+            candidate.sha256,
+            candidate.external.artifact.observed_size,
+        ):
+            raise PromotionRefused("promotion_model_artifact_mismatch")
+    else:
+        if training is None or not isinstance(policy, PromotionPolicy):
+            raise PromotionRefused("promotion_training_evidence_mismatch")
+        _verify_training(
+            candidate,
+            policy,
+            spec,
+            validate_record(training),
+            evaluation,
+            observed_model,
+        )
     evaluation_inputs = _verified_inputs(evaluation, spec)
-    training_split = next(split for split in spec.splits if split.role == "training")
-    if (
-        training.plan_digest != policy.training_plan_digest
-        or training_split.digest not in training_inputs.values()
-    ):
-        raise PromotionRefused("promotion_training_evidence_mismatch")
     expected = {item.name: item.sha256 for item in policy.evaluation_inputs}
-    expected[policy.model_input] = proposal.candidate.sha256
+    expected[policy.model_input] = candidate.sha256
     if evaluation_inputs != expected:
         raise PromotionRefused("promotion_evaluation_inputs_mismatch")
 
@@ -170,6 +189,34 @@ def review_promotion(
         resources=resources,
         meets_policy=thresholds_met(policy, report, resources),
     )
+
+
+def _verify_training(
+    candidate: ModelCandidate,
+    policy: PromotionPolicy,
+    spec: EvaluationSpec,
+    training: Record,
+    evaluation: Record,
+    observed_model: tuple[str, int],
+) -> None:
+    if training.run_digest == evaluation.run_digest:
+        raise PromotionRefused("promotion_policy_binding_mismatch")
+    artifact = model_output(candidate, training)
+    if observed_model != (artifact.digest, artifact.size):
+        raise PromotionRefused("promotion_model_artifact_mismatch")
+    external = candidate.external
+    if external is not None and (
+        external.artifact is None
+        or external.artifact.observed_size != observed_model[1]
+    ):
+        raise PromotionRefused("promotion_external_artifact_mismatch")
+    inputs = _verified_inputs(training, spec, additional_holdouts=policy.holdout_inputs)
+    training_split = next(split for split in spec.splits if split.role == "training")
+    if (
+        training.plan_digest != policy.training_plan_digest
+        or training_split.digest not in inputs.values()
+    ):
+        raise PromotionRefused("promotion_training_evidence_mismatch")
 
 
 def decide_promotion(

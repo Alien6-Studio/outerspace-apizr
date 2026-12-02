@@ -3,6 +3,9 @@
 from .engine import decide_promotion, review_promotion
 from .model import (
     ModelCandidate,
+    PinnedHuggingFaceVersion,
+    PretrainedModelCandidate,
+    PretrainedPromotionPolicy,
     PromotionApproval,
     PromotionDecision,
     PromotionPolicy,
@@ -18,6 +21,9 @@ from .store import show_promotion
 
 __all__ = [
     "ModelCandidate",
+    "PinnedHuggingFaceVersion",
+    "PretrainedModelCandidate",
+    "PretrainedPromotionPolicy",
     "PromotionApproval",
     "PromotionDecision",
     "PromotionPolicy",

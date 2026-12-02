@@ -60,14 +60,13 @@ def dispatch(args: argparse.Namespace) -> int:
     from apizr.experiments.store import StoreError
     from apizr.promotion import (
         PromotionApproval,
-        PromotionPolicy,
         PromotionProposal,
         PromotionRefused,
         promotion_bytes,
         read_promotion_document,
         show_promotion,
     )
-    from apizr.promotion.model import MAX_DOCUMENT_BYTES
+    from apizr.promotion.model import MAX_DOCUMENT_BYTES, PROMOTION_POLICY
     from apizr.workspace.analysis_session import load_scope
     from apizr.workspace.editor_session import DEFAULT_STORE_REFERENCE, history_error
     from apizr.workspace.files import read_regular
@@ -86,7 +85,7 @@ def dispatch(args: argparse.Namespace) -> int:
         else:
             scope = load_scope(args.project, load_operator_policy(args.operator_policy))
             policy = read_promotion_document(
-                read_regular(args.policy, MAX_DOCUMENT_BYTES), PromotionPolicy
+                read_regular(args.policy, MAX_DOCUMENT_BYTES), PROMOTION_POLICY
             )
             proposal = read_promotion_document(
                 read_regular(args.proposal, MAX_DOCUMENT_BYTES), PromotionProposal
