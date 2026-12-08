@@ -93,3 +93,19 @@ The corrected dependency versions and Node 22.22.2 requirement remain the same.
 The vendor API compatibility checks pass for those new parents; native collection
 qualification checks the actual CLI versions and executes generated requests.
 See the [Bruno 4.3.0 release](https://github.com/usebruno/bruno/releases/tag/v4.3.0).
+
+## Security refresh — 2026-12-08
+
+The scheduled `Security` workflow started failing on `master` on 2026-12-07 with
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
+(high: memory exhaustion through unbounded automatic pong responses in `ws`
+before **8.23.0**). `@usebruno/requests@0.22.0` pins `ws` exactly at **8.21.3**,
+and the latest published `@usebruno/requests@0.23.0` still does, so no Bruno
+upgrade corrects it. An override scoped to that exact parent selects
+**8.23.1**, within the same major. Bruno uses `ws` only in its WebSocket client
+(`src/ws/ws-client.js`); the compatibility check performs a real loopback
+WebSocket round-trip through the overridden `ws`. Remove or review that
+override when Bruno changes.
+
+The same update takes Postman **1.87.0 → 1.95.0** from Dependabot (#419). The
+full npm audit reports zero vulnerabilities across all dependency categories.

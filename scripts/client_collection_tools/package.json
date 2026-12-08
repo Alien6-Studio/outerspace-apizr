@@ -2,7 +2,7 @@
   "dependencies": {
     "@opencollection/schema": "0.15.0",
     "@usebruno/cli": "4.3.0",
-    "postman-cli": "1.87.0"
+    "postman-cli": "1.95.0"
   },
   "overrides": {
     "@usebruno/cli@4.3.0": {
@@ -23,7 +23,8 @@
       "qs": "6.17.1",
       "rimraf": "6.1.4",
       "glob": "14.0.7",
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.10",
+      "ws": "8.23.1"
     },
     "@usebruno/converters@0.25.0": {
       "js-yaml": "4.3.2"

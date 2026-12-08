@@ -72,6 +72,19 @@ async function main() {
   assert.equal(typeof faker.lorem.word(), 'string');
   assert.equal(typeof faker.string.alpha({ length: { min: 5, max: 10 } }), 'string');
 
+  // Bruno's WebSocket client (src/ws/ws-client.js) uses ws 8; round-trip on loopback.
+  const WebSocket = requestsRequire('ws');
+  const server = new WebSocket.WebSocketServer({ host: '127.0.0.1', port: 0 });
+  await new Promise((resolve) => server.once('listening', resolve));
+  server.on('connection', (socket) => socket.on('message', (data) => socket.send(`echo:${data}`)));
+  const socket = new WebSocket(`ws://127.0.0.1:${server.address().port}`);
+  await new Promise((resolve, reject) => { socket.once('open', resolve); socket.once('error', reject); });
+  const echoed = new Promise((resolve) => socket.once('message', (data) => resolve(String(data))));
+  socket.send('apizr');
+  assert.equal(await echoed, 'echo:apizr');
+  socket.close();
+  await new Promise((resolve) => server.close(resolve));
+
   const value = { name: 'café', values: [0, false, ''] };
   const yaml = jsRequire('yaml');
   assert.deepEqual(yaml.parse(yaml.stringify(value)), value);
