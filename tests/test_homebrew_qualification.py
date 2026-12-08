@@ -33,7 +33,7 @@ def test_homebrew_boundary_is_explicit_deterministic_and_preserves_build_identit
         {"platform": "linux", "reason": "runtime-not-qualified-in-0.4.3"},
     ]
     assert policy["build_inputs_manifest_sha256"] == (
-        "ae98e9f910685ce299aa32ab882d70cdd65ecca09d9e44269fd1edeb1452ce39"
+        "3308da8c5225c3af5cf99ad940eb034f1a2434e2fd5014e715c56e4bf1a0ad4c"
     )
     reordered = dict(reversed(list(policy.items())))
     assert tool["encoded"](result) == tool["encoded"](
@@ -65,7 +65,12 @@ def test_development_build_refresh_preserves_frozen_publication_identity():
     ]
     assert len(development["distributions"]) == len(previous)
     refreshed_builds = {item["name"]: item for item in changed}
-    assert set(refreshed_builds) == {"hatchling", "pluggy"}
+    assert set(refreshed_builds) == {"hatchling", "packaging", "pluggy"}
+    assert previous["packaging"]["version"] == "26.3"
+    assert refreshed_builds["packaging"]["version"] == "26.4"
+    assert refreshed_builds["packaging"]["sha256"] == (
+        "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    )
     assert previous["pluggy"]["version"] == "1.6.0"
     assert refreshed_builds["pluggy"]["version"] == "1.7.0"
     assert refreshed_builds["pluggy"]["sha256"] == (

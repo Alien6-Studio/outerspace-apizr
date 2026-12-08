@@ -214,7 +214,7 @@ def qualify(args):
                     }
                 )
         postman = args.postman.resolve()
-        assert run([postman, "--version"], cwd=root).strip() == "1.87.0"
+        assert run([postman, "--version"], cwd=root).strip() == "1.95.0"
         lint = json.loads(
             run(
                 [postman, "collection", "lint", root / "postman", "--reporter", "json"],
@@ -250,7 +250,7 @@ def qualify(args):
         ]
         validations["postman"] = {
             "format": "3.0.0",
-            "cli": "1.87.0",
+            "cli": "1.95.0",
             "lint": lint,
             "requests": len(results),
             "reporter": "cli (v3 JSON reporter unsupported)",

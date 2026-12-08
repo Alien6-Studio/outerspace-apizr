@@ -865,25 +865,25 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "d1e42a2e0613bee9c2323dd6bb855e026f6d03b71beaa2101ec2d826dded6019",
+      "distribution_fingerprint": "fefb249dd3e216717910d0036c614e5952fb26793d25d96f8bcc2e5717b2c370",
       "evidence_archive": {
-        "hash": "sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d",
-        "url": "https://files.pythonhosted.org/packages/d8/28/3893324bcadf8f89b1616637468d766af3f625008c0735bf704fdfa86617/filelock-4.2.4.tar.gz"
+        "hash": "sha256:91d2427a74e2a5e78a1c94fc348dc8803b5f3f64dc5d6e6bab10bad29278650f",
+        "url": "https://files.pythonhosted.org/packages/40/b8/a74f3f881abc18a1c5a79db682eeaef2913703dc9c1b7abb39b880285f5b/filelock-4.3.3.tar.gz"
       },
       "license_files": [
         {
-          "path": "filelock-4.2.4/LICENSE",
+          "path": "filelock-4.3.3/LICENSE",
           "sha256": "608c89d5060ae9921adccf3236695bc654a9946e12323ef6c021dfa04e294d48"
         },
         {
-          "path": "filelock-4.2.4/docs/license.rst",
+          "path": "filelock-4.3.3/docs/license.rst",
           "sha256": "feec665d3f93b49689f5a94040c514454bb8aeea2ca9f8edf58f6ab7536f8298"
         }
       ],
       "name": "filelock",
-      "notes": "Reviewed the SHA-256-verified source archive for the 2026-10-26 dependency update; preserved license texts are unchanged. Retain upstream notices for unmodified dependency use.",
+      "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "4.2.4"
+      "version": "4.3.3"
     },
     {
       "components": [
@@ -1037,21 +1037,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "dfd1d2eb9ba33478c41031e69af4ab00bd1a439839245f9dc9cafc41f9741a8d",
+      "distribution_fingerprint": "c1f256cfbc1e5ba7c9d6169071482695fe19e7beb55e82a9a23b3ebfc31ebb00",
       "evidence_archive": {
-        "hash": "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc",
-        "url": "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
+        "hash": "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+        "url": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
       },
       "license_files": [
         {
-          "path": "httpx-0.28.1/LICENSE.md",
+          "path": "httpx-0.29.0/LICENSE.md",
           "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
         }
       ],
       "name": "httpx",
-      "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
+      "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "0.28.1"
+      "version": "0.29.0"
     },
     {
       "components": [
@@ -1115,21 +1115,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "5f474444bcd4c651912d24bb935dcd19bf1ad337d9709a241c6c855f3aaf8dfa",
+      "distribution_fingerprint": "37e371b9d35c4518d2fcb484adf27dae83a294770ea9ec8dfdc34a2154be9e31",
       "evidence_archive": {
-        "hash": "sha256:bec862247cab5e55f566f9c97f05c9403950609772cad0d13392d64413a3d858",
-        "url": "https://files.pythonhosted.org/packages/49/96/dd1cb5a3109e355bf1b5facda311aecf8c34606a9f11d01b78139c9e41a7/hypothesis-6.170.17.tar.gz"
+        "hash": "sha256:43c6d93ee12c52099c6399a23dae37be418994fd1dac4549dc53929924ec42da",
+        "url": "https://files.pythonhosted.org/packages/6d/47/35b30ffcbb1a7e18d78492409658acf8b6f2a4ee516a782a5810abd559ea/hypothesis-6.170.33.tar.gz"
       },
       "license_files": [
         {
-          "path": "hypothesis-6.170.17/LICENSE.txt",
+          "path": "hypothesis-6.170.33/LICENSE.txt",
           "sha256": "ac89037bac63550644dce8cf32c6765e5fab9dc1a1ce94b89f8a805f341a6750"
         }
       ],
       "name": "hypothesis",
-      "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
+      "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "6.170.17"
+      "version": "6.170.33"
     },
     {
       "components": [
@@ -1245,25 +1245,25 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "f9156bd77d008190914bbd52e2aca599b5866b5ddd84e28858b16cccbd314b60",
+      "distribution_fingerprint": "2a5fbdad305d8bb93b82b843b9e86856a57cbd6866798db4d1b2b705e1d4899a",
       "evidence_archive": {
-        "hash": "sha256:6319c0f5372c196397899479e6db1783dd7937abae06815d1317e8d5d51aaaaf",
-        "url": "https://files.pythonhosted.org/packages/38/04/0d945c72d5b77527273ecb4c66aa2436de7a3b3bbe3da345bf053232b886/ipython-9.18.1.tar.gz"
+        "hash": "sha256:8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac",
+        "url": "https://files.pythonhosted.org/packages/00/7e/26321a87b91702b94b62a8d90acdbff90d7d928e0216457c24a30dc25b86/ipython-9.19.1.tar.gz"
       },
       "license_files": [
         {
-          "path": "ipython-9.18.1/COPYING.rst",
+          "path": "ipython-9.19.1/COPYING.rst",
           "sha256": "8387aac32433e5b121c355aa9e6ce2b9a399da7edd59ab94b19d4f5326b1ced0"
         },
         {
-          "path": "ipython-9.18.1/LICENSE",
+          "path": "ipython-9.19.1/LICENSE",
           "sha256": "e0e390748ed440ab893ca1f135a88a920aaf5409dbb90a5b427c75c5e51268fb"
         }
       ],
       "name": "ipython",
-      "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
+      "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "9.18.1"
+      "version": "9.19.1"
     },
     {
       "components": [
@@ -1603,21 +1603,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "08667a6a3e54d2ea6d1ebfb8600fe835efe7afe420c5163dfcc2380b2e047a7d",
+      "distribution_fingerprint": "6898481a21bba536bca39367fd287d0f13265c58cc4d6dc75bf705da2db0ef58",
       "evidence_archive": {
-        "hash": "sha256:81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e",
-        "url": "https://files.pythonhosted.org/packages/ca/eb/dc0fd6eff604bfb870b7fb68b90985a32caaf3c76f67736bbf7f438acd59/markdown-3.11.3.tar.gz"
+        "hash": "sha256:c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead",
+        "url": "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz"
       },
       "license_files": [
         {
-          "path": "markdown-3.11.3/LICENSE.md",
+          "path": "markdown-3.11.4/LICENSE.md",
           "sha256": "7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca"
         }
       ],
       "name": "markdown",
-      "notes": "Reviewed the SHA-256-verified locked source archive for the 2026-10-26 dependency refresh. Preserved primary and cumulative license texts are unchanged; retain upstream notices for existing unmodified dependency use.",
+      "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "3.11.3"
+      "version": "3.11.4"
     },
     {
       "components": [
@@ -2057,29 +2057,29 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "0850e2355c2da92254648b95687cbfcf1219ae28372dcd607baf786066226366",
+      "distribution_fingerprint": "764e1b542dbaa5ab9f277f737ea2946dc98d06c777cb24d6e1b4b38bfff8b629",
       "evidence_archive": {
-        "hash": "sha256:94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79",
-        "url": "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz"
+        "hash": "sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a",
+        "url": "https://files.pythonhosted.org/packages/c3/75/ffb1dc0ed12352139fb4ca0e3fde4325a23e3d0f3f40efe89717bc4f557b/packaging-26.4.tar.gz"
       },
       "license_files": [
         {
-          "path": "packaging-26.3/LICENSE",
+          "path": "packaging-26.4/LICENSE",
           "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48"
         },
         {
-          "path": "packaging-26.3/LICENSE.APACHE",
+          "path": "packaging-26.4/LICENSE.APACHE",
           "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
         },
         {
-          "path": "packaging-26.3/LICENSE.BSD",
+          "path": "packaging-26.4/LICENSE.BSD",
           "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
         }
       ],
       "name": "packaging",
-      "notes": "Reviewed the preserved primary license and bundled attribution notices for unmodified dependency use. Retain upstream notices; do not treat this entry as permission to vendor arbitrary additional components.",
+      "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "26.3"
+      "version": "26.4"
     },
     {
       "components": [
@@ -3955,21 +3955,21 @@
           "scope": "Primary project code in the reviewed archive."
         }
       ],
-      "distribution_fingerprint": "ac391b4b7706f8fbca52d1e9269e89c874e3f345c63aa41e6f820afe72eae513",
+      "distribution_fingerprint": "f8be2e1383d5967a25e8d00a385e6f00f7160f49f0b5a3a2d699637757e2b6f2",
       "evidence_archive": {
-        "hash": "sha256:a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620",
-        "url": "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
+        "hash": "sha256:060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440",
+        "url": "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
       },
       "license_files": [
         {
-          "path": "uvicorn-0.54.0/LICENSE.md",
+          "path": "uvicorn-0.56.0/LICENSE.md",
           "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
         }
       ],
       "name": "uvicorn",
       "notes": "Reviewed the SHA-256-verified locked source archive and compared every preserved notice with the previous review. Component terms and existing use scopes are unchanged; retain upstream attribution and redistribution obligations. No new vendoring permission.",
       "status": "reviewed",
-      "version": "0.54.0"
+      "version": "0.56.0"
     },
     {
       "components": [
