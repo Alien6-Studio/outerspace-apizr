@@ -9,6 +9,7 @@ import pytest
 import yaml
 
 from apizr.environment.python_target import MAX_PYTHON, MIN_PYTHON, parse_python_target
+from scripts.qualification.ci import ci_scope
 from scripts.qualification.packaging.coordinated_distributions import (
     PROJECTS,
     QUALIFICATION_TARGETS,
@@ -52,24 +53,27 @@ def test_python_support_cannot_drift_between_metadata_runtime_and_ci():
         if re.fullmatch(r"Programming Language :: Python :: 3\.\d+", value)
     }
     assert classifiers == set(SUPPORTED_PYTHONS)
+    # CI matrices come from the scope: complete on master, schedule and dispatch.
     ci = workflow("ci")
-    for job in ("compatibility", "container"):
-        assert tuple(ci[job]["strategy"]["matrix"]["python"]) == SUPPORTED_PYTHONS
-    assert set(ci["macos"]["strategy"]["matrix"]["python"]) == {"3.11", "3.14", "3.15"}
-    actual = {
-        (t["os"], t["python"])
-        for t in ci["release-target"]["strategy"]["matrix"]["include"]
-    }
+    assert "release_targets" in ci["release-target"]["strategy"]["matrix"]["include"]
+    assert tuple(ci_scope.FULL_PYTHONS) == SUPPORTED_PYTHONS
+    assert set(ci_scope.FULL_MACOS_PYTHONS) == {"3.11", "3.14", "3.15"}
+    actual = {(t["os"], t["python"]) for t in ci_scope.FULL_RELEASE_TARGETS}
     assert actual == set(QUALIFICATION_TARGETS)
-    for name, job in (
-        ("mcp-server-plugin", "stdio"),
-        ("extension-packaging", "uv-tool"),
-    ):
-        matrix = workflow(name)[job]["strategy"]["matrix"]
-        versions = set(matrix.get("python", [])) | {
-            item["python"] for item in matrix.get("include", [])
-        }
-        assert versions == set(SUPPORTED_PYTHONS)
+    assert {t["python"] for t in ci_scope.FULL_MCP_STDIO} == set(SUPPORTED_PYTHONS)
+    # Pull requests keep the oldest and newest interpreters on both systems.
+    assert {MIN_PYTHON, MAX_PYTHON} == {
+        tuple(map(int, v.split("."))) for v in ci_scope.PR_PYTHONS
+    }
+    assert {t["os"] for t in ci_scope.PR_TARGETS} == {"ubuntu-latest", "macos-latest"}
+    stdio = workflow("mcp-server-plugin")["stdio"]["strategy"]["matrix"]["include"]
+    default = json.loads(stdio.split("inputs.stdio_targets || '")[1].split("'")[0])
+    assert default == ci_scope.FULL_MCP_STDIO
+    matrix = workflow("extension-packaging")["uv-tool"]["strategy"]["matrix"]
+    versions = set(matrix.get("python", [])) | {
+        item["python"] for item in matrix.get("include", [])
+    }
+    assert versions == set(SUPPORTED_PYTHONS)
     action = yaml.safe_load((ROOT / "action.yml").read_text())
     case = next(
         step["run"]

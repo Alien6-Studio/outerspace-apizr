@@ -70,8 +70,10 @@ def test_only_ci_receives_pr_and_development_push_events():
     ] == ["ci.yml"]
     ci = DEFINITIONS["ci.yml"]
     events = ci.get("on", ci.get(True, {}))
-    assert events["push"] == {"branches": ["master", "0.4.6"]}
+    assert events["push"] == {"branches": ["master"]}
     assert "workflow_dispatch" in events
+    # The nightly run keeps every qualification area on the complete matrices.
+    assert len(events["schedule"]) == 1
 
 
 def test_preparation_is_qualified_by_mcp_without_a_second_push_run():

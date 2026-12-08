@@ -9,6 +9,57 @@ on:
       examples:
         description: Whether installed product examples must run
         value: ${{ jobs.classify.outputs.examples }}
+      full:
+        description: Whether complete matrices and every qualification area are required
+        value: ${{ jobs.classify.outputs.full }}
+      candidate:
+        description: Whether release candidates must be built
+        value: ${{ jobs.classify.outputs.candidate }}
+      area_attest:
+        description: Whether the attest qualification area must run
+        value: ${{ jobs.classify.outputs.area_attest }}
+      area_client_collections:
+        description: Whether the client collections qualification area must run
+        value: ${{ jobs.classify.outputs.area_client_collections }}
+      area_extensions:
+        description: Whether the extensions qualification area must run
+        value: ${{ jobs.classify.outputs.area_extensions }}
+      area_forge:
+        description: Whether the forge qualification area must run
+        value: ${{ jobs.classify.outputs.area_forge }}
+      area_governed_rest:
+        description: Whether the governed rest qualification area must run
+        value: ${{ jobs.classify.outputs.area_governed_rest }}
+      area_homebrew:
+        description: Whether the homebrew qualification area must run
+        value: ${{ jobs.classify.outputs.area_homebrew }}
+      area_mcp:
+        description: Whether the mcp qualification area must run
+        value: ${{ jobs.classify.outputs.area_mcp }}
+      area_oci_plugin:
+        description: Whether the oci plugin qualification area must run
+        value: ${{ jobs.classify.outputs.area_oci_plugin }}
+      area_onboarding:
+        description: Whether the onboarding qualification area must run
+        value: ${{ jobs.classify.outputs.area_onboarding }}
+      area_oci_runtime:
+        description: Whether the oci runtime qualification area must run
+        value: ${{ jobs.classify.outputs.area_oci_runtime }}
+      area_editor:
+        description: Whether the editor qualification area must run
+        value: ${{ jobs.classify.outputs.area_editor }}
+      python_versions:
+        description: JSON Linux Python matrix
+        value: ${{ jobs.classify.outputs.python_versions }}
+      macos_python_versions:
+        description: JSON macOS Python matrix
+        value: ${{ jobs.classify.outputs.macos_python_versions }}
+      release_targets:
+        description: JSON release-target matrix
+        value: ${{ jobs.classify.outputs.release_targets }}
+      mcp_stdio_targets:
+        description: JSON MCP stdio matrix
+        value: ${{ jobs.classify.outputs.mcp_stdio_targets }}
 
 permissions:
   contents: read
@@ -20,6 +71,23 @@ jobs:
     outputs:
       product: ${{ steps.scope.outputs.product }}
       examples: ${{ steps.scope.outputs.examples }}
+      full: ${{ steps.scope.outputs.full }}
+      candidate: ${{ steps.scope.outputs.candidate }}
+      area_attest: ${{ steps.scope.outputs.area_attest }}
+      area_client_collections: ${{ steps.scope.outputs.area_client_collections }}
+      area_extensions: ${{ steps.scope.outputs.area_extensions }}
+      area_forge: ${{ steps.scope.outputs.area_forge }}
+      area_governed_rest: ${{ steps.scope.outputs.area_governed_rest }}
+      area_homebrew: ${{ steps.scope.outputs.area_homebrew }}
+      area_mcp: ${{ steps.scope.outputs.area_mcp }}
+      area_oci_plugin: ${{ steps.scope.outputs.area_oci_plugin }}
+      area_onboarding: ${{ steps.scope.outputs.area_onboarding }}
+      area_oci_runtime: ${{ steps.scope.outputs.area_oci_runtime }}
+      area_editor: ${{ steps.scope.outputs.area_editor }}
+      python_versions: ${{ steps.scope.outputs.python_versions }}
+      macos_python_versions: ${{ steps.scope.outputs.macos_python_versions }}
+      release_targets: ${{ steps.scope.outputs.release_targets }}
+      mcp_stdio_targets: ${{ steps.scope.outputs.mcp_stdio_targets }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
