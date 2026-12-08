@@ -243,6 +243,8 @@ def areas(result):
         ("src/apizr/onboarding/flow.py", {"area_onboarding"}),
         # Extension runtime changes reach both extension areas and the MCP proofs.
         ("src/apizr/extension_runtime/probe.py", {"area_extensions", "area_mcp"}),
+        ("src/apizr/oci/docker.py", {"area_oci_runtime", "area_oci_plugin"}),
+        ("policy/vscode-source.json", {"area_editor"}),
         # Core code outside every area runs the product jobs, not the areas.
         ("src/apizr/graph/model.py", set()),
     ],
@@ -253,6 +255,8 @@ def test_pr_runs_only_touched_areas_on_reduced_matrices(repo, name, expected):
     result = scope.route("pull_request", pr_event(base, head))
     assert result["product"] == "true" and result["full"] == "false"
     assert areas(result) == expected
+    builds = {"area_forge", "area_homebrew", "area_oci_runtime", "area_editor"}
+    assert result["candidate"] == str(bool(expected & builds)).lower()
     assert json.loads(result["python_versions"]) == scope.PR_PYTHONS
     assert json.loads(result["macos_python_versions"]) == scope.PR_MACOS_PYTHONS
     assert json.loads(result["release_targets"]) == scope.PR_TARGETS
@@ -289,6 +293,7 @@ def test_prose_and_unreadable_comparisons_route_safely(repo):
     head = commit(repo, "CONTRIBUTING.md")
     prose = scope.route("pull_request", pr_event(base, head))
     assert prose["product"] == "false" and areas(prose) == set()
+    assert prose["full"] == prose["candidate"] == "false"
     broken = scope.route("pull_request", pr_event("0" * 40, head))
     assert broken["full"] == "true" and areas(broken) == ALL_AREAS
 
@@ -308,20 +313,36 @@ def test_required_matrix_checks_are_emitted_for_prose_changes():
     # A job-level false condition is evaluated before matrix expansion. Gate
     # steps instead, so prose changes still report every routed matrix job.
     workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
-    for name, output in (
-        ("compatibility", "python_versions"),
-        ("container", "python_versions"),
-        ("macos", "macos_python_versions"),
+    for name, output, condition in (
+        ("compatibility", "python_versions", "${{ !cancelled() }}"),
+        (
+            "container",
+            "python_versions",
+            "${{ !cancelled() && needs.scope.outputs.full == 'true' }}",
+        ),
+        (
+            "macos",
+            "macos_python_versions",
+            "${{ !cancelled() && needs.scope.outputs.full == 'true' }}",
+        ),
     ):
         job = workflow["jobs"][name]
-        assert job["if"] == "${{ !cancelled() }}"
+        assert job["if"] == condition
         assert job["strategy"]["matrix"]["python"] == (
             "${{ fromJSON(needs.scope.outputs." + output + ") }}"
         )
         assert job["env"]["PRODUCT_CHECKS"] == "${{ needs.scope.outputs.product }}"
         assert all("env.PRODUCT_CHECKS" in step["if"] for step in job["steps"])
-    assert "ubuntu-latest" in workflow["jobs"]["macos"]["runs-on"]
     assert workflow["jobs"]["quality"]["if"] == "${{ !cancelled() }}"
+
+
+def test_release_grade_jobs_leave_ordinary_pull_requests():
+    jobs = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())["jobs"]
+    assert "needs.scope.outputs.candidate == 'true'" in jobs["distributions"]["if"]
+    for name in ("release-target", "release-delivery", "package", "security-mutations"):
+        assert "needs.scope.outputs.full == 'true'" in jobs[name]["if"]
+    assert "area_oci_runtime" in jobs["oci-isolation"]["if"]
+    assert "area_editor" in jobs["vscode"]["if"]
 
 
 def test_one_required_gate_covers_every_routed_job():
@@ -357,7 +378,7 @@ def test_area_routing_reaches_the_qualification_calls():
         for name, job in jobs.items()
         if "needs.scope.outputs.area_" in job.get("if", "")
     }
-    assert len(routed) == 11
+    assert len(routed) == 13
     used = {
         condition.split("needs.scope.outputs.")[1].split(" ")[0]
         for condition in routed.values()

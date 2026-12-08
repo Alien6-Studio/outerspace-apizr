@@ -12,6 +12,9 @@ on:
       full:
         description: Whether complete matrices and every qualification area are required
         value: ${{ jobs.classify.outputs.full }}
+      candidate:
+        description: Whether release candidates must be built
+        value: ${{ jobs.classify.outputs.candidate }}
       area_attest:
         description: Whether the attest qualification area must run
         value: ${{ jobs.classify.outputs.area_attest }}
@@ -39,6 +42,12 @@ on:
       area_onboarding:
         description: Whether the onboarding qualification area must run
         value: ${{ jobs.classify.outputs.area_onboarding }}
+      area_oci_runtime:
+        description: Whether the oci runtime qualification area must run
+        value: ${{ jobs.classify.outputs.area_oci_runtime }}
+      area_editor:
+        description: Whether the editor qualification area must run
+        value: ${{ jobs.classify.outputs.area_editor }}
       python_versions:
         description: JSON Linux Python matrix
         value: ${{ jobs.classify.outputs.python_versions }}
@@ -63,6 +72,7 @@ jobs:
       product: ${{ steps.scope.outputs.product }}
       examples: ${{ steps.scope.outputs.examples }}
       full: ${{ steps.scope.outputs.full }}
+      candidate: ${{ steps.scope.outputs.candidate }}
       area_attest: ${{ steps.scope.outputs.area_attest }}
       area_client_collections: ${{ steps.scope.outputs.area_client_collections }}
       area_extensions: ${{ steps.scope.outputs.area_extensions }}
@@ -72,6 +82,8 @@ jobs:
       area_mcp: ${{ steps.scope.outputs.area_mcp }}
       area_oci_plugin: ${{ steps.scope.outputs.area_oci_plugin }}
       area_onboarding: ${{ steps.scope.outputs.area_onboarding }}
+      area_oci_runtime: ${{ steps.scope.outputs.area_oci_runtime }}
+      area_editor: ${{ steps.scope.outputs.area_editor }}
       python_versions: ${{ steps.scope.outputs.python_versions }}
       macos_python_versions: ${{ steps.scope.outputs.macos_python_versions }}
       release_targets: ${{ steps.scope.outputs.release_targets }}

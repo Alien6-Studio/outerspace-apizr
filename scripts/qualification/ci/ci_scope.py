@@ -90,9 +90,11 @@ def classify(event_name: str, event: dict) -> dict[str, str]:
         return full | {"reason": "Comparison unavailable; full qualification required"}
 
 
-# Pull requests run reduced matrices and only the qualification areas they touch.
-# Master pushes, the nightly schedule and manual runs keep the complete matrices
-# and every area, so release evidence and untouched areas are still qualified.
+# A pull request runs quality, Linux tests on the oldest and newest Python, the
+# security checks and only the qualification areas it touches. Release-grade
+# jobs (macOS, containers, candidates, release targets, delivery, mutations)
+# run on master pushes, the nightly schedule, manual runs, or when a PR changes
+# a shared input; those runs keep the complete matrices and every area.
 FULL_PYTHONS = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 FULL_MACOS_PYTHONS = ["3.11", "3.14", "3.15"]
 FULL_RELEASE_TARGETS = [
@@ -212,6 +214,31 @@ AREAS = {
         "scripts/qualification/delivery/",
         ".github/workflows/oci-service-plugin.yml",
     ),
+    "oci_runtime": (
+        "src/apizr/subprocess_guard/",
+        "src/apizr/oci/",
+        "src/apizr/governed_oci/",
+        "src/apizr/repository_execution/",
+        "src/apizr/governed_repository/",
+        "tests/subprocess_guard/",
+        "tests/oci/",
+        "tests/governed_oci/",
+        "tests/repository_execution/",
+        "tests/governed_repository/",
+        "scripts/qualification/packaging/build_worker_image.py",
+        "Dockerfile",
+    ),
+    "editor": (
+        "src/apizr/editor_contracts/",
+        "src/apizr/workspace/editor_session.py",
+        "src/apizr/cli/commands/editor.py",
+        "specs/apizr-editor-",
+        "policy/vscode-",
+        "scripts/qualification/interfaces/vscode_",
+        "scripts/qualification/packaging/vscode_",
+        "tests/test_editor_contract.py",
+        "tests/test_vscode_source.py",
+    ),
     "onboarding": (
         "src/apizr/onboarding/",
         "src/apizr/cli/commands/onboarding.py",
@@ -246,9 +273,15 @@ def route(event_name: str, event: dict) -> dict[str, str]:
         ).lower()
         for name, paths in AREAS.items()
     }
+    # Release candidates are built on full runs, or for the areas that qualify them.
+    candidate = full or any(
+        areas[f"area_{name}"] == "true"
+        for name in ("forge", "homebrew", "oci_runtime", "editor")
+    )
     return {
         **result,
-        "full": str(full).lower(),
+        "full": str(product and full).lower(),
+        "candidate": str(product and candidate).lower(),
         **areas,
         "python_versions": json.dumps(FULL_PYTHONS if full else PR_PYTHONS),
         "macos_python_versions": json.dumps(

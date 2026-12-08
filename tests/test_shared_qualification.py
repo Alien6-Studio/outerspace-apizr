@@ -1,7 +1,5 @@
 """Shared scope/candidates must preserve routing, source identity and check failures."""
 
-import os
-import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -105,68 +103,11 @@ def test_documentation_examples_survive_web_only_routing_without_product_build(
     )
 
 
-@pytest.mark.parametrize("context", ["dependencies", "codeql", "build"])
-@pytest.mark.parametrize(
-    "scope,product,result,expected",
-    [
-        ("success", "true", "success", True),
-        ("success", "true", "failure", False),
-        ("success", "true", "skipped", False),
-        ("failure", "true", "success", False),
-        ("success", "false", "skipped", True),
-        ("success", "unknown", "success", False),
-    ],
-)
-def test_protected_result_jobs_refuse_missing_failed_or_skipped_product_proofs(
-    context, scope, product, result, expected
-):
-    job = load("ci.yml")["jobs"][context]
-    script = job["steps"][0]["run"]
-    run = subprocess.run(
-        ["bash", "-e", "-c", script],
-        env={
-            **os.environ,
-            "SCOPE_RESULT": scope,
-            "PRODUCT_CHECKS": product,
-            "QUALIFICATION_RESULT": result,
-            "VSCODE_RESULT": "skipped" if product == "false" else "success",
-        },
-        capture_output=True,
-        timeout=10,
-    )
-    # Documentation always runs a real build, including web-only changes.
-    if context == "build":
-        expected = (
-            scope == "success" and result == "success" and product in {"true", "false"}
-        )
-    assert (run.returncode == 0) is expected
-    assert "external-" + context in job["name"]
-    # Master pushes rely on the PR results; schedule and dispatch requalify.
-    assert "github.event_name != 'push'" in job["if"]
-
-
-@pytest.mark.parametrize("context", ["build", "dependencies"])
-@pytest.mark.parametrize("product", ["true", "false"])
-@pytest.mark.parametrize("vscode", ["success", "failure", "skipped", "cancelled"])
-def test_required_checks_include_the_extension_qualification(context, product, vscode):
-    job = load("ci.yml")["jobs"][context]
-    assert "vscode" in job["needs"]
-    result = subprocess.run(
-        ["bash", "-e", "-c", job["steps"][0]["run"]],
-        env={
-            **os.environ,
-            "SCOPE_RESULT": "success",
-            "PRODUCT_CHECKS": product,
-            "QUALIFICATION_RESULT": "success"
-            if product == "true" or context == "build"
-            else "skipped",
-            "VSCODE_RESULT": vscode,
-        },
-        capture_output=True,
-        timeout=10,
-    )
-    assert (result.returncode == 0) is (
-        vscode == ("success" if product == "true" else "skipped")
+def test_legacy_aggregate_contexts_are_replaced_by_ci_ok():
+    jobs = load("ci.yml")["jobs"]
+    assert not {"dependencies", "codeql", "build"} & set(jobs)
+    assert {"security-qualification", "metadata-qualification", "vscode"} <= set(
+        jobs["ci-ok"]["needs"]
     )
 
 
