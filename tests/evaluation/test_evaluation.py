@@ -417,6 +417,83 @@ def test_unjudged_query_is_unknown_and_empty_rankings_are_observed_zero(retrieva
     assert unknown.diagnostics == ("evaluation_relevance_unknown",)
 
 
+def _single_label(record, spec, labels, ranked):
+    """Relabel the validation split as one-label classification and pin predictions."""
+    ids = spec.split.query_ids
+    judgments = {
+        "schema_version": "apizr.ranking-judgments/v1",
+        "queries": [
+            {"query_id": query, "relevant": [{"document": label, "grade": 1}]}
+            for query, label in zip(ids, labels, strict=True)
+        ],
+    }
+    label_bytes = json.dumps(judgments).encode()
+    digest = sha256(label_bytes).hexdigest()
+    splits = tuple(
+        s.model_copy(update={"digest": digest}) if s.role == "validation" else s
+        for s in spec.splits
+    )
+    metrics = (
+        RankingMetric(name="recall", k=1),
+        RankingMetric(name="macro_f1", k=1, minimum=0.7),
+        RankingMetric(name="balanced_accuracy", k=1, minimum=0.7),
+    )
+    predictions = {
+        "schema_version": "apizr.ranked-predictions/v1",
+        "split_digest": digest,
+        "rankings": [
+            {"query_id": query, "documents": documents}
+            for query, documents in zip(ids, ranked, strict=True)
+        ],
+    }
+    data = json.dumps(predictions).encode()
+    observed, approved = _repin(
+        record, spec.model_copy(update={"splits": splits, "metrics": metrics}), data
+    )
+    return evaluate_rankings(
+        approved, observed, judgments=label_bytes, predictions=data
+    )
+
+
+def test_classification_metrics_score_top_labels_over_the_whole_split(retrieval):
+    _, record, specs, _, _ = retrieval
+    spec = specs["validation"]
+    labels = ("googie", "googie", "other")
+    report = _single_label(
+        record, spec, labels, (["googie", "other"], ["other", "googie"], ["other"])
+    )
+    scores = {metric.name: metric for metric in report.metrics}
+    assert scores["recall"].value == pytest.approx(2 / 3)
+    # googie: 1 hit of 2, claimed once; other: 1 hit of 1, claimed twice.
+    assert scores["macro_f1"].value == pytest.approx(2 / 3)
+    assert scores["macro_f1"].criterion_met is False
+    assert scores["balanced_accuracy"].value == pytest.approx((1 / 2 + 1) / 2)
+    assert scores["balanced_accuracy"].criterion_met is True
+    # An unexpected predicted label lowers macro F1; an empty ranking only misses.
+    report = _single_label(record, spec, labels, (["googie"], ["art_deco"], []))
+    scores = {metric.name: metric for metric in report.metrics}
+    assert scores["macro_f1"].value == pytest.approx((2 / 3 + 0 + 0) / 3)
+    assert scores["balanced_accuracy"].value == pytest.approx((1 / 2 + 0) / 2)
+
+
+def test_classification_metrics_require_top_label_and_single_label_judgments(
+    retrieval,
+):
+    root, record, specs, labels, _ = retrieval
+    with pytest.raises(ValidationError, match="evaluation_classification_k_invalid"):
+        RankingMetric(name="macro_f1", k=3)
+    spec = specs["validation"]
+    spec = spec.model_copy(
+        update={"metrics": (*spec.metrics, RankingMetric(name="macro_f1", k=1))}
+    )
+    raw = (root / "validation-rankings.json").read_bytes()
+    observed, approved = _repin(record, spec, raw)
+    with pytest.raises(EvaluationRefused, match="evaluation_single_label_required"):
+        evaluate_rankings(
+            approved, observed, judgments=labels["validation"], predictions=raw
+        )
+
+
 def test_spec_refuses_overlap_and_explicit_version_is_required(retrieval):
     _, _, specs, _, _ = retrieval
     spec = specs["validation"]

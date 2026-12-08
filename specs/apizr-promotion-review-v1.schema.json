@@ -268,7 +268,9 @@
           "enum": [
             "recall",
             "mrr",
-            "ndcg"
+            "ndcg",
+            "macro_f1",
+            "balanced_accuracy"
           ],
           "title": "Name",
           "type": "string"
@@ -715,7 +717,9 @@
           "enum": [
             "recall",
             "mrr",
-            "ndcg"
+            "ndcg",
+            "macro_f1",
+            "balanced_accuracy"
           ],
           "title": "Name",
           "type": "string"

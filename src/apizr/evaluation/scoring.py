@@ -1,4 +1,5 @@
-"""Deterministic ranking metrics over immutable judgments and observed predictions."""
+"""Deterministic ranking and classification metrics over immutable judgments and
+observed predictions."""
 
 import json
 from hashlib import sha256
@@ -8,6 +9,7 @@ from typing import TypeVar
 from apizr.contracts.json import encode
 from apizr.contracts.json_budget import preflight_json
 from apizr.evaluation.model import (
+    CLASSIFICATION_METRICS,
     EvaluationReport,
     EvaluationSpec,
     MetricResult,
@@ -86,6 +88,33 @@ def _score(
     return min(1.0, _dcg(grades) / _dcg(ideal))
 
 
+def _classify(
+    metric: RankingMetric, paired: tuple[tuple[dict[str, int], tuple[str, ...]], ...]
+) -> float:
+    """Score each query's top-ranked document as its predicted label.
+
+    Each query has exactly one relevant document, its true label. An empty ranking
+    predicts no label: a miss for the true label, without a false positive.
+    """
+    truth = [next(iter(relevant)) for relevant, _ in paired]
+    predicted = [ranking[0] if ranking else None for _, ranking in paired]
+    observed = set(truth) | {label for label in predicted if label is not None}
+    hits = dict.fromkeys(observed, 0)
+    claimed = dict.fromkeys(observed, 0)
+    for actual, guess in zip(truth, predicted, strict=True):
+        hits[actual] += actual == guess
+        if guess is not None:
+            claimed[guess] += 1
+    support = {label: truth.count(label) for label in observed}
+    if metric.name == "balanced_accuracy":
+        classes = sorted(set(truth))
+        return fsum(hits[label] / support[label] for label in classes) / len(classes)
+    return fsum(
+        2 * hits[label] / (support[label] + claimed[label])
+        for label in sorted(observed)
+    ) / len(observed)
+
+
 def evaluate_rankings(
     spec: EvaluationSpec, record: Record, *, judgments: bytes, predictions: bytes
 ) -> EvaluationReport:
@@ -115,14 +144,20 @@ def evaluate_rankings(
         for row, ranking in zip(expected.queries, ranked.rankings, strict=True)
     )
     unknown = any(not relevant for relevant, _ in paired)
+    if any(metric.name in CLASSIFICATION_METRICS for metric in spec.metrics) and any(
+        len(relevant) > 1 for relevant, _ in paired
+    ):
+        raise EvaluationRefused("evaluation_single_label_required")
     results = []
     for metric in spec.metrics:
-        value = (
-            fsum(_score(metric, relevant, ranking) for relevant, ranking in paired)
-            / len(paired)
-            if not unknown
-            else None
-        )
+        if unknown:
+            value = None
+        elif metric.name in CLASSIFICATION_METRICS:
+            value = _classify(metric, paired)
+        else:
+            value = fsum(
+                _score(metric, relevant, ranking) for relevant, ranking in paired
+            ) / len(paired)
         results.append(
             MetricResult(
                 name=metric.name,

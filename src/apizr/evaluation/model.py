@@ -12,7 +12,9 @@ MAX_RANK = 100
 MAX_METRICS = 24
 SplitRole = Literal["training", "validation", "final_test"]
 ScoringRole = Literal["validation", "final_test"]
-MetricName = Literal["recall", "mrr", "ndcg"]
+MetricName = Literal["recall", "mrr", "ndcg", "macro_f1", "balanced_accuracy"]
+# Set-level metrics over the top-ranked document of single-label queries.
+CLASSIFICATION_METRICS = frozenset({"macro_f1", "balanced_accuracy"})
 UnitScore = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 
 
@@ -50,6 +52,12 @@ class RankingMetric(ExperimentValue):
     name: MetricName
     k: Annotated[int, Field(ge=1, le=MAX_RANK)]
     minimum: UnitScore | None = None
+
+    @model_validator(mode="after")
+    def classification_reads_top_label(self) -> Self:
+        if self.name in CLASSIFICATION_METRICS and self.k != 1:
+            raise ValueError("evaluation_classification_k_invalid")
+        return self
 
 
 class EvaluationSpec(ExperimentValue):

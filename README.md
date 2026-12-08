@@ -126,6 +126,13 @@ Each report carries its Run, Plan, artifact, split and spec digests. A missing
 relevance judgment leaves the aggregate unknown. An explicitly empty ranking
 with known relevance scores zero.
 
+The same contract scores a classifier. Each example is a query whose single
+relevant document is its true label, and the classifier ranks the labels. With
+`k` set to 1, `macro_f1` and `balanced_accuracy` score the top-ranked label
+over the whole split, and `recall` at 1 is the top-1 accuracy. An empty
+ranking predicts no label. These metrics refuse judgments with more than one
+relevant document per query.
+
 The validation spec selects a project-relative judgments file. For a sealed
 final test the operator selects a separate final-test spec and supplies the
 exact judgments file with `--sealed-labels`. Reports contain aggregate scores
