@@ -876,7 +876,7 @@ def test_workflows_separate_release_validation_from_external_publication():
         for p in directory.iterdir()
     }
     triggers = workflows["ci.yml"]["on"]
-    assert triggers["push"]["branches"] == ["master", "0.4.6"]
+    assert triggers["push"]["branches"] == ["master"]
     assert not triggers["pull_request"]  # No target-branch or path exclusions.
     for name in ("security.yml", "release-content.yml"):
         triggers = workflows[name]["on"]
@@ -902,7 +902,7 @@ def test_workflows_separate_release_validation_from_external_publication():
         assert workflows[name]["permissions"] == {"contents": "read"}
         assert any(
             job.get("uses") == "./.github/workflows/" + name
-            and "github.ref != 'refs/heads/master'" in job["if"]
+            and "github.event_name != 'push'" in job["if"]
             for job in workflows["ci.yml"]["jobs"].values()
         )
     signer = workflows["ci.yml"]["jobs"]["provenance"]

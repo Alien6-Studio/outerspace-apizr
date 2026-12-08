@@ -23,7 +23,7 @@ def allows(
     examples,
     distribution,
     scope="success",
-    ref="refs/heads/0.4.6",
+    event="pull_request",
 ):
     """Evaluate the actual bounded routing expression, using synthetic job results."""
     expression = condition.removeprefix("${{").removesuffix("}}").strip()
@@ -41,7 +41,7 @@ def allows(
     return eval(
         expression,
         {"__builtins__": {}},
-        {"needs": needs, "github": SimpleNamespace(ref=ref)},
+        {"needs": needs, "github": SimpleNamespace(event_name=event)},
     )
 
 
@@ -101,7 +101,7 @@ def test_documentation_examples_survive_web_only_routing_without_product_build(
         product=product,
         examples=examples,
         distribution=distribution,
-        ref="refs/heads/master",
+        event="push",
     )
 
 
@@ -141,7 +141,8 @@ def test_protected_result_jobs_refuse_missing_failed_or_skipped_product_proofs(
         )
     assert (run.returncode == 0) is expected
     assert "external-" + context in job["name"]
-    assert "github.ref != 'refs/heads/master'" in job["if"]
+    # Master pushes rely on the PR results; schedule and dispatch requalify.
+    assert "github.event_name != 'push'" in job["if"]
 
 
 @pytest.mark.parametrize("context", ["build", "dependencies"])

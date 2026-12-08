@@ -70,13 +70,21 @@ git commit -S -s -m "Fix the behavior described in the issue"
 git push -u origin fix/my-change
 ```
 
-Open a PR from your fork to **Alien6-Studio/outerspace-apizr**, with **`0.4.6`
+Open a PR from your fork to **Alien6-Studio/outerspace-apizr**, with **`master`
 as the base branch**. Describe the problem, what changes for users and how you
 tested it. Link the related issue if there is one. Draft PRs are welcome when
 you would like early feedback.
 
 Check the CI results and respond to review comments. If a check fails, open its
 log for the failing command. Ask in the PR when you need help reproducing it.
+
+The only required check is **`ci-ok`**. On a pull request, the CI runs the
+quality, test and packaging jobs on the oldest and newest supported Python
+(plus macOS on one version), and only the plugin and integration
+qualifications whose files you changed. A change to `pyproject.toml`,
+`uv.lock` or the CI itself selects everything. Every push to `master` runs
+the complete matrices, and the nightly and manual runs add every
+qualification, so a regression outside your area is still caught there.
 
 ## Contribute to the website
 

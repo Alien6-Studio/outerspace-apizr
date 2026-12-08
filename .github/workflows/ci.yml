@@ -1,9 +1,14 @@
 name: CI
 
+# Pull requests run reduced matrices and the qualification areas they touch
+# (see the change-scope workflow). Master pushes, the nightly schedule
+# and manual runs keep the complete matrices and every qualification area.
 on:
   push:
-    branches: [master, '0.4.6']
+    branches: [master]
   pull_request:
+  schedule:
+    - cron: '23 2 * * *'
   workflow_dispatch:
     inputs:
       qualification_layout:
@@ -70,21 +75,13 @@ jobs:
           retention-days: ${{ github.event_name == 'pull_request' && 7 || 90 }}
 
   release-target:
-    needs: distributions
+    needs: [scope, distributions]
     timeout-minutes: 35
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {os: ubuntu-latest, python: '3.11'}
-          - {os: ubuntu-latest, python: '3.12'}
-          - {os: ubuntu-latest, python: '3.13'}
-          - {os: ubuntu-latest, python: '3.14'}
-          - {os: ubuntu-latest, python: '3.15'}
-          - {os: macos-latest, python: '3.11'}
-          - {os: macos-latest, python: '3.14'}
-          - {os: macos-latest, python: '3.15'}
+        include: ${{ fromJSON(needs.scope.outputs.release_targets) }}
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -248,7 +245,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        python: ${{ fromJSON(needs.scope.outputs.python_versions) }}
     # Keep every required matrix check name even when product work is omitted.
     # Preserve required contexts and mixed unscoped checks; bind once for steps.
     env:
@@ -345,7 +342,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.14', '3.15']
+        python: ${{ fromJSON(needs.scope.outputs.macos_python_versions) }}
     # Keep every required matrix check name even when product work is omitted.
     # Preserve required contexts and mixed unscoped checks; bind once for steps.
     env:
@@ -451,7 +448,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        python: ${{ fromJSON(needs.scope.outputs.python_versions) }}
     # Keep every required matrix check name even when product work is omitted.
     # Preserve required contexts and mixed unscoped checks; bind once for steps.
     env:
@@ -650,7 +647,7 @@ jobs:
 
   attest-delivery-plugin-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_attest == 'true' }}
     uses: ./.github/workflows/attest-delivery-plugin.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -659,7 +656,7 @@ jobs:
 
   client-collections-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_client_collections == 'true' }}
     uses: ./.github/workflows/client-collections.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -668,7 +665,7 @@ jobs:
 
   extension-cleanup-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_extensions == 'true' }}
     uses: ./.github/workflows/extension-cleanup.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -677,7 +674,7 @@ jobs:
 
   extension-packaging-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_extensions == 'true' }}
     uses: ./.github/workflows/extension-packaging.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -686,7 +683,7 @@ jobs:
 
   forge-integrations-qualification:
     needs: [scope, distributions]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' && (needs.distributions.result == 'success') }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_forge == 'true' && (needs.distributions.result == 'success') }}
     uses: ./.github/workflows/forge-integrations.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -696,7 +693,7 @@ jobs:
 
   governed-rest-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_governed_rest == 'true' }}
     uses: ./.github/workflows/governed-rest-qualification.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -705,7 +702,7 @@ jobs:
 
   homebrew-build-inputs-qualification:
     needs: [scope, distributions]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' && (needs.distributions.result == 'success') }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_homebrew == 'true' && (needs.distributions.result == 'success') }}
     uses: ./.github/workflows/homebrew-build-inputs.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -715,7 +712,7 @@ jobs:
 
   homebrew-formula-qualification:
     needs: [scope, distributions]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' && (needs.distributions.result == 'success') }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_homebrew == 'true' && (needs.distributions.result == 'success') }}
     uses: ./.github/workflows/homebrew-formula.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -725,16 +722,17 @@ jobs:
 
   mcp-server-plugin-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_mcp == 'true' }}
     uses: ./.github/workflows/mcp-server-plugin.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
       product: ${{ fromJSON(needs.scope.outputs.product) }}
       examples: ${{ fromJSON(needs.scope.outputs.examples) }}
+      stdio_targets: ${{ needs.scope.outputs.mcp_stdio_targets }}
 
   oci-service-plugin-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_oci_plugin == 'true' }}
     uses: ./.github/workflows/oci-service-plugin.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -743,7 +741,7 @@ jobs:
 
   onboarding-dx-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.area_onboarding == 'true' }}
     uses: ./.github/workflows/onboarding-dx.yml
     with:
       scope_ready: ${{ inputs.qualification_layout != 'independent' }}
@@ -752,7 +750,7 @@ jobs:
 
   security-qualification:
     needs: [scope]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && needs.scope.outputs.product == 'true' }}
     permissions:
       contents: read
       security-events: read
@@ -764,7 +762,7 @@ jobs:
 
   metadata-qualification:
     needs: [scope, distributions]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' && needs.scope.result == 'success' && (needs.distributions.result == 'success' || (needs.scope.outputs.product == 'false' && needs.distributions.result == 'skipped')) }}
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.scope.result == 'success' && (needs.distributions.result == 'success' || (needs.scope.outputs.product == 'false' && needs.distributions.result == 'skipped')) }}
     permissions:
       contents: read
     uses: ./.github/workflows/release-content.yml
@@ -859,7 +857,7 @@ jobs:
   dependencies:
     name: ${{ github.ref == 'refs/heads/master' && 'external-dependencies' || 'dependencies' }}
     needs: [scope, security-qualification, vscode]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' }}
+    if: ${{ !cancelled() && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require the shared qualification result
@@ -879,7 +877,7 @@ jobs:
   codeql:
     name: ${{ github.ref == 'refs/heads/master' && 'external-codeql' || 'codeql' }}
     needs: [scope, security-qualification]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' }}
+    if: ${{ !cancelled() && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require the shared qualification result
@@ -898,7 +896,7 @@ jobs:
   build:
     name: ${{ github.ref == 'refs/heads/master' && 'external-build' || 'build' }}
     needs: [scope, metadata-qualification, vscode]
-    if: ${{ !cancelled() && github.ref != 'refs/heads/master' }}
+    if: ${{ !cancelled() && github.event_name != 'push' }}
     runs-on: ubuntu-latest
     steps:
       - name: Require the shared qualification result
@@ -915,3 +913,56 @@ jobs:
             false) test "$VSCODE_RESULT" = skipped ;;
             *) exit 1 ;;
           esac
+
+  # The only required check: every job above must succeed or be deliberately
+  # skipped by the scope routing; any failure or cancellation blocks the merge.
+  ci-ok:
+    name: ci-ok
+    if: ${{ !cancelled() }}
+    needs:
+      - scope
+      - distributions
+      - release-target
+      - release-delivery
+      - quality
+      - compatibility
+      - macos
+      - security-mutations
+      - package
+      - container
+      - oci-isolation
+      - attest-delivery-plugin-qualification
+      - client-collections-qualification
+      - extension-cleanup-qualification
+      - extension-packaging-qualification
+      - forge-integrations-qualification
+      - governed-rest-qualification
+      - homebrew-build-inputs-qualification
+      - homebrew-formula-qualification
+      - mcp-server-plugin-qualification
+      - oci-service-plugin-qualification
+      - onboarding-dx-qualification
+      - security-qualification
+      - metadata-qualification
+      - vscode
+      - dependencies
+      - codeql
+      - build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every routed job to succeed or be skipped
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          results = {name: job["result"] for name, job in json.loads(os.environ["RESULTS"]).items()}
+          bad = {name: result for name, result in results.items() if result not in {"success", "skipped"}}
+          if results.get("scope") != "success":
+              bad["scope"] = results.get("scope")
+          for name, result in sorted(results.items()):
+              print(f"{result:>10}  {name}")
+          if bad:
+              sys.exit(f"Blocking results: {bad}")
+          PY
