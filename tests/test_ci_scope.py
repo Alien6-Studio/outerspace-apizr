@@ -524,3 +524,14 @@ def test_website_and_product_release_qualification_are_separate():
     assert "check_release_metadata" in content
     assert "smoke_readme" in content
     assert "smoke_examples" in content
+
+
+def test_reusable_scope_exposes_every_routing_output(repo):
+    # A routing key missing here reaches callers as an empty string: areas
+    # silently skip and fromJSON('') prevents the matrix jobs from starting.
+    workflow = yaml.safe_load((ROOT / ".github/workflows/change-scope.yml").read_text())
+    events = workflow.get("on", workflow.get(True, {}))
+    declared = set(events["workflow_call"]["outputs"])
+    job = set(workflow["jobs"]["classify"]["outputs"])
+    produced = set(scope.route("schedule", {})) - {"reason"}
+    assert declared == job == produced
