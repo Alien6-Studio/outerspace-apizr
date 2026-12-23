@@ -13,6 +13,8 @@ Apizr **0.4.6** supports Python **3.11.5–3.15** on macOS and Linux.
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](https://apizr.outerspace.sh/about/LICENSE/)
 [![Apizr MCP server on Glama](https://glama.ai/mcp/servers/Alien6-Studio/outerspace-apizr/badges/score.svg)](https://glama.ai/mcp/servers/Alien6-Studio/outerspace-apizr)
 [![MCPLookup Trust Index](https://mcplookup.com/badge/io.github.Alien6-Studio/outerspace-apizr?embed=a6d68610-7a46-4689-8add-e364a971ddbf)](https://mcplookup.com/badge/go/a6d68610-7a46-4689-8add-e364a971ddbf/io.github.Alien6-Studio/outerspace-apizr)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-alien6-studio-outerspace-apizr-3b8a48c7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-alien6-studio-outerspace-apizr-3b8a48c7)
+
 
 ## Install
 
