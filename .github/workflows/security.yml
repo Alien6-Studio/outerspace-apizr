@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22.22.2'
       - name: Install exact client-collection lock without lifecycle scripts
@@ -51,7 +51,7 @@ jobs:
           npm audit --prefix scripts/client_collection_tools --json
           --include=prod --include=dev --include=optional --include=peer
           --audit-level=moderate > node-dependency-audit.json
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: '0.13.1'
           python-version: '3.14'
@@ -89,12 +89,12 @@ jobs:
       - name: Require exact native CodeQL analyses and retain their SARIF
         if: steps.source.outputs.mode == 'native'
         run: python3 -m scripts.qualification.ci.codeql_evidence native --output codeql-results
-      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: steps.source.outputs.mode == 'retained'
         with:
           languages: python,javascript-typescript,actions
           build-mode: none
-      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: steps.source.outputs.mode == 'retained'
         with:
           # Native setup owns public alerts. Uncovered development/tag refs retain
